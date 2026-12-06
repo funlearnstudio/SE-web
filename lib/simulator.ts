@@ -849,8 +849,7 @@ function browserExtensionCall(moduleName: string, member: string, args: unknown[
   }
   const meta = moduleByName[moduleName];
   if (!meta) throw new Error(`Unknown module '${moduleName}'.`);
-  const available = meta.members.filter((item) => item.name !== 'help').map((item) => item.name).join(', ');
-  throw new Error(`Playground: ${moduleName}.${member} is not available in the browser runtime yet. Available members: ${available || '(none)'}.`);
+  throw new Error(`Playground: ${moduleName}.${member} is not implemented in the browser simulator. Use the installed SE 0.10.1 CLI for native APIs.`);
 }
 
 function invokeHandler(handler: unknown, args: unknown[], context?: ExecContext): unknown {
