@@ -13,7 +13,7 @@ export default function LearnPage() {
       <PageIntro
         eyebrow={zh ? 'SE LANGUAGE GUIDE' : 'SE LANGUAGE GUIDE'}
         title={zh ? '完整語法教學' : 'Learn the SE language'}
-        description={zh ? '從 say、read、陣列到 SE Web、Native 與開發工具，教材已同步 SE 0.8.0。' : 'From say and read to arrays, SE Web, native builds and developer tools, aligned with SE 0.8.0.'}
+        description={zh ? '從 say、read、陣列到 SE Web、Native 與開發工具，教材保留 SE 0.8.0 核心語法，並加入 0.9.0 雙編譯器指令。' : 'From say and read to arrays, SE Web, native builds and developer tools, covering SE 0.8.0 core syntax and SE 0.9.0 dual compiler commands.'}
       />
       <div className="docs-layout">
         <aside className="docs-sidebar">
@@ -23,8 +23,8 @@ export default function LearnPage() {
         <section className="docs-main">
           <div className="notice">
             {zh
-              ? '核心語法已同步 SE 0.8.0 正式版，新增 read、型別／多維陣列及開發工具教學。SE Web 0.8 是另一組 Web 語法文件；網頁模擬器不等於原生 SE 執行期。'
-              : 'Core language lessons now follow the SE 0.8.0 release. SE Web 0.8 refers to the separate Web language documentation, not a guarantee that all native SE APIs run in the browser simulator.'}
+              ? '核心語法沿用 SE 0.8.0 的 read、型別／多維陣列及開發工具；0.9.0 新增雙編譯器指令，自編譯器仍在進行相容性開發。SE Web 0.8 是另一組 Web 語法文件；網頁模擬器不等於原生 SE 執行期。'
+              : 'Core lessons retain the SE 0.8.0 language features; SE 0.9.0 adds dual compiler commands, with selfhost parity still in development. SE Web 0.8 refers to the separate Web language documentation, not a guarantee that all native SE APIs run in the browser simulator.'}
           </div>
           <div className="lesson-list">
             {syntaxLessons.map((lesson) => (
