@@ -14,9 +14,9 @@ export default function HomePage() {
         <div className="hero-copy">
           <div className="hero-logo-row">
             <Image src="/se-logo.png" alt="SE language logo" width={72} height={72} priority />
-            <span>SE PROGRAMMING LANGUAGE · 0.9.0</span>
+            <span>SE PROGRAMMING LANGUAGE · 0.10.1</span>
           </div>
-          <h1>{zh ? 'SE 0.9.0：簡單，從第一行到更大的程式。' : 'SE 0.9.0: simple from the first line onward.'}</h1>
+          <h1>{zh ? 'SE 0.10.1：簡單，從第一行到更大的程式。' : 'SE 0.10.1: simple from the first line onward.'}</h1>
           <p>
             {zh
               ? 'SE 是一門低標點、重視安全性的程式語言。使用同一套清楚的語法進行直譯執行、Native build、Web 開發與多種生態系整合。'
@@ -25,7 +25,7 @@ export default function HomePage() {
           <div className="hero-actions">
             <Link className="button-primary" href="/learn">{zh ? '開始學 SE' : 'Start learning'}</Link>
             <Link className="button-secondary" href="/playground">{zh ? '開啟線上模擬器' : 'Open playground'}</Link>
-            <Link className="button-quiet" href="/install">{zh ? '0.9.0 安裝與指令' : '0.9.0 installation and commands'}</Link>
+            <Link className="button-quiet" href="/install">{zh ? '0.10.1 安裝與指令' : '0.10.1 installation and commands'}</Link>
           </div>
         </div>
         <div className="hero-panel" aria-label="SE code example">
@@ -43,9 +43,9 @@ export default function HomePage() {
 
       <section className="section-tight">
         <div className="container stat-strip">
-          <div className="stat"><strong>117</strong><span>{zh ? '可直接 use 的 built-in module' : 'directly importable built-in modules'}</span></div>
+          <div className="stat"><strong>199</strong><span>{zh ? '科學與 AI 原生 API' : 'native scientific and AI APIs'}</span></div>
           <div className="stat"><strong>.se</strong><span>{zh ? '清楚、低標點的原始碼' : 'clean, low-punctuation source'}</span></div>
-          <div className="stat"><strong>0.9</strong><span>{zh ? '雙編譯器指令' : 'dual compiler commands'}</span></div>
+          <div className="stat"><strong>GPU</strong><span>{zh ? 'Metal / CUDA 後端' : 'Metal / CUDA backends'}</span></div>
           <div className="stat"><strong>Web</strong><span>{zh ? '輸出 HTML / CSS / JS / TS' : 'HTML / CSS / JS / TS output'}</span></div>
         </div>
       </section>
@@ -71,8 +71,8 @@ export default function HomePage() {
             </article>
             <article className="feature-card">
               <div className="feature-icon">→</div>
-              <h3>{zh ? '雙編譯器' : 'Dual compilers'}</h3>
-              <p>{zh ? 'se crun 使用 C++ 實作；macOS/Linux 可用 se srun 嘗試 SE 自編譯器，功能相容性仍在開發中。' : 'Use se crun for the C++ implementation, or try se srun on macOS/Linux. Full selfhost parity is still in development.'}</p>
+              <h3>{zh ? '科學運算與 AI' : 'Scientific computing & AI'}</h3>
+              <p>{zh ? '原生 C++ 提供數值運算、CNN、RNN、LSTM、Transformer 與 Autograd；Metal 已實測，CUDA 尚待硬體驗證。' : 'Native C++ numerical operations, CNN, RNN, LSTM, Transformer and autodiff. Metal tested; CUDA hardware verification pending.'}</p>
             </article>
             <article className="feature-card">
               <div className="feature-icon">W</div>
@@ -98,14 +98,14 @@ export default function HomePage() {
           <div className="section-heading">
             <div>
               <h2>{zh ? '從語法一路學到完整應用' : 'Learn from syntax to complete workflows'}</h2>
-              <p>{zh ? '文件依主題拆頁，117 個 module 也各自有 API 與使用範例。' : 'The documentation is split into focused lessons, with a dedicated API guide and example for every built-in module.'}</p>
+              <p>{zh ? '文件依主題拆頁，各個 module 也各自有 API 與使用範例。' : 'The documentation is split into focused lessons, with a dedicated API guide and example for every built-in module.'}</p>
             </div>
             <Link href="/learn">{zh ? '查看完整教學 →' : 'Read the full guide →'}</Link>
           </div>
           <div className="feature-grid">
             <article className="feature-card"><div className="feature-icon">01</div><h3>{zh ? '語法基礎' : 'Language basics'}</h3><p>{zh ? '值、變數、if、loop、function、collection。' : 'Values, variables, conditions, loops, functions and collections.'}</p></article>
             <article className="feature-card"><div className="feature-icon">02</div><h3>{zh ? '安全模型' : 'Safety model'}</h3><p>{zh ? 'try、fallible operation、Option、Result 與型別檢查。' : 'try, fallible operations, Option, Result and type checking.'}</p></article>
-            <article className="feature-card"><div className="feature-icon">03</div><h3>{zh ? '標準函式庫' : 'Built-in modules'}</h3><p>{zh ? '從 statistics、regex 到 sqlite、threading、Node.js。' : 'From statistics and regex to SQLite, threading and Node.js.'}</p></article>
+            <article className="feature-card"><div className="feature-icon">03</div><h3>{zh ? '標準函式庫' : 'Built-in modules'}</h3><p>{zh ? 'numeric、ai、ml、autograd、tensor、device 與其他工具。' : 'numeric, ai, ml, autograd, tensor, device and other tools.'}</p></article>
             <article className="feature-card"><div className="feature-icon">04</div><h3>{zh ? 'Web 與 Bridge' : 'Web & bridges'}</h3><p>{zh ? 'SE Web、Browser API、JavaScript、TypeScript、Node 與 Next。' : 'SE Web, Browser API, JavaScript, TypeScript, Node and Next bridges.'}</p></article>
           </div>
         </div>

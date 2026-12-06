@@ -18,6 +18,7 @@ export function ModulePageClient({ module }: { module: SeModule }) {
       />
       <div className="module-doc">
         <section className="module-api">
+          {['numeric','ai','ml','autograd','tensor','device','stats','algorithm','clock','time'].includes(module.name) && <div className="notice">{zh ? '0.10.1 原生 API 請使用本機 SE CLI；瀏覽器模擬器不保證支援。' : 'Use the local SE 0.10.1 CLI for native APIs; browser simulation is not guaranteed.'} <a href="https://github.com/funlearnstudio/SE/blob/v0.10.1/docs/native-ai.md" target="_blank" rel="noreferrer">{zh ? '完整原生 API 文件' : 'Native API reference'}</a></div>}
           <h2>{zh ? '快速開始' : 'Quick start'}</h2>
           <CodeBlock code={module.example} title={`use ${module.name}`} />
           <h2 style={{ marginTop: 34 }}>{zh ? 'API 參考' : 'API reference'}</h2>

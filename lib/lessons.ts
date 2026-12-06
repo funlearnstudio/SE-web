@@ -247,7 +247,7 @@ export const syntaxLessons: Lesson[] = [
     details: [
       { en: '`se build` currently emits C++20 and therefore requires a C++20 compiler.', zh: '`se build` 目前會產生 C++20，因此需要 C++20 compiler。' }
     ],
-    code: 'se --version\nse ccheck app.se\nse crun app.se\nse cbuild app.se\n# Experimental selfhost: macOS/Linux, Python 3 and C++20\nse scheck app.se\nse srun app.se\nse sbuild app.se\nse check-all .\nse test .\nse fmt app.se\nse trace app.se\nse debug app.se\nse new web mysite\nse web build app.se dist'
+    code: 'se --version\nse ccheck app.se\nse crun app.se\nse cbuild app.se\nse check-all .\nse test .\nse fmt app.se\nse trace app.se\nse debug app.se\nse new web mysite\nse web build app.se dist'
   },
   {
     slug: 'contest-stdin-0-8', order: 25,
@@ -307,7 +307,11 @@ export const syntaxLessons: Lesson[] = [
       { en: 'Both se build and native compilation require an installed C++20 toolchain.', zh: 'se build 與 Native 編譯仍需安裝 C++20 編譯工具鏈。' }
     ],
     code: 'se --version\nse lsp\nse build main.se'
-  }
+  },
+{"slug":"native-numeric","order":30,"title":{"en":"Scientific computing","zh":"科學運算"},"summary":{"en":"Native numeric vectors and unified high-resolution time.","zh":"原生數值向量及統一高精度計時。"},"details":[{"en":"Run with the installed SE 0.10.1 CLI, not the browser simulator. Use named List variables and try for fallible calls.","zh":"請使用已安裝的 SE 0.10.1 CLI，非瀏覽器模擬器。List 先賦值至變數，可能失敗的呼叫使用 try。"}],"code":"use numeric\nuse time\n\nstart = time.nanos\nxs = [1, 2, 3]\nys = [2, 4, 6]\nsay try numeric.dot xs ys\nfinish = time.nanos\nsay (finish - start) / 1000000.0"},
+{"slug":"native-ml","order":31,"title":{"en":"Machine learning","zh":"機器學習"},"summary":{"en":"Fit linear regression, KNN and K-means in the native runtime.","zh":"使用原生執行期進行線性回歸、KNN 與 K-means。"},"details":[{"en":"Run with the installed SE 0.10.1 CLI, not the browser simulator. Use named List variables and try for fallible calls.","zh":"請使用已安裝的 SE 0.10.1 CLI，非瀏覽器模擬器。List 先賦值至變數，可能失敗的呼叫使用 try。"}],"code":"use ml\n\nxs = [1, 2, 3]\nys = [3, 5, 7]\nmodel = try ml.linear_regression xs ys\nsay try ml.predict model 4"},
+{"slug":"native-autograd","order":32,"title":{"en":"Autograd and neural networks","zh":"自動微分與神經網路"},"summary":{"en":"CPU reverse-mode gradients for tensors and CNN, RNN/LSTM and Transformer encoder.","zh":"CPU 反向自動微分，支援張量及 CNN、RNN/LSTM 和 Transformer Encoder。"},"details":[{"en":"Run with the installed SE 0.10.1 CLI, not the browser simulator. Use named List variables and try for fallible calls.","zh":"請使用已安裝的 SE 0.10.1 CLI，非瀏覽器模擬器。List 先賦值至變數，可能失敗的呼叫使用 try。"}],"code":"use autograd\n\ndims = [1]\ninitial = [3]\nx = try autograd.tensor initial dims\nsquared = try autograd.tensor_multiply x x\nloss = try autograd.tensor_sum squared\ntry autograd.backward loss\nsay try autograd.tensor_grad x"},
+{"slug":"native-gpu","order":33,"title":{"en":"Metal and CUDA","zh":"Metal 與 CUDA"},"summary":{"en":"Explicit FP32 GPU transfers and matrix multiplication; Metal verified, CUDA hardware unverified.","zh":"明確傳輸 FP32 張量並進行 GPU 矩陣乘法；Metal 已驗證，CUDA 尚未實測。"},"details":[{"en":"Run with the installed SE 0.10.1 CLI, not the browser simulator. Use named List variables and try for fallible calls.","zh":"請使用已安裝的 SE 0.10.1 CLI，非瀏覽器模擬器。List 先賦值至變數，可能失敗的呼叫使用 try。"}],"code":"use device\nuse tensor\n\nif device.available \"metal\"\n    gpu = try device.open \"metal\"\n    dims = [2, 2]\n    values = [1, 2, 3, 4]\n    host = try tensor.make values dims\n    a = try tensor.to host gpu\n    c = try tensor.gpu_matmul a a\n    answer = try tensor.from_device c\n    say try tensor.flatten answer\n    try tensor.gpu_free c\n    try tensor.gpu_free a"}
 ];
 
 export const lessonBySlug = Object.fromEntries(syntaxLessons.map((lesson) => [lesson.slug, lesson]));

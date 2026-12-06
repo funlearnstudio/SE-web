@@ -6,8 +6,8 @@ A multi-page Next.js documentation website for the SE programming language.
 
 - Light-purple, documentation-first design inspired by the clarity of Python.org and modern product sites.
 - English-first UI with a persistent Traditional Chinese toggle.
-- Full core syntax curriculum with 29 bilingual lessons aligned with SE 0.8.0.
-- All 117 currently importable built-in modules, documented as standalone packages.
+- Full core syntax curriculum with 33 bilingual lessons including SE 0.10.1 native AI.
+- Built-in modules including the SE 0.10.1 scientific APIs, documented as standalone packages.
 - A dedicated module page with API signatures and a quick-start example for every module, including collections helpers, numeric and data tools, network services, and focused game modules.
 - SE Web 0.8 and Browser API guide.
 - Browser-only SE core playground simulator.
@@ -46,4 +46,4 @@ The `/playground` page is a browser simulator for core learning syntax. It does 
 
 ## Source alignment
 
-The built-in module list and API catalog track the `funlearnstudio/SE` repository and its VS Code `language-data.js` definitions. The site documents 117 importable module packages. Core language lessons retain **SE 0.8.0** features, with installation and dual compiler workflows updated for **SE 0.9.0**; **SE Web 0.8** is the separate Web language and Browser API documentation version. The experimental SE-written compiler is currently packaged for macOS/Linux, with Python 3 and C++20 required; full feature parity has not been established. The browser Playground remains a learning simulator rather than an implementation of the complete production compiler.
+The built-in module list and API catalog track the `funlearnstudio/SE` repository and its VS Code `language-data.js` definitions. The site includes the SE 0.10.1 scientific module catalog. Core language lessons retain **SE 0.8.0** features, with installation and scientific workflows updated for **SE 0.10.1**; **SE Web 0.8** is the separate Web language and Browser API documentation version. The experimental SE-written compiler is suspended. Native AI, Autograd and GPU APIs require the installed CLI; Metal matmul is verified and CUDA hardware remains unverified. The browser Playground remains a learning simulator rather than an implementation of the complete production compiler.
