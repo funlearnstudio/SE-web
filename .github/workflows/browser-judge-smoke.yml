@@ -1,0 +1,25 @@
+name: Browser WASM judge smoke
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'lib/browser-judge*.ts'
+      - 'lib/judge-languages.ts'
+      - 'scripts/test-browser-judge.cjs'
+      - '.github/workflows/browser-judge-smoke.yml'
+permissions:
+  contents: read
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.51.1
+      - run: npx playwright install --with-deps chromium
+      - run: node scripts/test-browser-judge.cjs

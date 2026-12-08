@@ -5,11 +5,10 @@ const {problems,categories,byId}=load('lib/practice.ts'),{runLab}=load('lib/lab-
 assert(problems.length>=150);assert.equal(new Set(problems.map(p=>p.id)).size,problems.length);
 for(const c of categories){assert(lessonBySlug[c.lesson]);assert(problems.some(p=>p.category===c.id));}
 const {judgePractice}=load('lib/practice-judge.ts');
-const {judgeLanguages,equivalentOutput}=load('lib/judge-languages.ts'),{interpretPiston}=load('lib/piston-result.ts');
+const {judgeLanguages,equivalentOutput}=load('lib/judge-languages.ts');
+const {browserRuntimeSupported}=load('lib/browser-judge.ts');
+assert(browserRuntimeSupported('python')&&browserRuntimeSupported('cpp')&&browserRuntimeSupported('c'));assert(!browserRuntimeSupported('se')&&!browserRuntimeSupported('java'));
 assert.equal(judgeLanguages.length,5);
-const stage=(x={})=>({stdout:'5\n',stderr:'',code:0,signal:null,status:null,...x});
-for(const [raw,want] of [[{run:stage()},'AC'],[{run:stage({stdout:'6'})},'WA'],[{compile:stage({code:1,stderr:'syntax'})},'CE'],[{run:stage({status:'TO',code:null})},'TLE'],[{run:stage({status:'OL'})},'OLE'],[{run:stage({code:1})},'RE'],[{run:stage({status:'XX'})},'IE'],[{},'IE']])assert.equal(interpretPiston(raw,'add','5').status,want);
-assert.equal(interpretPiston({run:stage()},'add',null).status,'OK');
 assert(equivalentOutput('math-ceil','-0','0'));assert(!equivalentOutput('greeting','-0','0'));
 const errors=[];let cases=0;
 const fixture=[{input:'2',output:'2'}];

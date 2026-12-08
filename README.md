@@ -68,4 +68,4 @@ Practice v2 test bank: every task has at least 20 distinct raw input cases with 
 
 ## Multi-language practice
 
-SE, Python, C++, C and Java language selection, separate browser drafts and local verifier. Optional private-beta native Piston adapter; see [judge setup](judge/README.md). No configured executor means no remote execution. The existing teaching judge is preserved.
+SE, Python, C++, C and Java language selection, separate browser drafts and local verifier. Browser WASM integration for Python, C and C++; see [judge architecture](judge/README.md). Java and full SE retain local verification. The existing teaching judge is preserved.

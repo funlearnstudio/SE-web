@@ -1,3 +1,0 @@
-export SE_RUNTIME_BIN="$(pwd)/se"
-export PATH="/usr/bin:/bin"
-export NO_COLOR=1
