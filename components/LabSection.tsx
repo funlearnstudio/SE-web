@@ -1,4 +1,5 @@
 'use client';
+import {handleEditorPairs} from '@/lib/editor-pairs';
 import {useState,useEffect,useMemo,useRef} from 'react';
 import Link from 'next/link';
 import {PageIntro} from './PageIntro';
@@ -66,7 +67,7 @@ function Templates(){
  return <>{templates.map(r=><section className="lab-section" key={r.id}><h2>{t(r.title)} · {r.target}</h2><p>{zh?'下載 ZIP 後解壓縮至新資料夾，依 README 執行。':'Extract the ZIP into a fresh directory and follow README.'}</p><button className="run-button" onClick={()=>download('se-'+r.id+'.zip',zipFiles([...r.files,{name:'README.md',code:'# '+r.title.en+'\n\nRequires SE 0.10.4.\n\n'+r.commands+'\n'}]),'application/zip')}>{zh?'下載專案 ZIP':'Download project ZIP'}</button>{r.files.map(f=><CodeBlock key={f.name} title={f.name} code={f.code}/>)}<CodeBlock title="Terminal" code={r.commands}/></section>)}</>;
 }
 const defaultSource='total = 0\nfor i in 1..5\n    total += i\nsay total';
-function Editor({code,setCode}:{code:string;setCode:(s:string)=>void}){return <textarea className="lab-editor" aria-label="SE source code" spellCheck={false} value={code} maxLength={8000} onChange={e=>setCode(e.target.value)} onKeyDown={e=>{if(e.key==='Tab'){e.preventDefault();const el=e.currentTarget,a=el.selectionStart,b=el.selectionEnd;setCode(code.slice(0,a)+'    '+code.slice(b));requestAnimationFrame(()=>el.setSelectionRange(a+4,a+4));}}}/>;}
+function Editor({code,setCode}:{code:string;setCode:(s:string)=>void}){return <textarea className="lab-editor" aria-label="SE source code" spellCheck={false} value={code} maxLength={8000} onChange={e=>setCode(e.target.value)} onKeyDown={e=>handleEditorPairs(e,setCode,'se',true)}/>;}
 function Visualizer(){
  const {language}=useLanguage();const zh=language==='zh';const [code,setCode]=useState(defaultSource),[stdin,setStdin]=useState(''),[result,setResult]=useState<ReturnType<typeof runLab>|null>(null),[step,setStep]=useState(0);
  const f=result?.frames[step];

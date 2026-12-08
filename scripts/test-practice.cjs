@@ -23,6 +23,28 @@ for(const [lang,source,expected] of [
  ['c','/* c */ int main(void){return 0;}','comment'],
  ['java','public class Main { @Override public String toString(){return "x";}}','type-name']
 ]){const html=highlightLanguage(source,lang);assert(html.includes('se-'+expected),lang);assert(!highlightLanguage('<script>alert(1)</script>',lang).includes('<script>'),lang);}
+
+const {pairEdit}=load('lib/editor-pairs.ts');
+for(const lang of ['se','python','c','cpp','java']){
+ for(const [left,right] of [['(',')'],['[',']'],['{','}'],['"','"'],["'","'"]]){
+  const a=pairEdit('',0,0,left,lang);assert.equal(a.value,left+right);assert.equal(a.start,1);assert.equal(a.end,1);
+  const wrap=pairEdit('abc',0,3,left,lang);assert.equal(wrap.value,left+'abc'+right);assert.equal(wrap.start,1);assert.equal(wrap.end,4);
+  const del=pairEdit(left+right,1,1,'Backspace',lang);assert.equal(del.value,'');assert.equal(del.start,0);
+  const skip=pairEdit(left+right,1,1,right,lang);assert.equal(skip.value,left+right);assert.equal(skip.start,2);
+ }
+ assert.equal(pairEdit('()',1,1,'[',lang).value,'([])');
+ assert.equal(pairEdit('"abc',4,4,'(',lang),null);
+ assert.equal(pairEdit('abc',1,1,"'",lang),null);
+ assert.equal(pairEdit('abc',0,0,'Tab',lang,true).value,'    abc');
+}
+assert.equal(pairEdit('# comment',9,9,'(', 'python'),null);
+assert.equal(pairEdit('// comment',10,10,'"', 'cpp'),null);
+assert.equal(pairEdit('/* comment',10,10,'[','java'),null);
+assert.equal(pairEdit('/* comment */ ',14,14,'[','c').value,'/* comment */ []');
+assert.equal(pairEdit('"a\\"',3,3,'"','python'),null);
+assert.equal(pairEdit('"""hello',8,8,'(', 'python'),null);
+assert.equal(pairEdit('1',1,1,"'",'cpp'),null);
+
 const errors=[];let cases=0;
 const fixture=[{input:'2',output:'2'}];
 for(const [code,status] of [['read n:Int\nsay n','AC'],['say 0','WA'],['say','CE'],['if true\n  say 1','CE'],['say missing','RE'],['say 1 / 0','RE'],['say [1][2]','RE'],['read a:Int\nread b:Int','RE'],['while true\n    continue','LIMIT']])assert.equal(judgePractice(code,fixture)[0].status,status,code);

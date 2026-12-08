@@ -71,3 +71,5 @@ Practice v2 test bank: every task has at least 20 distinct raw input cases with 
 SE, Python, C++ and C language selection, separate browser drafts and local verifier. Browser WASM integration for Python, C and C++; see [judge architecture](judge/README.md). The original SE C++ runtime has a pinned-source WASM build pipeline; unsupported modules retain local verification. The existing teaching judge is preserved.
 
 Practice supports language-aware lexical highlighting for SE, Python, C, C++ and Java. Java is an experimental browser-only javac/TeaVM integration with local verifier fallback.
+
+All practice, lab, SE and SE Web source editors share automatic closing pairs for parentheses, square brackets, braces and quotes, selection wrapping, closing-character skipping and paired Backspace. The helper respects comments, strings, IME composition and keyboard shortcuts; it is an editor aid, not a grammar change.

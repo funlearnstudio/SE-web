@@ -1,4 +1,5 @@
 'use client';
+import {handleEditorPairs} from '@/lib/editor-pairs';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { PageIntro } from '@/components/PageIntro';
@@ -194,7 +195,7 @@ export default function WebPlayground() {
         <div className="playground-toolbar"><strong>app.se</strong><div className="editor-actions"><button className="run-button" disabled={busy} onClick={compile}>{busy?(zh?'編譯中…':'Compiling…'):(zh?'編譯與預覽':'Compile & preview')}</button>{busy&&<button className="reset-button" onClick={()=>{stop();setMessage(zh?'已停止。':'Stopped.');}}>{zh?'停止':'Stop'}</button>}</div></div>
         <div className="code-editor-wrap">
           <pre ref={highlight} className="code-highlight" aria-hidden="true" dangerouslySetInnerHTML={{__html:colored}}/>
-          <textarea ref={editor} className="code-editor" value={code} spellCheck={false} aria-label="SE Web source" onChange={e=>{setCode(e.target.value);setCursor(e.target.selectionStart);}} onSelect={e=>setCursor(e.currentTarget.selectionStart)} onScroll={e=>{if(highlight.current){highlight.current.scrollTop=e.currentTarget.scrollTop;highlight.current.scrollLeft=e.currentTarget.scrollLeft;}}} onKeyDown={e=>{if(e.key==='Tab'){e.preventDefault();if(suggestions.length)applyCompletion(suggestions[0][0]);else insert('    ');}else if(e.key==='Escape')setCursor(0);}}/>
+          <textarea ref={editor} className="code-editor" value={code} spellCheck={false} aria-label="SE Web source" onChange={e=>{setCode(e.target.value);setCursor(e.target.selectionStart);}} onSelect={e=>setCursor(e.currentTarget.selectionStart)} onScroll={e=>{if(highlight.current){highlight.current.scrollTop=e.currentTarget.scrollTop;highlight.current.scrollLeft=e.currentTarget.scrollLeft;}}} onKeyDown={e=>{if(handleEditorPairs(e,setCode,'se',false,setCursor))return;if(e.key==='Tab'&&!e.shiftKey&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!e.nativeEvent.isComposing){e.preventDefault();if(suggestions.length)applyCompletion(suggestions[0][0]);else insert('    ');}else if(e.key==='Escape')setCursor(0);}}/>
         </div>
         {suggestions.length>0&&<div className="web-autocomplete" role="listbox" aria-label="webui autocomplete">{suggestions.slice(0,12).map(h=><button key={h[0]} type="button" onMouseDown={e=>e.preventDefault()} onClick={()=>applyCompletion(h[0])}><code>{h[0]}</code><span>{zh?h[3]:h[2]}</span><small>{h[1]}</small></button>)}</div>}
       </section>

@@ -1,4 +1,5 @@
 'use client';
+import {handleEditorPairs} from '@/lib/editor-pairs';
 
 import { useMemo, useRef, useState } from 'react';
 import { PageIntro } from '@/components/PageIntro';
@@ -129,6 +130,7 @@ export default function PlaygroundPage() {
               spellCheck={false}
               value={code}
               onChange={(event) => setCode(event.target.value)}
+              onKeyDown={event=>handleEditorPairs(event,setCode,'se',true)}
               onScroll={(event) => {
                 if (!highlightRef.current) return;
                 highlightRef.current.scrollTop = event.currentTarget.scrollTop;
