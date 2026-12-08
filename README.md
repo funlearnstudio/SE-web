@@ -73,3 +73,5 @@ SE, Python, C++ and C language selection, separate browser drafts and local veri
 Practice supports language-aware lexical highlighting for SE, Python, C, C++ and Java. Java is an experimental browser-only javac/TeaVM integration with local verifier fallback.
 
 All practice, lab, SE and SE Web source editors share automatic closing pairs for parentheses, square brackets, braces and quotes, selection wrapping, closing-character skipping and paired Backspace. The helper respects comments, strings, IME composition and keyboard shortcuts; it is an editor aid, not a grammar change.
+
+Practice now includes 200 bilingual tasks: 160 existing drills and 40 original scenario-based applications (5 per category), interleaved by prerequisite with stable existing IDs and display numbers. Each application has independently computed public test outputs, at least 20 cases, invalid-input examples, hints and an SE reference program. Applications require the original runtime rather than the limited teaching interpreter. The learning order is default; difficulty sorting and application-only filtering are available. Reference length is guidance only, not a grading requirement.

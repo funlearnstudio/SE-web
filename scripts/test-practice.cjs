@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('nod
 const cache=new Map();
 function load(f){f=path.resolve(f);if(cache.has(f))return cache.get(f).exports;const m={exports:{}};cache.set(f,m);const js=ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;vm.runInNewContext(js,{module:m,exports:m.exports,require:n=>load(path.resolve(path.dirname(f),n+'.ts')),console},{filename:f});return m.exports;}
 const {problems,categories,byId}=load('lib/practice.ts'),{runLab}=load('lib/lab-engine.ts'),{moduleByName}=load('lib/modules.ts'),{lessonBySlug}=load('lib/lessons.ts');
-assert(problems.length>=150);assert.equal(new Set(problems.map(p=>p.id)).size,problems.length);
+assert.equal(problems.length,200);const applications=problems.filter(p=>p.kind==='application');assert.equal(applications.length,40);for(const p of applications){const index=problems.indexOf(p);assert.equal(problems[index-1].id,p.after,p.id);assert(p.solution.split('\n').filter(s=>s.trim()&&!s.trim().startsWith('#')).length>=10,p.id);assert(p.cases.length>=20,p.id);}assert.equal(new Set(problems.map(p=>p.number)).size,200);assert.equal(problems.filter(p=>p.kind!=='application').length,160);for(const p of categories)assert.equal(applications.filter(a=>a.category===p.id).length,5);assert.equal(new Set(problems.map(p=>p.id)).size,problems.length);
 for(const c of categories){assert(lessonBySlug[c.lesson]);assert(problems.some(p=>p.category===c.id));}
 const {judgePractice}=load('lib/practice-judge.ts');
 const {judgeLanguages,equivalentOutput}=load('lib/judge-languages.ts');
