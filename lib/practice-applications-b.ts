@@ -3057,7 +3057,7 @@ export const applicationsB = [
       "en": "Split then compare complete tags rather than substrings."
     },
     "starter": "use text\n# Your code\n",
-    "solution": "use text\nread n:Int\nread target:Text\ntotal = 0\nsongs = 0\noccurrences = 0\nbest = 0\nbest_id = 0\nfor i in 1..n\n    read raw:Text\n    parts = text.split raw \",\"\n    count = parts.len\n    total += count\n    hits = 0\n    for j in 0..(count - 1)\n        tag = text parts[j]\n        if tag == target\n            hits += 1\n    if hits > 0\n        songs += 1\n        occurrences += hits\n    if count > best\n        best = count\n        best_id = i\nsay total\nsay songs\nsay occurrences\nsay best_id\nsay best",
+    "solution": "use text\nread n:Int\nread target:Text\ntotal = 0\nsongs = 0\noccurrences = 0\nbest = 0\nbest_id = 0\nfor i in 1..n\n    read raw:Text\n    parts = text.split raw \",\"\n    count = parts.len\n    total += count\n    hits = 0\n    for j in 0..(count - 1)\n        tag = string parts[j]\n        if tag == target\n            hits += 1\n    if hits > 0\n        songs += 1\n        occurrences += hits\n    if count > best\n        best = count\n        best_id = i\nsay total\nsay songs\nsay occurrences\nsay best_id\nsay best",
     "cases": [
       {
         "input": "1 pop pop,pop",
