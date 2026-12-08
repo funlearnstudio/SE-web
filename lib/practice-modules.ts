@@ -1527,8 +1527,8 @@ export const modulePractice = [
       "en": "JSON array sum"
     },
     "description": {
-      "zh": "輸入無空白 JSON 整數陣列（1 到 10 筆），解析後加總。",
-      "en": "Parse compact JSON integer array of 1–10 elements and sum it."
+      "zh": "輸入無空白 JSON 陣列，內含恰好三個整數。使用 json.parse 解析，將三個元素轉為 Int 後加總。",
+      "en": "Parse a compact JSON array of exactly three integers, convert its elements to Int, and sum them."
     },
     "input": {
       "zh": "依序讀取 raw:Text（空白分隔）。",
@@ -1539,18 +1539,18 @@ export const modulePractice = [
       "en": "Print only the required result."
     },
     "starter": "use json\nread raw:Text\n# Your code\n",
-    "solution": "use json\nread raw:Text\nvalues = json.parse raw\ntotal = 0\nfor x in values\n    total += x\nsay total",
+    "solution": "use json\nread raw:Text\nvalues = json.parse raw\na = int values[0]\nb = int values[1]\nc = int values[2]\nsay a + b + c",
     "cases": [
       {
         "input": "[1,2,3]",
         "output": "6"
       },
       {
-        "input": "[-5,3]",
-        "output": "-2"
+        "input": "[-5,3,1]",
+        "output": "-1"
       },
       {
-        "input": "[0]",
+        "input": "[0,0,0]",
         "output": "0"
       },
       {
