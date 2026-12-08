@@ -1,0 +1,3 @@
+#!/bin/bash
+set -e
+exec "$SE_RUNTIME_BIN" check "$1"

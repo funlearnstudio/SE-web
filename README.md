@@ -65,3 +65,7 @@ Twelve tools under /lab: search, reference, cookbook, style, changelog, roadmap,
 Dedicated /practice area: 160 bilingual problems, eight categories and five difficulty levels. /lab/judge redirects to /practice. Online AC is distinct from locally self-checked completion. CI validates reference solutions and test outputs against the released SE CLI.
 
 Practice v2 test bank: every task has at least 20 distinct raw input cases with independently calculated expected answers. Finite input domains use whitespace variants after exercising distinct values. Invalid inputs are documented separately and ungraded because the original tasks do not define a required output for them. Judge regressions cover AC, WA, CE, RE and execution limits. Old passes require revalidation; old local data and source drafts are retained.
+
+## Multi-language practice
+
+SE, Python, C++, C and Java language selection, separate browser drafts and local verifier. Optional private-beta native Piston adapter; see [judge setup](judge/README.md). No configured executor means no remote execution. The existing teaching judge is preserved.

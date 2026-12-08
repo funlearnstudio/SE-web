@@ -1,0 +1,4 @@
+#!/bin/bash
+set -e
+# Installed package location is resolved by the package environment.
+exec "$SE_RUNTIME_BIN" run "$1"

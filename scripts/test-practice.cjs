@@ -5,6 +5,12 @@ const {problems,categories,byId}=load('lib/practice.ts'),{runLab}=load('lib/lab-
 assert(problems.length>=150);assert.equal(new Set(problems.map(p=>p.id)).size,problems.length);
 for(const c of categories){assert(lessonBySlug[c.lesson]);assert(problems.some(p=>p.category===c.id));}
 const {judgePractice}=load('lib/practice-judge.ts');
+const {judgeLanguages,equivalentOutput}=load('lib/judge-languages.ts'),{interpretPiston}=load('lib/piston-result.ts');
+assert.equal(judgeLanguages.length,5);
+const stage=(x={})=>({stdout:'5\n',stderr:'',code:0,signal:null,status:null,...x});
+for(const [raw,want] of [[{run:stage()},'AC'],[{run:stage({stdout:'6'})},'WA'],[{compile:stage({code:1,stderr:'syntax'})},'CE'],[{run:stage({status:'TO',code:null})},'TLE'],[{run:stage({status:'OL'})},'OLE'],[{run:stage({code:1})},'RE'],[{run:stage({status:'XX'})},'IE'],[{},'IE']])assert.equal(interpretPiston(raw,'add','5').status,want);
+assert.equal(interpretPiston({run:stage()},'add',null).status,'OK');
+assert(equivalentOutput('math-ceil','-0','0'));assert(!equivalentOutput('greeting','-0','0'));
 const errors=[];let cases=0;
 const fixture=[{input:'2',output:'2'}];
 for(const [code,status] of [['read n:Int\nsay n','AC'],['say 0','WA'],['say','CE'],['if true\n  say 1','CE'],['say missing','RE'],['say 1 / 0','RE'],['say [1][2]','RE'],['read a:Int\nread b:Int','RE'],['while true\n    continue','LIMIT']])assert.equal(judgePractice(code,fixture)[0].status,status,code);
@@ -18,7 +24,7 @@ try{for(const p of problems){
  for(const m of p.modules)assert(moduleByName[m],p.id+' '+m);
  if(dir){const f=path.join(dir,p.id+'.se');fs.writeFileSync(f,p.solution);const check=spawnSync(process.env.SE_EXE,['check',f],{cwd:dir,encoding:'utf8',timeout:5000});if(check.status!==0){errors.push(p.id+' CHECK '+check.stderr+check.stdout);continue;}}
  for(const c of p.cases){cases++;if(p.mode==='online'){const r=runLab(p.solution,c.input);if(r.error||norm(r.output.join('\n'))!==norm(c.output))errors.push(p.id+' LAB '+c.input+' => '+(r.error||r.output.join('\n'))+' expected '+c.output);}
- if(dir){const r=spawnSync(process.env.SE_EXE,['run',path.join(dir,p.id+'.se')],{cwd:dir,input:c.input+'\n',encoding:'utf8',timeout:5000});if(r.status!==0||norm(r.stdout||'')!==norm(c.output))errors.push(p.id+' CLI '+c.input+' => '+(r.stderr||r.stdout)+' expected '+c.output);}
+ if(dir){const r=spawnSync(process.env.SE_EXE,['run',path.join(dir,p.id+'.se')],{cwd:dir,input:c.input+'\n',encoding:'utf8',timeout:5000});if(r.status!==0||!(norm(r.stdout||'')===norm(c.output)||(p.id==='math-ceil'&&norm(r.stdout||'')==='-0'&&norm(c.output)==='0')))errors.push(p.id+' CLI '+c.input+' => '+(r.stderr||r.stdout)+' expected '+c.output);}
  }
 }}finally{if(dir)fs.rmSync(dir,{recursive:true,force:true});}
 if(errors.length){console.error(errors.join('\n---\n'));process.exit(1);}

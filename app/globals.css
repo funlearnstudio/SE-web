@@ -462,3 +462,5 @@ main { min-height: calc(100vh - 250px); }
 .practice-sample pre{margin:4px 0 12px}
 @media(max-width:850px){.practice-workspace{grid-template-columns:minmax(0,1fr)}.practice-categories{grid-template-columns:repeat(2,minmax(0,1fr))}.practice-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:550px){.practice-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.practice-workspace>*{padding:14px}.practice-editor{height:300px}}
+
+.judge-language-label {display:grid;gap:7px;font-weight:700;margin-bottom:12px}.judge-language-label select {width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit;font:inherit}.judge-native-toggle {display:flex;align-items:center;gap:8px;font-size:13px}.multi-judge .lab-editor {height:360px}.multi-judge progress{width:100%;accent-color:var(--purple)}.multi-judge .example-tabs{flex-wrap:wrap}
