@@ -47,3 +47,7 @@ The `/playground` page is a browser simulator for core learning syntax. It does 
 ## Source alignment
 
 The built-in module list and API catalog track the `funlearnstudio/SE` repository and its VS Code `language-data.js` definitions. The site includes the SE 0.10.2 scientific module catalog. Core language lessons retain **SE 0.8.0** features, with installation and scientific workflows updated for **SE 0.10.2**; **SE Web 0.8** is the separate Web language and Browser API documentation version. The experimental SE-written compiler is suspended. Native AI, Autograd and GPU APIs require the installed CLI; Metal matmul is verified and CUDA hardware remains unverified. The browser Playground remains a learning simulator rather than an implementation of the complete production compiler.
+
+## SE 0.10.4
+
+The website documents native IntelliSense and diagnostics, links VSIX 0.11.3, and uses the release-pinned 0.10.4 WebAssembly compiler. The general Playground remains a teaching simulator.

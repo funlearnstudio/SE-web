@@ -26,6 +26,7 @@ export default function LearnPage() {
               ? '核心語法沿用 SE 0.8.0 的 read、型別／多維陣列及開發工具；0.10.1 提供原生科學運算、AI 與 GPU 矩陣乘法；自編譯器已暫停。SE Web 0.8 是另一組 Web 語法文件；網頁模擬器不等於原生 SE 執行期。'
               : 'Core lessons retain the SE 0.8.0 language features; SE 0.10.1 provides native scientific computing, AI and GPU matmul; selfhost is suspended. SE Web 0.8 refers to the separate Web language documentation, not a guarantee that all native SE APIs run in the browser simulator.'}
           </div>
+          <div className="notice"><Link href="/tools">{zh?'SE 0.10.4 新增：IntelliSense、錯誤診斷與 CLI 開發工具教學':'New in SE 0.10.4: IntelliSense, diagnostics and CLI developer tools'}</Link></div>
           <div className="lesson-list">
             {syntaxLessons.map((lesson) => (
               <Link key={lesson.slug} href={`/learn/${lesson.slug}`} className="lesson-card">

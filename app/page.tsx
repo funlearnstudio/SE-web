@@ -14,9 +14,9 @@ export default function HomePage() {
         <div className="hero-copy">
           <div className="hero-logo-row">
             <Image src="/se-logo.png" alt="SE language logo" width={72} height={72} priority />
-            <span>SE PROGRAMMING LANGUAGE · 0.10.2</span>
+            <span>SE PROGRAMMING LANGUAGE · 0.10.4</span>
           </div>
-          <h1>{zh ? 'SE 0.10.2：簡單，從第一行到更大的程式。' : 'SE 0.10.2: simple from the first line onward.'}</h1>
+          <h1>{zh ? 'SE 0.10.4：簡單，從第一行到更大的程式。' : 'SE 0.10.4: simple from the first line onward.'}</h1>
           <p>
             {zh
               ? 'SE 是一門低標點、重視安全性的程式語言。使用同一套清楚的語法進行直譯執行、Native build、Web 開發與多種生態系整合。'
@@ -25,7 +25,7 @@ export default function HomePage() {
           <div className="hero-actions">
             <Link className="button-primary" href="/learn">{zh ? '開始學 SE' : 'Start learning'}</Link>
             <Link className="button-secondary" href="/playground">{zh ? '開啟線上模擬器' : 'Open playground'}</Link>
-            <Link className="button-quiet" href="/install">{zh ? '0.10.2 安裝與指令' : '0.10.2 installation and commands'}</Link>
+            <Link className="button-quiet" href="/install">{zh ? '0.10.4 安裝與指令' : '0.10.4 installation and commands'}</Link>
           </div>
         </div>
         <div className="hero-panel" aria-label="SE code example">
@@ -67,7 +67,7 @@ export default function HomePage() {
             <article className="feature-card">
               <div className="feature-icon">✓</div>
               <h3>{zh ? '靜態檢查' : 'Static checking'}</h3>
-              <p>{zh ? 'se check 在執行前檢查程式，VS Code 診斷也沿用同一套 checker。' : 'se check catches issues before execution, and the VS Code diagnostics use the same checker.'}</p>
+              <p>{zh ? '編譯器提供彩色錯誤範圍、錯誤代碼、原因與拼字建議。VS Code 使用同一套 checker。' : 'Compiler diagnostics highlight error ranges, codes, reasons and spelling suggestions. VS Code uses the same checker.'}</p>
             </article>
             <article className="feature-card">
               <div className="feature-icon">→</div>
@@ -83,6 +83,15 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="section-tight">
+        <div className="container install-band">
+          <div>
+            <h2>{zh?'SE 0.10.4 · 智慧開發工具':'SE 0.10.4 · Developer experience'}</h2>
+            <p>{zh?'原生 SE 函式簽名、型別提示、50 項語法說明、彩色錯誤與快速修正。':'Native SE signatures, type hover, 50 reference topics, colored diagnostics and quick fixes.'}</p>
+          </div>
+          <Link className="button-primary" href="/tools">{zh?'探索 IntelliSense 與診斷':'Explore IntelliSense and diagnostics'}</Link>
+        </div>
+      </section>
       <section className="section-tight">
         <div className="container install-band">
           <div>

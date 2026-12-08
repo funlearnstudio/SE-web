@@ -11,16 +11,16 @@ export default function WebPage() {
   return (
     <div className="container" style={{ paddingBottom: 72 }}>
       <PageIntro
-        eyebrow="SE WEB 0.8 · SE CLI 0.10.3"
+        eyebrow="SE WEB 0.8 · SE CLI 0.10.4"
         title={zh ? '用 SE 描述 Web component' : 'Build Web components with SE'}
         description={zh ? 'SE Web 保留熟悉的 HTML、CSS 與 browser 概念，同時沿用 make、縮排與 SE control flow。' : 'SE Web keeps HTML, CSS, and browser concepts recognizable while reusing make, indentation, and familiar SE control flow.'}
       />
       <div className="notice">
-        {zh ? 'SE Web 0.8 是 Web 語言／Browser API 文件版本；本頁包含 0.10.3 的新功能，請以 Releases 為準，Web 文件版本與 CLI 發行版本分開管理。Web build 產生 HTML、CSS、JavaScript 及 TypeScript-compatible app.ts；進階瀏覽器操作仍可能需要 native escape hatch。' : 'SE Web 0.8 identifies the Web language and Browser API documentation. This page covers the 0.10.3 features; check Releases for availability. Web build emits HTML, CSS, JavaScript and TypeScript-compatible app.ts; advanced browser features may still need a native escape hatch.'}
+        {zh ? 'SE Web 0.8 是 Web 語言／Browser API 文件版本；本頁包含 0.10.4 的新功能，請以 Releases 為準，Web 文件版本與 CLI 發行版本分開管理。Web build 產生 HTML、CSS、JavaScript 及 TypeScript-compatible app.ts；進階瀏覽器操作仍可能需要 native escape hatch。' : 'SE Web 0.8 identifies the Web language and Browser API documentation. This page covers the 0.10.4 features; check Releases for availability. Web build emits HTML, CSS, JavaScript and TypeScript-compatible app.ts; advanced browser features may still need a native escape hatch.'}
       </div>
       <section className="section-tight">
-        <div className="section-heading"><div><h2>{zh ? "SE 0.10.3 的 Web 開發流程" : "SE 0.10.3 Web workflow"}</h2><p>{zh ? "使用正式 SE CLI 建立、檢查並編譯 Web 專案。一般 Playground 為教學模擬器；Web Playground 使用正式 WebAssembly 編譯器（需 Release 資產）。" : "Use the official CLI to create, check and compile Web projects. The general Playground is a simulator; Web Playground uses the official WASM Web compiler when the release asset is available."}</p></div></div>
-        <CodeBlock title="Terminal" code={"se --version                 # SE 0.10.3\nse new web mysite\nse web check app.se\nse fmt app.se\nse web build app.se dist"} />
+        <div className="section-heading"><div><h2>{zh ? "SE 0.10.4 的 Web 開發流程" : "SE 0.10.4 Web workflow"}</h2><p>{zh ? "使用正式 SE CLI 建立、檢查並編譯 Web 專案。一般 Playground 為教學模擬器；Web Playground 使用正式 WebAssembly 編譯器（需 Release 資產）。" : "Use the official CLI to create, check and compile Web projects. The general Playground is a simulator; Web Playground uses the official WASM Web compiler when the release asset is available."}</p></div></div>
+        <CodeBlock title="Terminal" code={"se --version                 # SE 0.10.4\nse new web mysite\nse web check app.se\nse fmt app.se\nse web build app.se dist"} />
         <p><a href="https://github.com/funlearnstudio/SE/releases" target="_blank" rel="noreferrer">{zh ? "查看正式編譯器 Releases" : "View official compiler releases"}</a> · <a href="https://github.com/funlearnstudio/SE/blob/main/docs/web-language-0.8-zh-TW.md" target="_blank" rel="noreferrer">{zh ? "Web 語言原始規格" : "Web language source specification"}</a></p>
       </section>
       <section className="section-tight">

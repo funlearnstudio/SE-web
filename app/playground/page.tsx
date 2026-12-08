@@ -145,8 +145,8 @@ export default function PlaygroundPage() {
           <pre className="output-console">{output}</pre>
           <div className="playground-note">
             {zh
-              ? '模擬器支援 break、continue（SE 0.10.2），以及 read、指定長度與多維陣列。read 從上方 stdin 文字框跨空白與換行讀取，沒有互動提示；ask 仍使用瀏覽器提示框。此處是教學用瀏覽器模擬器，不是完整 C++ 編譯器；0.10.2 原生 Autograd、CNN、RNN、Transformer 與 Metal/CUDA GPU 運算請使用本機 CLI；不支援原生程序、真實檔案系統或未接入的原生 API。請用正式 SE CLI 驗證競賽程式與 Native build。'
-              : 'The learning simulator supports break and continue (SE 0.10.2), read, and typed or multidimensional Lists. read consumes whitespace-separated tokens from the stdin field without prompting, while ask still uses browser prompts. This is not the full C++ compiler or native runtime. Use the installed SE 0.10.2 CLI for native Autograd, CNN, RNN, Transformer and Metal/CUDA GPU operations. Use the official SE CLI to validate contest submissions, real filesystem access, and native builds.'}
+              ? '模擬器支援 break、continue（SE 0.10.2），以及 read、指定長度與多維陣列。read 從上方 stdin 文字框跨空白與換行讀取，沒有互動提示；ask 仍使用瀏覽器提示框。此處是教學用瀏覽器模擬器，不是完整 C++ 編譯器；0.10.4 原生 Autograd、CNN、RNN、Transformer 與 Metal/CUDA GPU 運算請使用本機 CLI；不支援原生程序、真實檔案系統或未接入的原生 API。請用正式 SE CLI 驗證競賽程式與 Native build。'
+              : 'The learning simulator supports break and continue (SE 0.10.2), read, and typed or multidimensional Lists. read consumes whitespace-separated tokens from the stdin field without prompting, while ask still uses browser prompts. This is not the full C++ compiler or native runtime. Use the installed SE 0.10.4 CLI for native Autograd, CNN, RNN, Transformer and Metal/CUDA GPU operations. Use the official SE CLI to validate contest submissions, real filesystem access, and native builds.'}
           </div>
         </section>
       </div>

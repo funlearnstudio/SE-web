@@ -1,7 +1,7 @@
 import { modules } from './modules';
 
 const SE_KEYWORDS = new Set('if else match case try for in while repeat break continue give fail wait await and or not use make type html css js style when page native read'.split(' '));
-const SE_TYPES = new Set('Int Num Text Bool Bytes List Map Set Function Unknown Option Result Task'.split(' '));
+const SE_TYPES = new Set('Int Num Text Bool Bytes List Map Set Function Unknown Option Result Task None Path File Duration Time Error'.split(' '));
 const SE_BUILTINS = new Set('say ask set bytes int integer num double float text string bool boolean char'.split(' '));
 const SE_CONSTANTS = new Set(['true', 'false', 'none']);
 const SE_MODULES = new Set([...modules.map((item) => item.name), 'webui', 'browser', 'ui']);
@@ -31,9 +31,9 @@ export function highlightSe(source: string) {
       const value = word[0];
       if (declaration) { push(declaration === 'function' ? 'function' : 'type-name', value); declaration = null; }
       else if (SE_CONSTANTS.has(value)) push('constant', value);
+      else if (source[index - 1] === '.') push('member', value);
       else if (SE_TYPES.has(value)) push('type', value);
       else if (SE_BUILTINS.has(value)) push('builtin', value);
-      else if (source[index - 1] === '.') push('member', value);
       else if (SE_MODULES.has(value)) push('module', value);
       else if (/^\s*$/.test(source.slice(source.lastIndexOf('\n', index - 1) + 1,index)) && WEB_TAGS.has(value)) push('function',value);
       else if (/^\s*$/.test(source.slice(source.lastIndexOf('\n', index - 1) + 1,index)) && WEB_CSS.has(value)) push('member',value);

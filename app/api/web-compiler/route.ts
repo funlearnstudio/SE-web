@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
-const version = '0.10.3';
+const version = '0.10.4';
 const name = 'se-web-compiler-' + version + '.mjs';
 const base = 'https://github.com/funlearnstudio/SE/releases/download/v' + version + '/';
 

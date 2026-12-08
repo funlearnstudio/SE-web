@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { CodeBlock } from '@/components/CodeBlock';
 import { PageIntro } from '@/components/PageIntro';
 import { useLanguage } from '@/components/LanguageProvider';
@@ -10,7 +11,7 @@ export default function InstallPage() {
   return (
     <div className="container" style={{ paddingBottom: 72 }}>
       <PageIntro
-        eyebrow="INSTALL SE 0.10.2"
+        eyebrow="INSTALL SE 0.10.4"
         title={zh ? '安裝與核心工作流程' : 'Install and start building'}
         description={zh ? '預編譯版本可直接使用 REPL、run、check、check-all、test 與 web build。Native `se build` 另外需要 C++20 compiler。' : 'The prebuilt release supports the REPL, run, check, check-all, test, and web build. Native `se build` additionally requires a C++20 compiler.'}
       />
@@ -29,13 +30,15 @@ export default function InstallPage() {
 
       <section className="section-tight">
         <div className="section-heading"><div><h2>{zh ? '每天會用到的指令' : 'The core workflow'}</h2><p>{zh ? '檢查、執行、測試、Native build 和 Web build 使用同一個 `se` CLI。' : 'Check, run, test, build native programs, and compile Web projects through one `se` CLI.'}</p></div></div>
-        <CodeBlock title="Terminal" code={'se --version                 # 0.10.2\nse ccheck app.se             # C++ static checking\nse check-all .                # project checks\nse crun app.se               # C++ implementation\nse test .                    # tests\nse fmt app.se                # format\nse fmt --check app.se        # format CI check\nse trace app.se              # executed statements\nse debug app.se              # step debugger\nse pkg init                  # local package setup\nse lsp                       # Node.js language server\nse cbuild app.se             # C++20 native build\nse new web mysite            # Web project\nse web build app.se dist     # Web compiler'} />
+        <CodeBlock title="Terminal" code={'se --version                 # 0.10.4\nse check app.se              # C++ static checking\nse check-all .                # project checks\nse run app.se                # C++ implementation\nse test .                    # tests\nse fmt app.se                # format\nse fmt --check app.se        # format CI check\nse trace app.se              # executed statements\nse debug app.se              # step debugger\nse pkg init                  # local package setup\nse explain make              # keyword help\nse symbols app.se            # resolved symbol types\nse lsp                       # Node.js language server\nse build app.se              # C++20 native build\nse new web mysite            # Web project\nse web check app.se          # Web syntax check\nse web build app.se dist     # Web compiler'} />
       </section>
 
       <section className="section-tight">
-        <div className="section-heading"><div><h2>{zh ? 'VS Code 0.11.1 擴充套件' : 'VS Code 0.11.1 extension'}</h2><p>{zh ? '從 GitHub Release 下載 se-language-0.11.1.vsix，使用 VS Code 的 Extensions → … → Install from VSIX 安裝；擴充套件不會自動更新 CLI。' : 'Download se-language-0.11.1.vsix from the GitHub Release, then select Extensions → … → Install from VSIX. Installing the extension does not update your CLI.'}</p></div></div>
-        <p><a href="https://github.com/funlearnstudio/SE/releases/tag/v0.10.2" target="_blank" rel="noreferrer">{zh ? 'SE 0.10.2 正式下載頁' : 'Download SE 0.10.2 release'}</a> · <a href="https://github.com/funlearnstudio/SE/releases/download/v0.10.2/se-language-0.11.1.vsix">{zh ? "下載 VSIX" : "Download VSIX"}</a></p>
+        <div className="section-heading"><div><h2>{zh ? 'VS Code 0.11.3 擴充套件' : 'VS Code 0.11.3 extension'}</h2><p>{zh ? '從 GitHub Release 下載 se-language-0.11.3.vsix，使用 VS Code 的 Extensions → … → Install from VSIX 安裝；擴充套件不會自動更新 CLI。' : 'Download se-language-0.11.3.vsix from the GitHub Release, then select Extensions → … → Install from VSIX. Installing the extension does not update your CLI.'}</p></div></div>
+        <p><a href="https://github.com/funlearnstudio/SE/releases/tag/v0.10.4" target="_blank" rel="noreferrer">{zh ? 'SE 0.10.4 正式下載頁' : 'Download SE 0.10.4 release'}</a> · <a href="https://github.com/funlearnstudio/SE/releases/download/v0.10.4/se-language-0.11.3.vsix">{zh ? "下載 VSIX" : "Download VSIX"}</a></p>
       </section>
+
+      <div className="notice">{zh?'請同時更新 CLI 0.10.4 與 VSIX 0.11.3，才能使用編譯器型別資訊及新版錯誤建議。':'Update both CLI 0.10.4 and VSIX 0.11.3 for compiler-backed types and new diagnostic suggestions.'} <Link href="/tools">{zh?'查看 IntelliSense 與診斷教學':'Read the IntelliSense and diagnostics guide'}</Link></div>
 
       <section className="section-tight">
         <div className="section-heading"><div><h2>{zh ? '從原始碼編譯 SE' : 'Build SE from source'}</h2><p>{zh ? '適合要開發 compiler/runtime 或使用 main 最新 source 的情況。' : 'Use this path when developing the compiler/runtime or testing the latest main source.'}</p></div></div>

@@ -327,3 +327,15 @@ main { min-height: calc(100vh - 250px); }
 .web-autocomplete button { display:grid; grid-template-columns:minmax(80px,.55fr) 1fr; width:100%; gap:3px 12px; text-align:left; color:#ddd5e9; background:transparent; border:0; border-radius:5px; padding:8px; cursor:pointer; }
 .web-autocomplete button:hover { background:#413650; }
 .web-autocomplete code { color:#dcdcaa; } .web-autocomplete small { grid-column:1/-1; color:#a6acc5; font-family:var(--font-mono); }
+
+/* Developer tools guide and illustrative editor panels. */
+.tools-demo-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; align-items:start; margin:20px 0; }
+.tools-hover-panel,.tools-reference-grid { min-width:0; }
+.tools-hover,.tools-diagnostic { background:#1e1e1e; border:1px solid #454545; border-radius:10px; color:#d4d4d4; padding:18px; line-height:1.65; overflow-wrap:anywhere; }
+.tools-hover pre,.tools-diagnostic pre { font-family:var(--font-mono); white-space:pre-wrap; margin:0 0 12px; background:transparent; }
+.tools-hover > div { border-top:1px solid #454545; padding-top:12px; }
+.tools-hover p,.tools-diagnostic p { margin:8px 0 14px; }
+.tools-error { color:#f87171; }.tools-suggestion {color:#e5c07b;}.tools-hint {color:#56b6c2;}.tools-success {color:#86d39a;}
+.tools-reference-grid { display:grid; grid-template-columns:minmax(150px,1fr) minmax(0,2fr); gap:20px; }
+.tools-topic-list { display:flex; flex-wrap:wrap; gap:7px; align-content:start; }
+@media(max-width:760px){.tools-demo-grid,.tools-reference-grid{grid-template-columns:1fr;}}

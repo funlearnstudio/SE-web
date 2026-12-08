@@ -21,6 +21,7 @@ export function SiteFooter() {
         <div>
           <strong>{language === 'en' ? 'Tools' : '工具'}</strong>
           <Link href="/playground">{language === 'en' ? 'Playground' : '線上模擬器'}</Link>
+          <Link href="/tools">{language === "en" ? "IntelliSense & diagnostics" : "智慧提示與診斷"}</Link>
           <Link href="/install">{language === 'en' ? 'Install SE' : '安裝 SE'}</Link>
           <a href="https://github.com/funlearnstudio/SE/releases" target="_blank" rel="noreferrer">Releases</a>
         </div>

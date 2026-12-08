@@ -160,7 +160,7 @@ export default function WebPlayground() {
         } else setMessage('Invalid compiler result.');
         stop();
       };
-      w.onerror=()=>{if(worker.current!==w)return;setMessage(zh?'無法載入正式編譯器；請確認 0.10.3 Release 已包含 WASM 資產。':'Official compiler unavailable. Check the 0.10.3 Release for its WASM asset.');stop();};
+      w.onerror=()=>{if(worker.current!==w)return;setMessage(zh?'無法載入正式編譯器；請確認 0.10.4 Release 已包含 WASM 資產。':'Official compiler unavailable. Check the 0.10.4 Release for its WASM asset.');stop();};
       timeout.current=setTimeout(()=>{setMessage(zh?'編譯逾時，已停止。':'Compilation timed out and was stopped.');stop();},45000);
       w.postMessage(code);
     }catch(error){setMessage(String(error));stop();}
@@ -187,7 +187,7 @@ export default function WebPlayground() {
     const a=document.createElement('a');a.href=url;a.download=names[key];a.click();URL.revokeObjectURL(url);
   };
   return <div className="container" style={{paddingBottom:72}}>
-    <PageIntro eyebrow="SE WEB COMPILER · 0.10.3" title={zh?'真正的 SE Web 編譯器':'Actual SE Web compiler'} description={zh?'使用 C++ Web 編譯器的 WebAssembly 版本，在瀏覽器編譯 HTML、CSS、JS 和 TS。webui 已內建，不需 use。':'Compile HTML, CSS, JS and TS with the C++ Web compiler built as WebAssembly. webui is built in; no use required.'}/>
+    <PageIntro eyebrow="SE WEB COMPILER · 0.10.4" title={zh?'真正的 SE Web 編譯器':'Actual SE Web compiler'} description={zh?'使用 C++ Web 編譯器的 WebAssembly 版本，在瀏覽器編譯 HTML、CSS、JS 和 TS。webui 已內建，不需 use。':'Compile HTML, CSS, JS and TS with the C++ Web compiler built as WebAssembly. webui is built in; no use required.'}/>
     <div className="example-tabs">{examples.map(e=><button className="example-tab" key={e.name} onClick={()=>load(e.code)}>{e.name}</button>)}</div>
     <div className="web-compiler-grid">
       <section className="editor-pane">

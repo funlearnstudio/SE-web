@@ -10,6 +10,7 @@ const links = [
   { href: '/modules', en: 'Modules', zh: '函式庫' },
   { href: '/playground', en: 'Playground', zh: '線上模擬器' },
   { href: '/web', en: 'SE Web', zh: 'SE Web' },
+  { href: '/tools', en: 'Tools', zh: '開發工具' },
   { href: '/install', en: 'Install', zh: '安裝' }
 ];
 
@@ -23,7 +24,7 @@ export function SiteHeader() {
         <Link href="/" className="brand" aria-label="SE home">
           <Image src="/se-logo.png" alt="SE" width={38} height={38} priority />
           <span>SE</span>
-          <span className="version-chip">0.10.2</span>
+          <span className="version-chip">0.10.4</span>
         </Link>
         <nav className="main-nav" aria-label="Main navigation">
           {links.map((link) => {
