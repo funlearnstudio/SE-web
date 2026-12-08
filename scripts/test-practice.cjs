@@ -7,6 +7,11 @@ for(const c of categories){assert(lessonBySlug[c.lesson]);assert(problems.some(p
 const {judgePractice}=load('lib/practice-judge.ts');
 const {judgeLanguages,equivalentOutput}=load('lib/judge-languages.ts');
 const {browserRuntimeSupported}=load('lib/browser-judge.ts');
+const {workerSource,browserJudgeDocument}=load('lib/browser-judge-source.ts');
+// Validate embedded JavaScript too: TypeScript cannot see syntax errors inside strings.
+new vm.Script(workerSource,{filename:'browser-judge-worker.js'});
+const frame=browserJudgeDocument().match(/<script>([\s\S]*)<\/script>/)[1];
+new vm.Script(frame,{filename:'browser-judge-frame.js'});
 assert(browserRuntimeSupported('python')&&browserRuntimeSupported('cpp')&&browserRuntimeSupported('c'));assert(browserRuntimeSupported('se')&&!browserRuntimeSupported('java'));
 assert.equal(judgeLanguages.length,4);
 assert(equivalentOutput('math-ceil','-0','0'));assert(!equivalentOutput('greeting','-0','0'));

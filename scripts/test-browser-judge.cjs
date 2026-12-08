@@ -19,6 +19,7 @@ const bundle='const modules={},cache={};'+code+'\nfunction load(n){n=n.replace(/
    {lang:'python',source:'print("x"*9000)',cases:[['','','OLE']]},
   ];
   if(fs.existsSync('public/se-runtime-0.10.4.mjs'))tests.push({lang:'se',source:'read a:Int\nread b:Int\nsay a + b',cases:[['2 3\n','5','AC'],['-7 4\n','-3','AC']]},{lang:'se',source:'use math\nsay math.sqrt 81',cases:[['','9','AC']]},{lang:'se',source:'say missing',prepare:'CE'});
+  if(process.env.SE_BROWSER_ONLY==='se')assert(tests.some(t=>t.lang==='se'),'Missing SE runtime asset; no smoke tests would run');
   const failures=[];
   for(const t of tests.filter(t=>!process.env.SE_BROWSER_ONLY||t.lang===process.env.SE_BROWSER_ONLY)){
    try{
