@@ -209,7 +209,7 @@ main { min-height: calc(100vh - 250px); }
 .info-card strong { display: block; margin-bottom: 8px; font-size: 13px; }
 .info-card p { margin: 0; color: var(--muted); font-size: 12px; }
 
-.playground-shell { display: grid; grid-template-columns: 1fr 1fr; min-height: 590px; border: 1px solid #d3c8ed; background: white; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 72px; }
+.playground-shell { display: grid; grid-template-columns: 1fr 1fr; min-height: 0; border: 1px solid #d3c8ed; background: white; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); margin-bottom: 72px; }
 .editor-pane, .output-pane { min-width: 0; display: flex; flex-direction: column; }
 .editor-pane { background: #1f1c29; }
 .output-pane { background: #fdfcff; border-left: 1px solid #d8d0e8; }
@@ -220,7 +220,10 @@ main { min-height: calc(100vh - 250px); }
 .editor-actions { display: flex; gap: 7px; }
 .run-button { border: 0; background: var(--purple); color: white; border-radius: 9px; padding: 7px 12px; font-size: 12px; font-weight: 750; cursor: pointer; }
 .reset-button { border: 1px solid #4b4559; background: transparent; color: #c9c0d6; border-radius: 9px; padding: 6px 10px; font-size: 12px; cursor: pointer; }
-.code-editor-wrap { position: relative; flex: 1; min-height: 1350px; overflow: hidden; background: #1f1c29; }
+.code-editor-wrap { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #1f1c29; }
+.playground-shell .code-editor-wrap { flex: none; height: clamp(340px, 52vh, 460px); }
+.playground-shell .playground-toolbar { flex-shrink: 0; }
+.playground-shell .output-console { min-height: 100px; max-height: 300px; }
 .code-editor, .code-highlight { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; border: 0; padding: 18px 20px; font: 13px/1.7 var(--font-mono); tab-size: 4; white-space: pre; overflow: auto; }
 .code-highlight { pointer-events: none; color: #d4d4d4; background: transparent; scrollbar-width: none; }
 .code-highlight::-webkit-scrollbar { display: none; }
@@ -287,6 +290,7 @@ main { min-height: calc(100vh - 250px); }
   .docs-sidebar strong { display: none; }
   .sidebar-link { white-space: nowrap; }
   .playground-shell { grid-template-columns: 1fr; }
+  .playground-shell .code-editor-wrap { height: clamp(300px, 46vh, 380px); }
   .output-pane { min-height: 270px; border-left: 0; border-top: 1px solid #d8d0e8; }
 }
 
