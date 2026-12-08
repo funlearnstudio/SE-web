@@ -86,7 +86,7 @@ assert.deepEqual(output("n = 0\nwhile n < 6\n    n += 1\n    if n == 2\n        
 assert.deepEqual(output("n = 0\nrepeat 8\n    n += 1\n    if n == 1\n        continue\n    if n == 3\n        break\n    say n\nsay n", []), ["2","3"]);
 assert.deepEqual(output("total = 0\nrepeat 3\n    for j in 1..5\n        if j == 2\n            continue\n        if j == 4\n            break\n        total += j\nsay total", []), ["12"]);
 assert.deepEqual(output("for i in 1..3\n    try\n        if i == 1\n            continue\n        if i == 3\n            break\n        say i\n    else err\n        say 99", []), ["2"]);
-assert.deepEqual(output("make f -> Int\n    repeat 3\n        give 9\n    give 0\nsay f", []), ["9"]);
+assert.deepEqual(output("make f n:Int -> Int\n    repeat 3\n        give n\n    give 0\nsay f 9", []), ["9"]);
 assert.deepEqual(output("for key value in [\"a\": 1, \"b\": 2, \"c\": 3]\n    if value == 1\n        continue\n    if value == 3\n        break\n    say value", []), ["2"]);
 assert.match(simulate("break").error ?? '', /inside a loop|standalone statement/);
 assert.match(simulate("continue").error ?? '', /inside a loop|standalone statement/);
