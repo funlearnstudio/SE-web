@@ -1388,10 +1388,6 @@ export const basics = [
         "output": "2"
       },
       {
-        "input": "1 0",
-        "output": "NaN"
-      },
-      {
         "input": "1 1",
         "output": "0"
       },
@@ -1414,10 +1410,6 @@ export const basics = [
       {
         "input": "9 9",
         "output": "0"
-      },
-      {
-        "input": "1000 0",
-        "output": "NaN"
       },
       {
         "input": "8 4",
@@ -1522,6 +1514,14 @@ export const basics = [
       {
         "input": "175 26",
         "output": "19"
+      },
+      {
+        "input": "999 1000",
+        "output": "999"
+      },
+      {
+        "input": "1000000 999999",
+        "output": "1"
       }
     ],
     "mode": "online",
@@ -1554,6 +1554,13 @@ export const basics = [
       },
       {
         "input": "1 0",
+        "reason": {
+          "zh": "除數為零",
+          "en": "Zero divisor"
+        }
+      },
+      {
+        "input": "1000 0",
         "reason": {
           "zh": "除數為零",
           "en": "Zero divisor"

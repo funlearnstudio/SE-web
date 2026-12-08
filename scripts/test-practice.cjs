@@ -13,7 +13,7 @@ assert.equal(judgePractice('read b:Bool\nsay b',[{input:'maybe',output:''}])[0].
 const norm=s=>s.replace(/\r\n/g,'\n').trim();
 const dir=process.env.SE_EXE?fs.mkdtempSync(path.join(os.tmpdir(),'se-practice-')):null;
 try{for(const p of problems){
- assert.equal(byId[p.id].id,p.id);assert(p.level>=1&&p.level<=5);assert(p.cases.length>=20,p.id);assert.equal(new Set(p.cases.map(c=>c.input)).size,p.cases.length,p.id);assert(p.invalidCases.length>=1,p.id);assert(p.starter&&p.solution);
+ assert.equal(byId[p.id].id,p.id);assert(p.level>=1&&p.level<=5);assert(p.cases.length>=20,p.id);assert.equal(new Set(p.cases.map(c=>c.input)).size,p.cases.length,p.id);assert(p.invalidCases.length>=1,p.id);if(['remainder','quotient','multiple'].includes(p.id))for(const c of p.cases){const [a,b]=c.input.trim().split(/\s+/).map(Number);assert(b>0,p.id+' invalid divisor '+c.input);if(p.id==='quotient')assert(a>=0&&a%b===0,p.id+' invalid quotient case');}assert(p.starter&&p.solution);
  for(const k of ['title','description','input','output','hint'])assert(p[k].zh&&p[k].en,p.id);
  for(const m of p.modules)assert(moduleByName[m],p.id+' '+m);
  if(dir){const f=path.join(dir,p.id+'.se');fs.writeFileSync(f,p.solution);const check=spawnSync(process.env.SE_EXE,['check',f],{cwd:dir,encoding:'utf8',timeout:5000});if(check.status!==0){errors.push(p.id+' CHECK '+check.stderr+check.stdout);continue;}}
