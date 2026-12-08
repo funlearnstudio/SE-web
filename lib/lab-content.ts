@@ -774,7 +774,7 @@ export const templates = [
     "files": [
       {
         "name": "server.se",
-        "code": "use http_server\nmake echo body\n    give http_server.text (\"You said: \" + body)\nhttp_server.post \"/echo\" echo\nhttp_server.listen 8080"
+        "code": "use http_server\nmake echo body\n    give http_server.text (\"You said: \" + body)\nhttp_server.post \"/echo\" echo\ntry http_server.listen 8080"
       }
     ],
     "commands": "se check server.se\nse run server.se\n# another terminal:\ncurl -X POST http://localhost:8080/echo -d 'Hello'"
