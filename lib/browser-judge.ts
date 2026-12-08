@@ -1,10 +1,10 @@
 import {browserJudgeDocument} from './browser-judge-source';
 import {equivalentOutput,RemoteResult} from './judge-languages';
 type Message={kind:string;status?:string;actual?:string;detail?:string};
-export function browserRuntimeSupported(language:string){return ['se','python','c','cpp'].includes(language);}
+export function browserRuntimeSupported(language:string){return ['se','python','c','cpp','java'].includes(language);}
 export function createBrowserJudge(signal:AbortSignal,language='python'){
  const iframe=document.createElement('iframe');iframe.sandbox.add('allow-scripts');iframe.hidden=true;iframe.title='Isolated browser judge';
- iframe.srcdoc=browserJudgeDocument(language==='se'?window.location.origin:'');
+ iframe.srcdoc=browserJudgeDocument(language==='se'?window.location.origin:'',language==='java');
  const channel=new MessageChannel();let closed=false;let pending:((m:Message)=>void)|null=null;let timer:ReturnType<typeof setTimeout>|undefined;
  const close=()=>{if(closed)return;closed=true;clearTimeout(timer);try{channel.port1.postMessage({kind:'stop'});}catch{}channel.port1.close();iframe.remove();signal.removeEventListener('abort',abort);};
  const abort=()=>{pending?.({kind:'fatal',status:'IE',detail:'Canceled'});close();};

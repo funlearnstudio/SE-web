@@ -12,9 +12,17 @@ const {workerSource,browserJudgeDocument}=load('lib/browser-judge-source.ts');
 new vm.Script(workerSource,{filename:'browser-judge-worker.js'});
 const frame=browserJudgeDocument().match(/<script>([\s\S]*)<\/script>/)[1];
 new vm.Script(frame,{filename:'browser-judge-frame.js'});
-assert(browserRuntimeSupported('python')&&browserRuntimeSupported('cpp')&&browserRuntimeSupported('c'));assert(browserRuntimeSupported('se')&&!browserRuntimeSupported('java'));
-assert.equal(judgeLanguages.length,4);
+assert(browserRuntimeSupported('python')&&browserRuntimeSupported('cpp')&&browserRuntimeSupported('c'));assert(browserRuntimeSupported('se')&&browserRuntimeSupported('java'));
+assert.equal(judgeLanguages.length,5);
 assert(equivalentOutput('math-ceil','-0','0'));assert(!equivalentOutput('greeting','-0','0'));
+const {highlightLanguage}=load('lib/highlight.ts');
+for(const [lang,source,expected] of [
+ ['se','say 2','builtin'],
+ ['python','def f():\n    print("hi") # x','function'],
+ ['cpp','#include <iostream>\nint main(){return 0;}','preprocessor'],
+ ['c','/* c */ int main(void){return 0;}','comment'],
+ ['java','public class Main { @Override public String toString(){return "x";}}','type-name']
+]){const html=highlightLanguage(source,lang);assert(html.includes('se-'+expected),lang);assert(!highlightLanguage('<script>alert(1)</script>',lang).includes('<script>'),lang);}
 const errors=[];let cases=0;
 const fixture=[{input:'2',output:'2'}];
 for(const [code,status] of [['read n:Int\nsay n','AC'],['say 0','WA'],['say','CE'],['if true\n  say 1','CE'],['say missing','RE'],['say 1 / 0','RE'],['say [1][2]','RE'],['read a:Int\nread b:Int','RE'],['while true\n    continue','LIMIT']])assert.equal(judgePractice(code,fixture)[0].status,status,code);

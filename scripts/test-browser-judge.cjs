@@ -21,6 +21,7 @@ const bundle='const modules={},cache={};'+code+'\nfunction load(n){n=n.replace(/
   if(fs.existsSync('public/se-runtime-0.10.4.mjs'))tests.push({lang:'se',source:'read a:Int\nread b:Int\nsay a + b',cases:[['2 3\n','5','AC'],['-7 4\n','-3','AC']]},{lang:'se',source:'use math\nsay math.sqrt 81',cases:[['','9','AC']]},{lang:'se',source:'say missing',prepare:'CE'});
   if(process.env.SE_BROWSER_ONLY==='se')assert(tests.some(t=>t.lang==='se'),'Missing SE runtime asset; no smoke tests would run');
   tests.push({lang:'c',source:'#include <stdio.h>\nint main(void){int x=1;printf("%d\\n",_Generic(x,int:7,default:0));return 0;}',cases:[['','7','AC']]});
+  tests.push({lang:'java',source:'import java.util.Scanner;\npublic class Main {public static void main(String[] args){Scanner sc=new Scanner(System.in);int a=sc.nextInt(),b=sc.nextInt();System.out.println(a+b);}}',cases:[['2 3\n','5','AC'],['-7 4\n','-3','AC']]},{lang:'java',source:'public class Main { public static void main(String[] args){int[] a={3,1,2};java.util.Arrays.sort(a);System.out.println(a[0]);}}',cases:[['','1','AC']]},{lang:'java',source:'public class Main { public static void main(String[] args){ int x = ; }}',prepare:'CE'});
   const failures=[];
   for(const t of tests.filter(t=>!process.env.SE_BROWSER_ONLY||t.lang===process.env.SE_BROWSER_ONLY)){
    try{
