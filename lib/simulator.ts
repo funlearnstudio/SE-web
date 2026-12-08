@@ -9,6 +9,7 @@ type Env = Record<string, unknown>;
 type FunctionDef = { args: string[]; body: Node[]; closure: Env };
 
 type Node =
+  | { type: 'loopControl'; action: 'break' | 'continue'; line: number }
   | { type: 'stmt'; text: string; line: number }
   | { type: 'if'; branches: { condition: string | null; body: Node[] }[]; line: number }
   | { type: 'match'; expr: string; cases: { pattern: string | null; body: Node[] }[]; line: number }
@@ -74,7 +75,7 @@ function nextContent(lines: SourceLine[], from: number) {
   return i;
 }
 
-function parseBlock(lines: SourceLine[], start: number, indent: number): { nodes: Node[]; end: number } {
+function parseBlock(lines: SourceLine[], start: number, indent: number, loopDepth = 0): { nodes: Node[]; end: number } {
   const nodes: Node[] = [];
   let i = start;
 
@@ -87,10 +88,18 @@ function parseBlock(lines: SourceLine[], start: number, indent: number): { nodes
 
     const childStart = nextContent(lines, i + 1);
     const childIndent = childStart < lines.length ? lines[childStart].indent : indent;
-    const parseChild = () => {
+    const parseChild = (depth = loopDepth) => {
       if (childStart >= lines.length || childIndent <= indent) throw new Error(`Line ${current.line}: expected an indented block.`);
-      return parseBlock(lines, childStart, childIndent);
+      return parseBlock(lines, childStart, childIndent, depth);
     };
+
+    if (/^(break|continue)\b/.test(current.text)) {
+      if (current.text !== 'break' && current.text !== 'continue') throw new Error(`Line ${current.line}: loop control must be a standalone statement.`);
+      if (loopDepth === 0) throw new Error(`Line ${current.line}: ${current.text} can only be used inside a loop.`);
+      nodes.push({ type: 'loopControl', action: current.text, line: current.line });
+      i += 1;
+      continue;
+    }
 
     if (current.text.startsWith('if ')) {
       const branches: { condition: string | null; body: Node[] }[] = [];
@@ -106,7 +115,7 @@ function parseBlock(lines: SourceLine[], start: number, indent: number): { nodes
         if (branch.startsWith('else if ') || branch.startsWith('elif ')) {
           const k = nextContent(lines, j + 1);
           if (k >= lines.length || lines[k].indent <= indent) throw new Error(`Line ${lines[j].line}: expected an indented block.`);
-          parsed = parseBlock(lines, k, lines[k].indent);
+          parsed = parseBlock(lines, k, lines[k].indent, loopDepth);
           branches.push({ condition: branch.startsWith('elif ') ? branch.slice(5).trim() : branch.slice(8).trim(), body: parsed.nodes });
           i = parsed.end;
           continue;
@@ -114,7 +123,7 @@ function parseBlock(lines: SourceLine[], start: number, indent: number): { nodes
         if (branch === 'else') {
           const k = nextContent(lines, j + 1);
           if (k >= lines.length || lines[k].indent <= indent) throw new Error(`Line ${lines[j].line}: expected an indented block.`);
-          parsed = parseBlock(lines, k, lines[k].indent);
+          parsed = parseBlock(lines, k, lines[k].indent, loopDepth);
           branches.push({ condition: null, body: parsed.nodes });
           i = parsed.end;
         }
@@ -140,7 +149,7 @@ function parseBlock(lines: SourceLine[], start: number, indent: number): { nodes
         const bodyStart = nextContent(lines, j + 1);
         let body: Node[] = [];
         if (bodyStart < lines.length && lines[bodyStart].indent > caseIndent) {
-          const parsedBody = parseBlock(lines, bodyStart, lines[bodyStart].indent);
+          const parsedBody = parseBlock(lines, bodyStart, lines[bodyStart].indent, loopDepth);
           body = parsedBody.nodes;
           j = parsedBody.end;
         } else {
@@ -165,7 +174,7 @@ function parseBlock(lines: SourceLine[], start: number, indent: number): { nodes
         errorName = branch[1] ?? 'err';
         const fallbackStart = nextContent(lines, elseLine + 1);
         if (fallbackStart < lines.length && lines[fallbackStart].indent > indent) {
-          const caught = parseBlock(lines, fallbackStart, lines[fallbackStart].indent);
+          const caught = parseBlock(lines, fallbackStart, lines[fallbackStart].indent, loopDepth);
           fallback = caught.nodes;
           end = caught.end;
         } else end = elseLine + 1;
@@ -177,14 +186,14 @@ function parseBlock(lines: SourceLine[], start: number, indent: number): { nodes
 
     const typeStatement = current.text.match(/^type\s+([A-Za-z_]\w*)(?:\[[^\]]*\])?$/);
     if (typeStatement) {
-      const parsed = parseChild();
+      const parsed = parseChild(0);
       nodes.push({ type: 'type', name: typeStatement[1], body: parsed.nodes, line: current.line });
       i = parsed.end;
       continue;
     }
 
     if (current.text.startsWith('repeat ')) {
-      const parsed = parseChild();
+      const parsed = parseChild(loopDepth + 1);
       nodes.push({ type: 'repeat', expr: current.text.slice(7).trim(), body: parsed.nodes, line: current.line });
       i = parsed.end;
       continue;
@@ -193,14 +202,14 @@ function parseBlock(lines: SourceLine[], start: number, indent: number): { nodes
     if (current.text.startsWith('for ')) {
       const match = current.text.match(/^for\s+(.+?)\s+in\s+(.+)$/);
       if (!match) throw new Error(`Line ${current.line}: invalid for syntax.`);
-      const parsed = parseChild();
+      const parsed = parseChild(loopDepth + 1);
       nodes.push({ type: 'for', vars: match[1].trim().split(/\s+/), expr: match[2].trim(), body: parsed.nodes, line: current.line });
       i = parsed.end;
       continue;
     }
 
     if (current.text.startsWith('while ')) {
-      const parsed = parseChild();
+      const parsed = parseChild(loopDepth + 1);
       nodes.push({ type: 'while', expr: current.text.slice(6).trim(), body: parsed.nodes, line: current.line });
       i = parsed.end;
       continue;
@@ -213,7 +222,7 @@ function parseBlock(lines: SourceLine[], start: number, indent: number): { nodes
       const arrow = parts.indexOf('->');
       if (arrow >= 0) parts = parts.slice(0, arrow);
       const args = parts.map((part) => part.split(':')[0]);
-      const parsed = parseChild();
+      const parsed = parseChild(0);
       nodes.push({ type: 'make', name: name.replace(/\[.*\]$/, ''), args, body: parsed.nodes, line: current.line });
       i = parsed.end;
       continue;
@@ -1312,11 +1321,12 @@ function executeStatement(text: string, line: number, env: Env, context: ExecCon
   return { returned: false };
 }
 
-function executeNodes(nodes: Node[], env: Env, context: ExecContext): { returned: boolean; value?: unknown } {
+function executeNodes(nodes: Node[], env: Env, context: ExecContext): { returned: boolean; value?: unknown; loopControl?: 'break' | 'continue' } {
   for (const node of nodes) {
     context.steps += 1;
     if (context.steps > MAX_STEPS) throw new Error('Execution stopped: simulator step limit reached.');
 
+    if (node.type === 'loopControl') return { returned: false, loopControl: node.action };
     if (node.type === 'stmt') {
       const result = executeStatement(node.text, node.line, env, context);
       if (result.returned) return result;
@@ -1348,14 +1358,14 @@ function executeNodes(nodes: Node[], env: Env, context: ExecContext): { returned
       const result = executeNodes(node.body, local, context);
       for (const field of Object.keys(typed.__seTypeDef.fields)) typed[field] = local[field];
       env[node.name] = typed;
-      if (result.returned) return result;
+      if (result.returned || result.loopControl) return result;
       continue;
     }
     if (node.type === 'if') {
       for (const branch of node.branches) {
         if (branch.condition === null || Boolean(evaluateExpression(branch.condition, env, context))) {
           const result = executeNodes(branch.body, env, context);
-          if (result.returned) return result;
+          if (result.returned || result.loopControl) return result;
           break;
         }
       }
@@ -1366,7 +1376,7 @@ function executeNodes(nodes: Node[], env: Env, context: ExecContext): { returned
       for (const branch of node.cases) {
         if (branch.pattern === null || Object.is(value, evaluateExpression(branch.pattern, env, context))) {
           const result = executeNodes(branch.body, env, context);
-          if (result.returned) return result;
+          if (result.returned || result.loopControl) return result;
           break;
         }
       }
@@ -1375,12 +1385,12 @@ function executeNodes(nodes: Node[], env: Env, context: ExecContext): { returned
     if (node.type === 'try') {
       try {
         const result = executeNodes(node.body, env, context);
-        if (result.returned) return result;
+        if (result.returned || result.loopControl) return result;
       } catch (error) {
         const child = Object.create(env) as Env;
         child[node.errorName] = { message: error instanceof Error ? error.message : String(error) };
         const result = executeNodes(node.fallback, child, context);
-        if (result.returned) return result;
+        if (result.returned || result.loopControl) return result;
       }
       continue;
     }
@@ -1389,6 +1399,8 @@ function executeNodes(nodes: Node[], env: Env, context: ExecContext): { returned
       for (let i = 0; i < count; i += 1) {
         const result = executeNodes(node.body, env, context);
         if (result.returned) return result;
+        if (result.loopControl === 'break') break;
+        if (result.loopControl === 'continue') continue;
       }
       continue;
     }
@@ -1400,6 +1412,8 @@ function executeNodes(nodes: Node[], env: Env, context: ExecContext): { returned
           else { env[node.vars[0]] = value; }
           const result = executeNodes(node.body, env, context);
           if (result.returned) return result;
+          if (result.loopControl === 'break') break;
+          if (result.loopControl === 'continue') continue;
         }
       } else if (iterable && typeof iterable === 'object') {
         for (const [key, value] of Object.entries(iterable as Record<string, unknown>)) {
@@ -1407,6 +1421,8 @@ function executeNodes(nodes: Node[], env: Env, context: ExecContext): { returned
           if (node.vars.length >= 2) env[node.vars[1]] = value;
           const result = executeNodes(node.body, env, context);
           if (result.returned) return result;
+          if (result.loopControl === 'break') break;
+          if (result.loopControl === 'continue') continue;
         }
       }
       continue;
@@ -1418,6 +1434,8 @@ function executeNodes(nodes: Node[], env: Env, context: ExecContext): { returned
         if (guard > 1000) throw new Error(`Line ${node.line}: while loop stopped after 1000 iterations.`);
         const result = executeNodes(node.body, env, context);
         if (result.returned) return result;
+        if (result.loopControl === 'break') break;
+        if (result.loopControl === 'continue') continue;
       }
     }
   }

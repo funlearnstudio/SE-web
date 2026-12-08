@@ -79,3 +79,18 @@ for (const [program, input, expected] of [
   assert.match(result.error ?? '', expected, program);
 }
 console.log('SE Web simulator: SE 0.8.0 input, sized arrays and legacy ask regressions passed.');
+
+// SE 0.10.2: control flow stays within the nearest loop and never triggers try recovery.
+assert.deepEqual(output("for i in 1..10\n    if i == 3\n        continue\n    if i == 7\n        break\n    say i", []), ["1","2","4","5","6"]);
+assert.deepEqual(output("n = 0\nwhile n < 6\n    n += 1\n    if n == 2\n        continue\n    if n == 4\n        break\n    say n", []), ["1","3"]);
+assert.deepEqual(output("n = 0\nrepeat 8\n    n += 1\n    if n == 1\n        continue\n    if n == 3\n        break\n    say n\nsay n", []), ["2","3"]);
+assert.deepEqual(output("total = 0\nrepeat 3\n    for j in 1..5\n        if j == 2\n            continue\n        if j == 4\n            break\n        total += j\nsay total", []), ["12"]);
+assert.deepEqual(output("for i in 1..3\n    try\n        if i == 1\n            continue\n        if i == 3\n            break\n        say i\n    else err\n        say 99", []), ["2"]);
+assert.deepEqual(output("make f -> Int\n    repeat 3\n        give 9\n    give 0\nsay f", []), ["9"]);
+assert.deepEqual(output("for key value in [\"a\": 1, \"b\": 2, \"c\": 3]\n    if value == 1\n        continue\n    if value == 3\n        break\n    say value", []), ["2"]);
+assert.match(simulate("break").error ?? '', /inside a loop|standalone statement/);
+assert.match(simulate("continue").error ?? '', /inside a loop|standalone statement/);
+assert.match(simulate("if false\n    break").error ?? '', /inside a loop|standalone statement/);
+assert.match(simulate("repeat 2\n    make bad\n        continue").error ?? '', /inside a loop|standalone statement/);
+assert.match(simulate("repeat 2\n    break 1").error ?? '', /inside a loop|standalone statement/);
+console.log('SE Web simulator: loop control regressions passed.');

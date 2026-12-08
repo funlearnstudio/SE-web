@@ -14,9 +14,9 @@ export default function HomePage() {
         <div className="hero-copy">
           <div className="hero-logo-row">
             <Image src="/se-logo.png" alt="SE language logo" width={72} height={72} priority />
-            <span>SE PROGRAMMING LANGUAGE · 0.10.1</span>
+            <span>SE PROGRAMMING LANGUAGE · 0.10.2</span>
           </div>
-          <h1>{zh ? 'SE 0.10.1：簡單，從第一行到更大的程式。' : 'SE 0.10.1: simple from the first line onward.'}</h1>
+          <h1>{zh ? 'SE 0.10.2：簡單，從第一行到更大的程式。' : 'SE 0.10.2: simple from the first line onward.'}</h1>
           <p>
             {zh
               ? 'SE 是一門低標點、重視安全性的程式語言。使用同一套清楚的語法進行直譯執行、Native build、Web 開發與多種生態系整合。'
@@ -25,7 +25,7 @@ export default function HomePage() {
           <div className="hero-actions">
             <Link className="button-primary" href="/learn">{zh ? '開始學 SE' : 'Start learning'}</Link>
             <Link className="button-secondary" href="/playground">{zh ? '開啟線上模擬器' : 'Open playground'}</Link>
-            <Link className="button-quiet" href="/install">{zh ? '0.10.1 安裝與指令' : '0.10.1 installation and commands'}</Link>
+            <Link className="button-quiet" href="/install">{zh ? '0.10.2 安裝與指令' : '0.10.2 installation and commands'}</Link>
           </div>
         </div>
         <div className="hero-panel" aria-label="SE code example">
