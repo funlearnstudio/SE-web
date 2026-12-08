@@ -402,3 +402,35 @@ main { min-height: calc(100vh - 250px); }
 .lesson-error-note { border-left:3px solid var(--line); padding:8px 14px; margin:12px 0; }
 .lesson-error-note p { margin:5px 0; }
 @media(max-width:760px){.error-grid,.error-example-grid{grid-template-columns:minmax(0,1fr);}}
+
+/* Developer hub; bounded editors and responsive layout. */
+.lab-page {padding-bottom:72px;}
+.lab-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;}
+.lab-main {min-width:0;overflow-wrap:anywhere;}
+.lab-section {margin:26px 0;padding:18px 0;border-bottom:1px solid var(--line);scroll-margin-top:100px;}
+.lab-section summary {cursor:pointer;}
+.lab-input {display:block;width:100%;min-width:0;margin:8px 0 16px;}
+.lab-results {display:grid;gap:8px;max-height:680px;overflow:auto;margin:15px 0;}
+.lab-results > * {display:block;border:1px solid var(--line);border-radius:8px;padding:12px;min-width:0;overflow-wrap:anywhere;}
+.lab-results p {margin:4px 0;color:var(--muted);}
+.lab-results small {display:block;color:var(--muted);}
+.lab-check label {display:inline-flex;gap:8px;align-items:center;}
+.lab-check a {float:right;}
+.lab-page progress {width:100%;height:12px;accent-color:var(--purple);}
+.lab-two {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start;}
+.lab-two>* {min-width:0;}
+.lab-editor,.lab-stdin {width:100%;min-width:0;display:block;background:#1f1c29;color:#f0edf8;border:1px solid #4e465f;border-radius:8px;padding:14px;font:14px/1.65 var(--font-mono);tab-size:4;resize:vertical;margin:12px 0;white-space:pre;overflow:auto;}
+.lab-editor {height:300px;}
+.lab-stdin {height:78px;}
+.lab-trace {white-space:pre;overflow:auto;max-height:340px;background:#1f1c29;color:#e1dbee;border-radius:8px;padding:12px;font:13px/1.8 var(--font-mono);}
+.lab-trace div {padding:0 5px;}
+.lab-trace span {display:inline-block;width:32px;color:#aaa;}
+.lab-trace .lab-current {background:#405340;}
+.lab-prose {white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;}
+.lab-scroll {max-height:500px;overflow:auto;}
+.lab-bars>div {display:grid;grid-template-columns:100px 1fr;gap:12px;align-items:center;}
+.lab-bars meter {width:100%;height:18px;}
+.lab-sidebar .textbook-active {background:var(--purple-soft);color:var(--purple-dark);font-weight:700;}
+.main-nav {justify-content:flex-start;}
+@media(max-width:960px){.lab-sidebar{display:block;max-height:210px;overflow:auto;}.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media(max-width:640px){.lab-grid,.lab-two{grid-template-columns:minmax(0,1fr);}.lab-editor{height:250px;}}

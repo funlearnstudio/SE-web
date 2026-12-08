@@ -55,3 +55,7 @@ The website documents native IntelliSense and diagnostics, links VSIX 0.11.3, an
 ## Textbook
 
 The bilingual SE 0.10.4 textbook contains 37 ordered chapters in five parts. Existing lesson URLs are preserved. Each chapter has objectives, concepts, a complete example, a walkthrough, cautions and a practice solution. Expected results are instructional, not live execution logs. Native, terminal and Web examples are explicitly distinguished.
+
+## Developer hub
+
+Twelve tools under /lab: search, reference, cookbook, style, changelog, roadmap, templates, visualizer, judge, explorer, benchmarks and packages. Visualizer/judge/benchmark use a restricted parser/interpreter with no eval or I/O; full native semantics are not claimed. Explorer uses the existing official Web WASM compiler for Web source only. Packages and progress are browser-local. Public publishing and a native online judge are not provided.

@@ -2,7 +2,8 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname,useRouter } from 'next/navigation';
+import {useEffect} from 'react';
 import { useLanguage } from './LanguageProvider';
 
 const links = [
@@ -12,11 +13,14 @@ const links = [
   { href: '/web', en: 'SE Web', zh: 'SE Web' },
   { href: '/tools', en: 'Tools', zh: '開發工具' },
   { href: '/errors', en: 'Errors', zh: '錯誤百科' },
+  { href: '/lab', en: 'Hub', zh: '開發中心' },
   { href: '/install', en: 'Install', zh: '安裝' }
 ];
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const router=useRouter();
+  useEffect(()=>{const key=(e:KeyboardEvent)=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();router.push('/lab/search');}};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[router]);
   const { language, setLanguage } = useLanguage();
 
   return (
@@ -37,7 +41,7 @@ export function SiteHeader() {
             );
           })}
         </nav>
-        <div className="header-actions">
+        <div className="header-actions"><Link className="language-toggle" href="/lab/search" aria-label="Search (Ctrl / Command K)">⌕</Link>
           <button
             className="language-toggle"
             onClick={() => setLanguage(language === 'en' ? 'zh' : 'en')}

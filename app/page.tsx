@@ -41,6 +41,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="section-tight"><div className="container install-band"><div><h2>{zh?'學習與開發中心':'Learning & developer hub'}</h2><p>{zh?'全站搜尋、程式練習、視覺化、語言參考、專案模板及更多工具。':'Global search, exercises, visualization, language reference, templates and more.'}</p></div><Link className="button-primary" href="/lab">{zh?'開啟開發中心':'Explore the hub'}</Link></div></section>
       <section className="section-tight">
         <div className="container stat-strip">
           <div className="stat"><strong>199</strong><span>{zh ? '科學與 AI 原生 API' : 'native scientific and AI APIs'}</span></div>
