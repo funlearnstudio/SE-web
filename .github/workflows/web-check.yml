@@ -34,9 +34,7 @@ jobs:
           base=https://github.com/funlearnstudio/SE/releases/download/v0.10.4
           curl -fsSL --retry 2 "$base/se-0.10.4-linux-x64.tar.gz" -o se-0.10.4-linux-x64.tar.gz
           curl -fsSL --retry 2 "$base/SHA256SUMS.txt" -o SHA256SUMS.txt
-          grep 'se-0.10.4-linux-x64.tar.gz
-        run: npm run build
- SHA256SUMS.txt | sha256sum -c -
+          grep 'se-0.10.4-linux-x64.tar.gz$' SHA256SUMS.txt | sha256sum -c -
           tar -xzf se-0.10.4-linux-x64.tar.gz
           exe="$(find "$dir" -type f -name se -print -quit)"
           test -n "$exe"
