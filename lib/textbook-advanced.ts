@@ -183,7 +183,7 @@ export const advanced = {
       "zh": "# 接在原本函式後\ntry\n    value = check_score 80\n    say value\nelse err\n    say err.message",
       "en": "# After the function\ntry\n    value = check_score 80\n    say value\nelse err\n    say err.message"
     },
-    "code": "make check_score score:Int -> Int\n    if score < 0\n        fail \"Invalid score\"\n    give score\n\ntry\n    value = check_score -1\n    say value\nelse err\n    say err.message"
+    "code": "make check_score score:Int -> Int\n    if score < 0\n        fail \"Invalid score\"\n    give score\n\ntry\n    value = check_score (-1)\n    say value\nelse err\n    say err.message"
   },
   "option-result": {
     "env": "native",
@@ -302,7 +302,7 @@ export const advanced = {
       "zh": "test.equal (add 0 0) 0",
       "en": "test.equal (add 0 0) 0"
     },
-    "code": "use test\nmake add a:Int b:Int -> Int\n    give a + b\n\ntest.equal (add 2 3) 5\ntest.equal (add -2 2) 0"
+    "code": "use test\nmake add a:Int b:Int -> Int\n    give a + b\n\ntest.equal (add 2 3) 5\ntest.equal (add (-2) 2) 0"
   },
   "cli-workflows": {
     "env": "terminal",
