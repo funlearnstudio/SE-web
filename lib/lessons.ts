@@ -1,3 +1,8 @@
+import { foundations } from './textbook-foundations';
+import { advanced } from './textbook-advanced';
+import { chapterGroups } from './textbook-order';
+export { chapterGroups } from './textbook-order';
+
 export type Bilingual = { en: string; zh: string };
 
 export type Lesson = {
@@ -10,7 +15,7 @@ export type Lesson = {
   notes?: Bilingual[];
 };
 
-export const syntaxLessons: Lesson[] = [
+const legacyLessons: Lesson[] = [
   {
     slug: 'hello-se', order: 1,
     title: { en: 'Hello SE', zh: '第一支 SE 程式' },
@@ -316,4 +321,38 @@ export const syntaxLessons: Lesson[] = [
 {"slug":"native-gpu","order":33,"title":{"en":"Metal and CUDA","zh":"Metal 與 CUDA"},"summary":{"en":"Explicit FP32 GPU transfers and matrix multiplication; Metal verified, CUDA hardware unverified.","zh":"明確傳輸 FP32 張量並進行 GPU 矩陣乘法；Metal 已驗證，CUDA 尚未實測。"},"details":[{"en":"Run with the installed SE 0.10.4 CLI, not the browser simulator. Use named List variables and try for fallible calls.","zh":"請使用已安裝的 SE 0.10.4 CLI，非瀏覽器模擬器。List 先賦值至變數，可能失敗的呼叫使用 try。"}],"code":"use device\nuse tensor\n\nif device.available \"metal\"\n    gpu = try device.open \"metal\"\n    dims = [2, 2]\n    values = [1, 2, 3, 4]\n    host = try tensor.make values dims\n    a = try tensor.to host gpu\n    c = try tensor.gpu_matmul a a\n    answer = try tensor.from_device c\n    say try tensor.flatten answer\n    try tensor.gpu_free c\n    try tensor.gpu_free a"}
 ];
 
-export const lessonBySlug = Object.fromEntries(syntaxLessons.map((lesson) => [lesson.slug, lesson]));
+
+
+export type TextbookChapter = {
+  env: string;
+  goals: Bilingual[];
+  sections: {title:Bilingual;body:Bilingual;code?:string}[];
+  walkthrough: Bilingual[];
+  output?: Bilingual;
+  pitfall: Bilingual;
+  exercise: Bilingual;
+  solution: Bilingual;
+  code?: string;
+  stdin?: string;
+};
+const additions: Lesson[] = [
+  {slug:'recursion',order:0,title:{zh:'遞迴與終止條件',en:'Recursion and base cases'},summary:{zh:'利用自身呼叫拆解問題。',en:'Break a problem into smaller recursive calls.'},details:[],code:''},
+  {slug:'practice-algorithms',order:0,title:{zh:'綜合實作：最大值演算法',en:'Practice: maximum-value algorithm'},summary:{zh:'將輸入、陣列與控制流程組成完整解題程式。',en:'Combine input, arrays and control flow to solve a problem.'},details:[],code:''},
+  {slug:'developer-diagnostics',order:0,title:{zh:'IntelliSense 與錯誤診斷',en:'IntelliSense and diagnostics'},summary:{zh:'學會閱讀錯誤、使用型別提示及快速修正。',en:'Read diagnostics and use type hints and quick fixes.'},details:[],code:''},
+  {slug:'webui-basics',order:0,title:{zh:'WebUI 與多頁網站',en:'WebUI and multiple pages'},summary:{zh:'免匯入的內建前端元件與導覽。',en:'Import-free frontend components and navigation.'},details:[],code:''}
+];
+const chapters: Record<string,TextbookChapter> = {...foundations,...advanced};
+const originals = Object.fromEntries([...legacyLessons,...additions].map(l=>[l.slug,l]));
+export type TextbookLesson = Lesson & { chapter:TextbookChapter; group:string };
+const literalEscape = (v:string) => v.replace(/\\n/g,'\n');
+export const syntaxLessons: TextbookLesson[] = chapterGroups.flatMap(group=>group.slugs.map(slug=>{
+  const original=originals[slug], chapter=chapters[slug];
+  if(!original||!chapter) throw new Error('Missing textbook chapter: '+slug);
+  // Legacy exercise strings in Part I/II may encode line breaks as literal backslash-n.
+  // Preserve the literal-escape exercise, which deliberately demonstrates a string escape.
+  const solution = slug==='literals'||!Object.prototype.hasOwnProperty.call(foundations,slug)
+    ? chapter.solution
+    : {zh:literalEscape(chapter.solution.zh),en:literalEscape(chapter.solution.en)};
+  return {...original,code:chapter.code??original.code,group:group.id,chapter:{...chapter,solution}};
+})).map((lesson,index)=>({...lesson,order:index+1}));
+export const lessonBySlug = Object.fromEntries(syntaxLessons.map(lesson=>[lesson.slug,lesson]));

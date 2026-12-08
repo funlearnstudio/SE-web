@@ -22,5 +22,25 @@ jobs:
         run: npm run typecheck
       - name: Simulator regression tests
         run: npm run test:simulator
+      - name: Textbook structure
+        run: npm run test:textbook
+      - name: Check textbook examples with released SE
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/se-textbook-cli"
+          mkdir -p "$dir"
+          cd "$dir"
+          base=https://github.com/funlearnstudio/SE/releases/download/v0.10.4
+          curl -fsSL --retry 2 "$base/se-0.10.4-linux-x64.tar.gz" -o se-0.10.4-linux-x64.tar.gz
+          curl -fsSL --retry 2 "$base/SHA256SUMS.txt" -o SHA256SUMS.txt
+          grep 'se-0.10.4-linux-x64.tar.gz
+        run: npm run build
+ SHA256SUMS.txt | sha256sum -c -
+          tar -xzf se-0.10.4-linux-x64.tar.gz
+          exe="$(find "$dir" -type f -name se -print -quit)"
+          test -n "$exe"
+          cd "$GITHUB_WORKSPACE"
+          SE_EXE="$exe" npm run test:textbook
       - name: Build Next.js
         run: npm run build

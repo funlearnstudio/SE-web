@@ -1,43 +1,19 @@
 'use client';
-
 import Link from 'next/link';
 import { PageIntro } from '@/components/PageIntro';
 import { useLanguage } from '@/components/LanguageProvider';
-import { syntaxLessons } from '@/lib/lessons';
+import { syntaxLessons,chapterGroups } from '@/lib/lessons';
+import { TextbookSidebar } from '@/components/TextbookSidebar';
 
-export default function LearnPage() {
-  const { language, t } = useLanguage();
-  const zh = language === 'zh';
-  return (
-    <div className="container">
-      <PageIntro
-        eyebrow={zh ? 'SE LANGUAGE GUIDE' : 'SE LANGUAGE GUIDE'}
-        title={zh ? '完整語法教學' : 'Learn the SE language'}
-        description={zh ? '從 say、read、陣列到 SE Web、Native 與開發工具，教材保留 SE 0.8.0 核心語法，並加入 0.10.1 科學運算、AI 與 GPU 教學。' : 'From say and read to arrays, SE Web, native builds and developer tools, covering SE 0.8.0 core syntax and SE 0.10.1 scientific, AI and GPU lessons.'}
-      />
-      <div className="docs-layout">
-        <aside className="docs-sidebar">
-          <strong>{zh ? '課程' : 'Lessons'}</strong>
-          {syntaxLessons.map((lesson) => <Link key={lesson.slug} className="sidebar-link" href={`/learn/${lesson.slug}`}>{lesson.order}. {t(lesson.title)}</Link>)}
-        </aside>
-        <section className="docs-main">
-          <div className="notice">
-            {zh
-              ? '核心語法沿用 SE 0.8.0 的 read、型別／多維陣列及開發工具；0.10.1 提供原生科學運算、AI 與 GPU 矩陣乘法；自編譯器已暫停。SE Web 0.8 是另一組 Web 語法文件；網頁模擬器不等於原生 SE 執行期。'
-              : 'Core lessons retain the SE 0.8.0 language features; SE 0.10.1 provides native scientific computing, AI and GPU matmul; selfhost is suspended. SE Web 0.8 refers to the separate Web language documentation, not a guarantee that all native SE APIs run in the browser simulator.'}
-          </div>
-          <div className="notice"><Link href="/tools">{zh?'SE 0.10.4 新增：IntelliSense、錯誤診斷與 CLI 開發工具教學':'New in SE 0.10.4: IntelliSense, diagnostics and CLI developer tools'}</Link></div>
-          <div className="lesson-list">
-            {syntaxLessons.map((lesson) => (
-              <Link key={lesson.slug} href={`/learn/${lesson.slug}`} className="lesson-card">
-                <span className="lesson-number">{String(lesson.order).padStart(2, '0')}</span>
-                <h3>{t(lesson.title)}</h3>
-                <p>{t(lesson.summary)}</p>
-              </Link>
-            ))}
-          </div>
-        </section>
-      </div>
-    </div>
-  );
+export default function LearnPage(){
+  const {language,t}=useLanguage();
+  const zh=language==='zh';
+  return <div className="container">
+    <PageIntro eyebrow="SE TEXTBOOK · 0.10.4" title={zh?'SE 程式設計教科書':'The SE programming textbook'} description={zh?'從零開始，依先修順序學習 SE。每章都有學習目標、語法概念、完整範例、逐步解說、常見錯誤與課後練習。':'Learn SE from the beginning in prerequisite order. Each chapter contains objectives, concepts, a complete example, a walkthrough, common mistakes and practice.'}/>
+    <div className="docs-layout"><TextbookSidebar/><section className="docs-main textbook-index">
+      <div className="notice">{zh?'適用 SE 0.10.4。建議第一次學習依章節順序閱讀；已有經驗者可直接選擇主題。一般 Playground 是教學模擬器，Web Playground 使用正式 Web 編譯器的 WASM 版本。原生及系統功能請使用本機 CLI。':'For SE 0.10.4. Read in order if new to programming, or jump to a topic. The general Playground is a teaching simulator; Web Playground uses the official Web compiler WASM. Native and system features require the local CLI.'}</div>
+      <div className="hero-actions"><Link className="button-primary" href="/learn/hello-se">{zh?'從第一章開始':'Start chapter one'}</Link><Link className="button-secondary" href="/install">{zh?'安裝環境':'Set up SE'}</Link><Link className="button-quiet" href="/tools">{zh?'開發工具':'Developer tools'}</Link></div>
+      {chapterGroups.map(group=>{const lessons=syntaxLessons.filter(l=>l.group===group.id);return <section key={group.id} id={group.id} className="textbook-part"><div className="section-heading"><div><h2>{t(group.title)}</h2><p>{zh?'第 '+lessons[0].order+'–'+lessons[lessons.length-1].order+' 章':'Chapters '+lessons[0].order+'–'+lessons[lessons.length-1].order}</p></div></div><div className="lesson-list">{lessons.map(l=><Link key={l.slug} className="lesson-card" href={'/learn/'+l.slug}><span className="lesson-number">{String(l.order).padStart(2,'0')}</span><h3>{t(l.title)}</h3><p>{t(l.summary)}</p></Link>)}</div></section>})}
+    </section></div>
+  </div>;
 }

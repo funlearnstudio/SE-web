@@ -51,3 +51,7 @@ The built-in module list and API catalog track the `funlearnstudio/SE` repositor
 ## SE 0.10.4
 
 The website documents native IntelliSense and diagnostics, links VSIX 0.11.3, and uses the release-pinned 0.10.4 WebAssembly compiler. The general Playground remains a teaching simulator.
+
+## Textbook
+
+The bilingual SE 0.10.4 textbook contains 37 ordered chapters in five parts. Existing lesson URLs are preserved. Each chapter has objectives, concepts, a complete example, a walkthrough, cautions and a practice solution. Expected results are instructional, not live execution logs. Native, terminal and Web examples are explicitly distinguished.

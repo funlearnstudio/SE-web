@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:simulator": "node scripts/test-multi-ask.cjs"
+    "test:simulator": "node scripts/test-multi-ask.cjs",
+    "test:textbook": "node scripts/test-textbook.cjs"
   },
   "dependencies": {
     "next": "16.3.5",
