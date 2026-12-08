@@ -3,7 +3,7 @@ import {loops} from './practice-loops';
 import {advancedPractice} from './practice-advanced';
 import {modulePractice} from './practice-modules';
 export type Localized={zh:string;en:string};
-export type Problem={id:string;category:string;level:number;title:Localized;description:Localized;input:Localized;output:Localized;starter:string;solution:string;cases:{input:string;output:string}[];mode:string;modules:string[];hint:Localized;number:number};
+export type Problem={id:string;category:string;level:number;title:Localized;description:Localized;input:Localized;output:Localized;starter:string;solution:string;cases:{input:string;output:string}[];invalidCases:{input:string;reason:Localized}[];mode:string;modules:string[];hint:Localized;number:number};
 export const categories=[
  {id:'basics',zh:'基礎運算與輸入輸出',en:'Basics and I/O',lesson:'hello-se'},
  {id:'conditions',zh:'條件判斷與邏輯',en:'Conditions and logic',lesson:'conditions'},

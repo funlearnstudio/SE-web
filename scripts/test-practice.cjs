@@ -4,11 +4,16 @@ function load(f){f=path.resolve(f);if(cache.has(f))return cache.get(f).exports;c
 const {problems,categories,byId}=load('lib/practice.ts'),{runLab}=load('lib/lab-engine.ts'),{moduleByName}=load('lib/modules.ts'),{lessonBySlug}=load('lib/lessons.ts');
 assert(problems.length>=150);assert.equal(new Set(problems.map(p=>p.id)).size,problems.length);
 for(const c of categories){assert(lessonBySlug[c.lesson]);assert(problems.some(p=>p.category===c.id));}
+const {judgePractice}=load('lib/practice-judge.ts');
 const errors=[];let cases=0;
+const fixture=[{input:'2',output:'2'}];
+for(const [code,status] of [['read n:Int\nsay n','AC'],['say 0','WA'],['say','CE'],['if true\n  say 1','CE'],['say missing','RE'],['say 1 / 0','RE'],['say [1][2]','RE'],['read a:Int\nread b:Int','RE'],['while true\n    continue','LIMIT']])assert.equal(judgePractice(code,fixture)[0].status,status,code);
+assert.equal(judgePractice('read n:Int\nsay n',[{input:'abc',output:''}])[0].status,'RE');
+assert.equal(judgePractice('read b:Bool\nsay b',[{input:'maybe',output:''}])[0].status,'RE');
 const norm=s=>s.replace(/\r\n/g,'\n').trim();
 const dir=process.env.SE_EXE?fs.mkdtempSync(path.join(os.tmpdir(),'se-practice-')):null;
 try{for(const p of problems){
- assert.equal(byId[p.id].id,p.id);assert(p.level>=1&&p.level<=5);assert(p.cases.length>=4);assert(p.starter&&p.solution);
+ assert.equal(byId[p.id].id,p.id);assert(p.level>=1&&p.level<=5);assert(p.cases.length>=20,p.id);assert.equal(new Set(p.cases.map(c=>c.input)).size,p.cases.length,p.id);assert(p.invalidCases.length>=1,p.id);assert(p.starter&&p.solution);
  for(const k of ['title','description','input','output','hint'])assert(p[k].zh&&p[k].en,p.id);
  for(const m of p.modules)assert(moduleByName[m],p.id+' '+m);
  if(dir){const f=path.join(dir,p.id+'.se');fs.writeFileSync(f,p.solution);const check=spawnSync(process.env.SE_EXE,['check',f],{cwd:dir,encoding:'utf8',timeout:5000});if(check.status!==0){errors.push(p.id+' CHECK '+check.stderr+check.stdout);continue;}}
