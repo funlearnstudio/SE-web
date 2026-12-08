@@ -52,6 +52,7 @@ export default function ToolsPage() {
       </div>
       <p>{zh?'實際 VS Code 會標出錯誤範圍，並在有唯一建議時提供 Quick Fix。編譯器不會自行改寫程式。':'VS Code highlights the range and offers a Quick Fix when there is a unique suggestion. The compiler does not silently rewrite source code.'}</p>
     </section>
+    <div className="notice"><Link href="/errors">{zh?"查詢全部 SE 錯誤代碼 →":"Browse all SE diagnostic codes →"}</Link> · <Link href="/errors/SE2001">SE2001</Link></div>
     <section className="section-tight">
       <div className="section-heading"><div><h2>{zh?'SE 語法查詢':'SE syntax reference'}</h2><p>{zh?'與 VSIX 0.11.3 共用的 50 項原生語法說明。':'50 native reference topics from VSIX 0.11.3.'}</p></div><input className="search-input" aria-label={zh?'搜尋語法':'Search syntax'} placeholder={zh?'搜尋語法…':'Search syntax…'} value={query} onChange={e=>setQuery(e.target.value)}/></div>
       <div className="tools-reference-grid">

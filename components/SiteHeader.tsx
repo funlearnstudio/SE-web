@@ -11,6 +11,7 @@ const links = [
   { href: '/playground', en: 'Playground', zh: '線上模擬器' },
   { href: '/web', en: 'SE Web', zh: 'SE Web' },
   { href: '/tools', en: 'Tools', zh: '開發工具' },
+  { href: '/errors', en: 'Errors', zh: '錯誤百科' },
   { href: '/install', en: 'Install', zh: '安裝' }
 ];
 

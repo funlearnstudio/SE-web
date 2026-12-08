@@ -376,3 +376,29 @@ main { min-height: calc(100vh - 250px); }
 /* Long installation commands must scroll inside their cards, never expand a grid track. */
 .install-grid > * { min-width: 0; }
 @media (max-width: 900px) { .install-grid { grid-template-columns: minmax(0, 1fr); } }
+
+/* Error reference: content is constrained even when diagnostic messages are long. */
+.main-nav { min-width:0; overflow-x:auto; }
+.nav-link { white-space:nowrap; flex-shrink:0; }
+.error-reference { padding-bottom:72px; }
+.error-search { display:grid; gap:12px; max-width:850px; margin:20px 0; }
+.error-search label { font-weight:700; }
+.error-search .search-input { width:100%; min-width:0; }
+.error-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.error-card { min-width:0; border:1px solid var(--line); background:var(--surface); padding:20px; border-radius:14px; overflow-wrap:anywhere; }
+.error-card:hover { border-color:var(--purple); }
+.error-card code,.lesson-error-note code { color:var(--purple-dark); font-weight:700; }
+.error-card h2 { font-size:19px; margin:8px 0; }
+.error-card p { color:var(--muted); }
+.error-card span,.error-related a,.error-detail a,.lesson-error-note a { color:var(--purple-dark); }
+.error-detail { max-width:980px; min-width:0; margin:auto; line-height:1.8; }
+.error-detail section { margin:28px 0; }
+.error-message { white-space:pre-wrap; overflow-wrap:anywhere; }
+.error-example-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.error-example-grid > * { min-width:0; }
+.error-bad-label { color:#a52a37; }.error-good-label{color:#267654;}
+.error-related { display:flex; flex-wrap:wrap; gap:12px 20px; }
+.error-source { font-size:13px; overflow-wrap:anywhere; }
+.lesson-error-note { border-left:3px solid var(--line); padding:8px 14px; margin:12px 0; }
+.lesson-error-note p { margin:5px 0; }
+@media(max-width:760px){.error-grid,.error-example-grid{grid-template-columns:minmax(0,1fr);}}

@@ -14,6 +14,7 @@ export function SiteFooter() {
         </div>
         <div>
           <strong>{language === 'en' ? 'Documentation' : '文件'}</strong>
+          <Link href="/errors">{language === "en" ? "Error reference" : "錯誤百科"}</Link>
           <Link href="/learn">{language === 'en' ? 'Language guide' : '語言教學'}</Link>
           <Link href="/modules">{language === 'en' ? 'Module reference' : 'Module 參考'}</Link>
           <Link href="/web">SE Web</Link>

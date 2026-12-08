@@ -8,7 +8,8 @@
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:simulator": "node scripts/test-multi-ask.cjs",
-    "test:textbook": "node scripts/test-textbook.cjs"
+    "test:textbook": "node scripts/test-textbook.cjs",
+    "test:errors": "node scripts/test-errors.cjs"
   },
   "dependencies": {
     "next": "16.3.5",
