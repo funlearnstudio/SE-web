@@ -5,6 +5,7 @@ import {PageIntro} from './PageIntro';
 import {CodeBlock} from './CodeBlock';
 import {useLanguage} from './LanguageProvider';
 import {labSections,referenceTopics,styleTopics,recipes,tracks,problems,templates,releaseHistory} from '@/lib/lab-content';
+import {problems as practiceProblems,practiceNumber} from '@/lib/practice';
 import {syntaxLessons,lessonBySlug} from '@/lib/lessons';
 import {modules} from '@/lib/modules';
 import {errorReference} from '@/lib/error-reference';
@@ -31,6 +32,7 @@ function zipFiles(files:{name:string;code:string}[]){
 function Search(){
  const {language,t}=useLanguage();const zh=language==='zh';const [q,setQ]=useState('');const [category,setCategory]=useState('all');
  const records=useMemo(()=>[
+ ...practiceProblems.map(p=>({type:'practice',title:practiceNumber(p)+' '+t(p.title),body:t(p.description)+' '+p.modules.join(' '),url:'/practice/'+p.id})),
  ...syntaxLessons.map(l=>({type:'chapter',title:t(l.title),body:[t(l.summary),...l.chapter.sections.map(s=>t(s.body))].join(' '),url:'/learn/'+l.slug})),
  ...modules.flatMap(m=>[{type:'module',title:m.name,body:t(m.description),url:'/modules/'+encodeURIComponent(m.name)},...m.members.map(v=>({type:'api',title:m.name+'.'+v.name,body:v.usage+' '+t(v.description),url:'/modules/'+encodeURIComponent(m.name)}))]),
  ...errorReference.map(e=>({type:'error',title:e.code+' · '+t(e.title),body:e.message+' '+t(e.cause)+' '+t(e.fix),url:'/errors/'+e.code})),
@@ -40,7 +42,7 @@ function Search(){
  ],[language,t,zh]);
  const words=q.toLowerCase().trim().replace(/[\[\]]/g,'').split(/\s+/).filter(Boolean);
  const results=records.filter(r=>(category==='all'||r.type===category)&&words.every(w=>(r.title+' '+r.body).toLowerCase().includes(w))).sort((a,b)=>Number(b.title.toLowerCase().includes(q.toLowerCase()))-Number(a.title.toLowerCase().includes(q.toLowerCase())));
- return <><label htmlFor="lab-search">{zh?'搜尋全站':'Search the site'}</label><input autoFocus id="lab-search" className="search-input lab-input" placeholder="SE2001 / math.sqrt / make / 迴圈" value={q} onChange={e=>setQ(e.target.value)}/><div className="example-tabs">{['all','chapter','module','api','error','syntax','recipe','page'].map(k=><button key={k} className={'example-tab '+(k===category?'active':'')} onClick={()=>setCategory(k)}>{zh?({all:'全部',chapter:'章節',module:'模組',api:'函式',error:'錯誤',syntax:'語法',recipe:'範例',page:'頁面'} as Record<string,string>)[k]:k}</button>)}</div><p role="status">{results.length} {zh?'筆符合；最多顯示前 80 筆':'matches; first 80 shown'}</p><div className="lab-results">{results.slice(0,80).map((r,i)=><Link key={r.url+i} href={r.url}><small>{r.type}</small><strong>{r.title}</strong><p>{r.body.slice(0,170)}</p></Link>)}</div></>;
+ return <><label htmlFor="lab-search">{zh?'搜尋全站':'Search the site'}</label><input autoFocus id="lab-search" className="search-input lab-input" placeholder="SE2001 / math.sqrt / make / 迴圈" value={q} onChange={e=>setQ(e.target.value)}/><div className="example-tabs">{['all','chapter','module','api','error','syntax','recipe','practice','page'].map(k=><button key={k} className={'example-tab '+(k===category?'active':'')} onClick={()=>setCategory(k)}>{zh?({all:'全部',chapter:'章節',module:'模組',api:'函式',error:'錯誤',syntax:'語法',recipe:'範例',practice:'練習題',page:'頁面'} as Record<string,string>)[k]:k}</button>)}</div><p role="status">{results.length} {zh?'筆符合；最多顯示前 80 筆':'matches; first 80 shown'}</p><div className="lab-results">{results.slice(0,80).map((r,i)=><Link key={r.url+i} href={r.url}><small>{r.type}</small><strong>{r.title}</strong><p>{r.body.slice(0,170)}</p></Link>)}</div></>;
 }
 function Reference({style=false}:{style?:boolean}){
  const {language,t}=useLanguage();const zh=language==='zh';
@@ -102,5 +104,5 @@ function Packages(){
 export function LabSection({section}:{section:string}){
  const {language,t}=useLanguage();const zh=language==='zh';const s=labSections.find(x=>x.id===section)!;
  const content=section==='search'?<Search/>:section==='reference'?<Reference/>:section==='style'?<Reference style/>:section==='cookbook'?<Cookbook/>:section==='changelog'?<Changelog/>:section==='roadmap'?<Roadmap/>:section==='templates'?<Templates/>:section==='visualizer'?<Visualizer/>:section==='judge'?<Judge/>:section==='explorer'?<Explorer/>:section==='benchmarks'?<Benchmarks/>:<Packages/>;
- return <div className="container lab-page"><PageIntro eyebrow="SE · DEVELOPER HUB" title={t(s.title)} description={t(s.description)}/><div className="docs-layout"><aside className="docs-sidebar lab-sidebar"><Link className="sidebar-link" href="/lab">{zh?'全部開發工具':'All tools'}</Link>{labSections.map(x=><Link className={'sidebar-link '+(x.id===section?'textbook-active':'')} aria-current={x.id===section?'page':undefined} key={x.id} href={'/lab/'+x.id}>{t(x.title)}</Link>)}</aside><article className="docs-main lab-main">{content}</article></div></div>;
+ return <div className="container lab-page"><PageIntro eyebrow="SE · DEVELOPER HUB" title={t(s.title)} description={t(s.description)}/><div className="docs-layout"><aside className="docs-sidebar lab-sidebar"><Link className="sidebar-link" href="/lab">{zh?'全部開發工具':'All tools'}</Link>{labSections.map(x=><Link className={'sidebar-link '+(x.id===section?'textbook-active':'')} aria-current={x.id===section?'page':undefined} key={x.id} href={x.id==='judge'?'/practice':'/lab/'+x.id}>{t(x.title)}</Link>)}</aside><article className="docs-main lab-main">{content}</article></div></div>;
 }

@@ -8,6 +8,7 @@ import { useLanguage } from './LanguageProvider';
 
 const links = [
   { href: '/learn', en: 'Learn', zh: '學習' },
+  { href: '/practice', en: 'Practice', zh: '練習區' },
   { href: '/modules', en: 'Modules', zh: '函式庫' },
   { href: '/playground', en: 'Playground', zh: '線上模擬器' },
   { href: '/web', en: 'SE Web', zh: 'SE Web' },

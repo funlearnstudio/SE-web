@@ -10,7 +10,8 @@
     "test:simulator": "node scripts/test-multi-ask.cjs",
     "test:textbook": "node scripts/test-textbook.cjs",
     "test:errors": "node scripts/test-errors.cjs",
-    "test:lab": "node scripts/test-lab.cjs"
+    "test:lab": "node scripts/test-lab.cjs",
+    "test:practice": "node scripts/test-practice.cjs"
   },
   "dependencies": {
     "next": "16.3.5",

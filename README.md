@@ -59,3 +59,7 @@ The bilingual SE 0.10.4 textbook contains 37 ordered chapters in five parts. Exi
 ## Developer hub
 
 Twelve tools under /lab: search, reference, cookbook, style, changelog, roadmap, templates, visualizer, judge, explorer, benchmarks and packages. Visualizer/judge/benchmark use a restricted parser/interpreter with no eval or I/O; full native semantics are not claimed. Explorer uses the existing official Web WASM compiler for Web source only. Packages and progress are browser-local. Public publishing and a native online judge are not provided.
+
+## Practice
+
+Dedicated /practice area: 160 bilingual problems, eight categories and five difficulty levels. /lab/judge redirects to /practice. Online AC is distinct from locally self-checked completion. CI validates reference solutions and test outputs against the released SE CLI.

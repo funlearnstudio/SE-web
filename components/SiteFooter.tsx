@@ -21,7 +21,7 @@ export function SiteFooter() {
         </div>
         <div>
           <strong>{language === 'en' ? 'Tools' : '工具'}</strong>
-          <Link href="/lab">{language==="zh"?"學習與開發中心":"Developer hub"}</Link><Link href="/lab/search">{language==="zh"?"全站搜尋":"Global search"}</Link><Link href="/playground">{language === 'en' ? 'Playground' : '線上模擬器'}</Link>
+          <Link href="/practice">{language==="zh"?"程式練習區":"Practice"}</Link><Link href="/lab">{language==="zh"?"學習與開發中心":"Developer hub"}</Link><Link href="/lab/search">{language==="zh"?"全站搜尋":"Global search"}</Link><Link href="/playground">{language === 'en' ? 'Playground' : '線上模擬器'}</Link>
           <Link href="/tools">{language === "en" ? "IntelliSense & diagnostics" : "智慧提示與診斷"}</Link>
           <Link href="/install">{language === 'en' ? 'Install SE' : '安裝 SE'}</Link>
           <a href="https://github.com/funlearnstudio/SE/releases" target="_blank" rel="noreferrer">Releases</a>

@@ -26,6 +26,8 @@ jobs:
         run: npm run test:textbook
       - name: Developer hub regression tests
         run: npm run test:lab
+      - name: Practice bank and online judge tests
+        run: npm run test:practice
       - name: Error reference structure
         run: npm run test:errors
       - name: Check textbook examples with released SE
@@ -43,6 +45,7 @@ jobs:
           exe="$(find "$dir" -type f -name se -print -quit)"
           test -n "$exe"
           cd "$GITHUB_WORKSPACE"
+          SE_EXE="$exe" npm run test:practice
           SE_EXE="$exe" npm run test:lab
           SE_EXE="$exe" npm run test:errors
           SE_EXE="$exe" npm run test:textbook
