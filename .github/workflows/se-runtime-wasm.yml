@@ -6,6 +6,10 @@ on:
     paths:
       - 'judge/se-runtime/**'
       - 'scripts/test-se-runtime-wasm.cjs'
+      - 'scripts/test-browser-judge.cjs'
+      - 'lib/browser-judge*.ts'
+      - 'lib/judge-languages.ts'
+      - 'lib/practice*.ts'
       - '.github/workflows/se-runtime-wasm.yml'
 permissions:
   contents: read
