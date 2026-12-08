@@ -4,7 +4,7 @@ import { modules } from '@/lib/modules';
 const base = 'https://se.stevexlab.com';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ['', '/learn', '/modules', '/playground', '/web', '/install'];
+  const pages = ['', '/learn', '/modules', '/playground', '/web', '/web/playground', '/install'];
   return [
     ...pages.map((path) => ({ url: base + (path || '/') })),
     ...modules.map((module) => ({

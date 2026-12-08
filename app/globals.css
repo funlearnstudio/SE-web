@@ -309,3 +309,21 @@ main { min-height: calc(100vh - 250px); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid > div:first-child { grid-column: 1 / -1; }
 }
+
+/* Dedicated Web compiler workspace; keep the editor and preview independently scrollable. */
+.web-compiler-grid { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:18px; margin:24px 0; }
+.web-compiler-grid .code-editor-wrap { min-height:540px; height:540px; flex:none; }
+.web-compiler-grid .editor-pane { border-radius:14px; overflow:hidden; }
+.web-preview { border:1px solid var(--line); background:#fff; border-radius:14px; overflow:hidden; min-width:0; }
+.web-preview iframe { display:block; width:100%; min-height:540px; border:0; background:#fff; }
+.web-hints { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 20px; }
+.web-hints button { border:1px solid var(--line); border-radius:8px; background:#fff; color:#302747; padding:8px 12px; cursor:pointer; text-align:left; }
+.web-hints button:hover { border-color:#7762b0; }
+.web-build-message { white-space:pre-wrap; overflow-wrap:anywhere; padding:12px; font:13px/1.6 var(--font-mono); }
+.web-output { max-height:360px; overflow:auto; }
+@media(max-width:850px){.web-compiler-grid{grid-template-columns:1fr}.web-compiler-grid .code-editor-wrap{min-height:420px;height:420px}}
+
+.web-autocomplete { padding:8px; background:#26222f; border-top:1px solid #50465f; max-height:250px; overflow:auto; }
+.web-autocomplete button { display:grid; grid-template-columns:minmax(80px,.55fr) 1fr; width:100%; gap:3px 12px; text-align:left; color:#ddd5e9; background:transparent; border:0; border-radius:5px; padding:8px; cursor:pointer; }
+.web-autocomplete button:hover { background:#413650; }
+.web-autocomplete code { color:#dcdcaa; } .web-autocomplete small { grid-column:1/-1; color:#a6acc5; font-family:var(--font-mono); }

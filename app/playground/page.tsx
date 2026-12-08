@@ -6,53 +6,8 @@ import { useLanguage } from '@/components/LanguageProvider';
 import { runSeSimulation } from '@/lib/simulator';
 import { modules } from '@/lib/modules';
 
-const SE_KEYWORDS = new Set('if else match case try for in while repeat break continue give fail wait await and or not use make type html css js style when page native read'.split(' '));
-const SE_TYPES = new Set('Int Num Text Bool Bytes List Map Set Function Unknown Option Result Task'.split(' '));
-const SE_BUILTINS = new Set('say ask set bytes int integer num double float text string bool boolean char'.split(' '));
-const SE_CONSTANTS = new Set(['true', 'false', 'none']);
-const SE_MODULES = new Set(modules.map((item) => item.name));
-
-function escapeHtml(value: string) {
-  return value.replace(/[&<>]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[char] || char));
-}
-
-function highlightSe(source: string) {
-  let html = '';
-  let index = 0;
-  let declaration: 'function' | 'type' | null = null;
-  const push = (kind: string, value: string) => { html += `<span class="se-token se-${kind}">${escapeHtml(value)}</span>`; };
-
-  while (index < source.length) {
-    const rest = source.slice(index);
-    const comment = rest.match(/^#[^\n]*/);
-    if (comment) { push('comment', comment[0]); index += comment[0].length; continue; }
-    const string = rest.match(/^"(?:\\.|[^"\\])*"?/);
-    if (string) { push('string', string[0]); index += string[0].length; continue; }
-    const number = rest.match(/^\d+(?:\.\d+)?(?:[eE][+-]?\d+)?(?:ms|s|min)?\b/);
-    if (number) { push('number', number[0]); index += number[0].length; continue; }
-    const word = rest.match(/^[A-Za-z_][A-Za-z0-9_]*/);
-    if (word) {
-      const value = word[0];
-      if (declaration) { push(declaration === 'function' ? 'function' : 'type-name', value); declaration = null; }
-      else if (SE_CONSTANTS.has(value)) push('constant', value);
-      else if (SE_TYPES.has(value)) push('type', value);
-      else if (SE_BUILTINS.has(value)) push('builtin', value);
-      else if (SE_MODULES.has(value)) push('module', value);
-      else if (SE_KEYWORDS.has(value)) { push('keyword', value); if (value === 'make') declaration = 'function'; if (value === 'type') declaration = 'type'; }
-      else {
-        const previous = source[index - 1];
-        push(previous === '.' ? 'member' : 'plain', value);
-      }
-      index += value.length;
-      continue;
-    }
-    const operator = rest.match(/^(?:\+=|-=|\*=|\/=|%=|==|!=|<=|>=|\.\.|->|[=+\-*\/%<>:])/);
-    if (operator) { push('operator', operator[0]); index += operator[0].length; continue; }
-    html += escapeHtml(source[index]);
-    index += 1;
-  }
-  return html + (source.endsWith('\n') ? ' ' : '');
-}
+import { highlightSe } from '@/lib/highlight';
+import Link from 'next/link';
 
 const examples = [
   {
@@ -152,6 +107,7 @@ export default function PlaygroundPage() {
         title={zh ? '在瀏覽器試寫 SE' : 'Try SE in your browser'}
         description={zh ? `在瀏覽器撰寫並執行 SE，包含核心控制語法與 ${modules.length} 個模組的快速匯入。可直接執行的 API 會在瀏覽器沙箱中運作。` : `Write and run SE in your browser with core control syntax and quick imports for all ${modules.length} modules. Browser-supported APIs run in the simulator sandbox.`}
       />
+      <p><Link className="button-primary" href="/web/playground">{zh ? "開啟真正的 SE Web 編譯器與預覽" : "Open the actual SE Web compiler and preview"}</Link></p>
       <div className="example-tabs">
         {examples.map((example, index) => (
           <button key={example.name} className={index === active ? 'example-tab active' : 'example-tab'} onClick={() => load(index)}>{example.name}</button>

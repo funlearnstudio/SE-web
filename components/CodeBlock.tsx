@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { highlightSe } from '@/lib/highlight';
 
 export function CodeBlock({ code, title }: { code: string; title?: string }) {
   const [copied, setCopied] = useState(false);
@@ -15,7 +16,7 @@ export function CodeBlock({ code, title }: { code: string; title?: string }) {
         <span>{title ?? 'SE'}</span>
         <button onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
       </div>
-      <pre><code>{code}</code></pre>
+      <pre><code dangerouslySetInnerHTML={{ __html: highlightSe(code) }} /></pre>
     </div>
   );
 }
