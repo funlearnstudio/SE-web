@@ -1,10 +1,10 @@
 import {browserJudgeDocument} from './browser-judge-source';
 import {equivalentOutput,RemoteResult} from './judge-languages';
 type Message={kind:string;status?:string;actual?:string;detail?:string};
-export function browserRuntimeSupported(language:string){return ['python','c','cpp'].includes(language);}
-export function createBrowserJudge(signal:AbortSignal){
+export function browserRuntimeSupported(language:string){return ['se','python','c','cpp'].includes(language);}
+export function createBrowserJudge(signal:AbortSignal,language='python'){
  const iframe=document.createElement('iframe');iframe.sandbox.add('allow-scripts');iframe.hidden=true;iframe.title='Isolated browser judge';
- iframe.srcdoc=browserJudgeDocument;
+ iframe.srcdoc=browserJudgeDocument(language==='se'?window.location.origin:'');
  const channel=new MessageChannel();let closed=false;let pending:((m:Message)=>void)|null=null;let timer:ReturnType<typeof setTimeout>|undefined;
  const close=()=>{if(closed)return;closed=true;clearTimeout(timer);try{channel.port1.postMessage({kind:'stop'});}catch{}channel.port1.close();iframe.remove();signal.removeEventListener('abort',abort);};
  const abort=()=>{pending?.({kind:'fatal',status:'IE',detail:'Canceled'});close();};
@@ -22,5 +22,5 @@ export function createBrowserJudge(signal:AbortSignal){
   const status=m.status==='OK'?(expected===null?'OK':equivalentOutput(problem,m.actual||'',expected)?'AC':'WA'):['CE','RE','TLE','OLE','IE'].includes(m.status||'')?m.status as RemoteResult['status']:'IE';
   return {status,actual:m.actual||'',detail:m.detail};
  };
- return {close,async prepare(language:string,code:string){const r=await ready;if(r.kind!=='ready')return result(r,'',null);const done=wait('prepared',180000,'IE');channel.port1.postMessage({kind:'prepare',language,code});return result(await done,'',null);},async run(input:string,problem:string,expected:string|null){const done=wait('result',5000,'TLE');if(!closed)channel.port1.postMessage({kind:'run',input});return result(await done,problem,expected);}};
+ return {close,async prepare(language:string,code:string){const r=await ready;if(r.kind!=='ready')return result(r,'',null);const done=wait('prepared',180000,'IE');channel.port1.postMessage({kind:'prepare',language,code,runtimeUrl:language==='se'?new URL('/se-runtime-0.10.4.mjs',window.location.origin).href:undefined});return result(await done,'',null);},async run(input:string,problem:string,expected:string|null){const done=wait('result',5000,'TLE');if(!closed)channel.port1.postMessage({kind:'run',input});return result(await done,problem,expected);}};
 }

@@ -7,8 +7,8 @@ for(const c of categories){assert(lessonBySlug[c.lesson]);assert(problems.some(p
 const {judgePractice}=load('lib/practice-judge.ts');
 const {judgeLanguages,equivalentOutput}=load('lib/judge-languages.ts');
 const {browserRuntimeSupported}=load('lib/browser-judge.ts');
-assert(browserRuntimeSupported('python')&&browserRuntimeSupported('cpp')&&browserRuntimeSupported('c'));assert(!browserRuntimeSupported('se')&&!browserRuntimeSupported('java'));
-assert.equal(judgeLanguages.length,5);
+assert(browserRuntimeSupported('python')&&browserRuntimeSupported('cpp')&&browserRuntimeSupported('c'));assert(browserRuntimeSupported('se')&&!browserRuntimeSupported('java'));
+assert.equal(judgeLanguages.length,4);
 assert(equivalentOutput('math-ceil','-0','0'));assert(!equivalentOutput('greeting','-0','0'));
 const errors=[];let cases=0;
 const fixture=[{input:'2',output:'2'}];

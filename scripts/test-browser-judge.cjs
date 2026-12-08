@@ -4,7 +4,7 @@ const names=['browser-judge-source','judge-languages','browser-judge'];
 const code=names.map(n=>'modules['+JSON.stringify(n)+']=function(module,exports,require){\n'+ts.transpileModule(fs.readFileSync('lib/'+n+'.ts','utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText+'\n};').join('\n');
 const bundle='const modules={},cache={};'+code+'\nfunction load(n){n=n.replace(/^\\.\\//,"");if(!cache[n]){const m={exports:{}};cache[n]=m;modules[n](m,m.exports,load);}return cache[n].exports;}window.judge=load("browser-judge");';
 (async()=>{
- const server=http.createServer((req,res)=>{res.setHeader('Content-Type','text/html');res.end('<!doctype html><title>Browser judge smoke</title>');});await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const server=http.createServer((req,res)=>{if(req.url==='/se-runtime-0.10.4.mjs'&&fs.existsSync('public/se-runtime-0.10.4.mjs')){res.setHeader('Content-Type','text/javascript');res.setHeader('Access-Control-Allow-Origin','*');fs.createReadStream('public/se-runtime-0.10.4.mjs').pipe(res);return;}res.setHeader('Content-Type','text/html');res.end('<!doctype html><title>Browser judge smoke</title>');});await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  let browser;
  try{
   browser=await chromium.launch({headless:true});const page=await browser.newPage();page.on('console',m=>console.log('browser:',m.text().slice(0,300)));page.on('pageerror',e=>console.error(e.message));
@@ -18,10 +18,11 @@ const bundle='const modules={},cache={};'+code+'\nfunction load(n){n=n.replace(/
    {lang:'python',source:'while True: pass',cases:[['','','TLE']]},
    {lang:'python',source:'print("x"*9000)',cases:[['','','OLE']]},
   ];
+  if(fs.existsSync('public/se-runtime-0.10.4.mjs'))tests.push({lang:'se',source:'read a:Int\nread b:Int\nsay a + b',cases:[['2 3\n','5','AC'],['-7 4\n','-3','AC']]},{lang:'se',source:'use math\nsay math.sqrt 81',cases:[['','9','AC']]},{lang:'se',source:'say missing',prepare:'CE'});
   const failures=[];
-  for(const t of tests){
+  for(const t of tests.filter(t=>!process.env.SE_BROWSER_ONLY||t.lang===process.env.SE_BROWSER_ONLY)){
    try{
-    const result=await page.evaluate(async t=>{const ctrl=new AbortController(),r=window.judge.createBrowserJudge(ctrl.signal);try{const prepared=await r.prepare(t.lang,t.source);const results=[];if(prepared.status==='OK')for(const [input,expected] of t.cases||[])results.push(await r.run(input,'add',expected));return {prepared,results};}finally{r.close();}},t);
+    const result=await page.evaluate(async t=>{const ctrl=new AbortController(),r=window.judge.createBrowserJudge(ctrl.signal,t.lang);try{const prepared=await r.prepare(t.lang,t.source);const results=[];if(prepared.status==='OK')for(const [input,expected] of t.cases||[])results.push(await r.run(input,'add',expected));return {prepared,results};}finally{r.close();}},t);
     console.log(t.lang,JSON.stringify(result).slice(0,1500));
     assert.equal(result.prepared.status,t.prepare||'OK',JSON.stringify(result.prepared));
     for(let i=0;i<(t.cases||[]).length;i++)assert.equal(result.results[i]?.status,t.cases[i][2],JSON.stringify(result));

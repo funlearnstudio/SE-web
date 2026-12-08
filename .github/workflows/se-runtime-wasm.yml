@@ -1,0 +1,68 @@
+name: Build original SE runtime for browser
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'judge/se-runtime/**'
+      - 'scripts/test-se-runtime-wasm.cjs'
+      - '.github/workflows/se-runtime-wasm.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: funlearnstudio/SE
+          ref: 3058055dbebe6f762a3d76de5bb51b898180bba2
+          path: .se-upstream
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: '4.0.10'
+      - run: npm install --no-audit --no-fund
+      - name: Build original C++ runtime
+        run: bash judge/se-runtime/build.sh .se-upstream "$GITHUB_WORKSPACE/public/se-runtime-0.10.4.mjs"
+      - name: Validate original runtime against practice cases
+        run: node scripts/test-se-runtime-wasm.cjs public/se-runtime-0.10.4.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: se-runtime-0.10.4
+          path: public/se-runtime-0.10.4.mjs
+          if-no-files-found: error
+      - name: Browser smoke test for original SE runtime
+        run: |
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.51.1
+          npx playwright install --with-deps chromium
+          SE_BROWSER_ONLY=se node scripts/test-browser-judge.cjs
+  publish:
+    needs: build
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: se-runtime-0.10.4
+          path: public
+      - name: Commit verified browser asset
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          test "$(git rev-parse origin/main)" = "$GITHUB_SHA" || { echo "Main changed; rerun on latest commit."; exit 1; }
+          test "$(wc -c < public/se-runtime-0.10.4.mjs)" -lt 95000000
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/se-runtime-0.10.4.mjs
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish verified SE 0.10.4 browser runtime"
+          git push origin HEAD:main
