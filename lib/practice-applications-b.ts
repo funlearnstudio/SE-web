@@ -785,12 +785,12 @@ export const applicationsB = [
     "category": "arrays",
     "level": 5,
     "title": {
-      "zh": "魔術方塊計時排行榜",
-      "en": "Speedcubing ranking"
+      "zh": "電玩競速計時排行榜",
+      "en": "Video game time-trial ranking"
     },
     "description": {
-      "zh": "n 位選手各有三次有效解題秒數（以毫秒計）。依總時間由小至大排名，平手依最快單次時間，再依原選手編號。輸出完整排名的選手編號，再輸出冠軍總時間及最快單次。",
-      "en": "Rank n cubers by sum of three times in milliseconds, ties by fastest single then original ID. Output all ranked IDs, then winner's sum and best single."
+      "zh": "n 位玩家參加同一款虛擬競速遊戲，各有三次有效完賽時間（毫秒）。依總時間由小至大排名，平手依最快單次時間，再依原選手編號。輸出完整排名的選手編號，再輸出冠軍總時間及最快單次。",
+      "en": "Rank n video game racers by sum of three times in milliseconds, ties by fastest single then original ID. Output all ranked IDs, then winner's sum and best single."
     },
     "input": {
       "zh": "n 後接 n 組 a b c；1≤n≤100，1≤a,b,c≤60000。",
@@ -1712,11 +1712,11 @@ export const applicationsB = [
     "category": "functions",
     "level": 5,
     "title": {
-      "zh": "迷宮救援最短路徑",
-      "en": "Maze rescue shortest path"
+      "zh": "校園地圖最短通行路線",
+      "en": "Campus grid shortest route"
     },
     "description": {
-      "zh": "n×n 地圖，0 可走、1 障礙。救援者從左上角到右下角，只能上下左右移動，每步成本 1。求最短步數（無解 -1）以及從起點可抵達的格數（含起點）；起點為牆則 0 格。即使終點可達也必須搜尋完整連通區。 同時求最短路徑數（模 1000000007）、最遠可達格的距離及該距離的格數，以及一條最短路徑。方向優先順序為 U、D、L、R，選字典序最小（依此順序）者。",
+      "zh": "n×n 地圖，0 可走、1 障礙。行人從左上角到右下角，只能上下左右移動，每步成本 1。求最短步數（無解 -1）以及從起點可抵達的格數（含起點）；起點為障礙物則 0 格。即使終點可達也必須搜尋完整連通區。 同時求最短路徑數（模 1000000007）、最遠可達格的距離及該距離的格數，以及一條最短路徑。方向優先順序為 U、D、L、R，選字典序最小（依此順序）者。",
       "en": "On an n×n grid (0 open,1 wall), start top-left and target bottom-right. Four-direction unit steps. Report shortest distance or -1 and total cells reachable from start, including start; blocked start means zero. Explore the full component even after reaching goal. Also report number of shortest routes modulo 1000000007, farthest reachable distance and its cell count, and the lexicographically first shortest route under U,D,L,R ordering."
     },
     "input": {
@@ -1724,7 +1724,7 @@ export const applicationsB = [
       "en": "n then n×n binary cells, n 1–20."
     },
     "output": {
-      "zh": "六行：最短步數、可達格數、最短路徑數、最遠距離、最遠格數、路徑字串。無解的路徑為 NONE，起點即終點為 START；若起點為牆，最遠距離 -1、最遠格數 0。",
+      "zh": "六行：最短步數、可達格數、最短路徑數、最遠距離、最遠格數、路徑字串。無解的路徑為 NONE，起點即終點為 START；若起點為障礙物，最遠距離 -1、最遠格數 0。",
       "en": "Six lines: shortest distance, reachable count, shortest route count, farthest distance, farthest cell count, route string. No route: NONE; start=target: START. Blocked start: farthest -1 and count 0."
     },
     "hint": {
@@ -2277,24 +2277,24 @@ export const applicationsB = [
     "category": "math-library",
     "level": 5,
     "title": {
-      "zh": "科展組隊方案數",
-      "en": "Science fair team combinations"
+      "zh": "校園活動志工組隊方案",
+      "en": "School event volunteer teams"
     },
     "description": {
-      "zh": "共有 A 位程式組、B 位設計組，選 K 人且兩組至少各一人。統計合法組合數、程式組人數恰等於設計組的組合數，以及合法組合最多的程式組人數（平手選小）。無合法方案輸出最後一項 -1。",
-      "en": "Select K from A programmers and B designers, at least one each. Count valid teams, equally split teams, and the number of programmers yielding the most combinations (smallest on tie); -1 if none."
+      "zh": "共有 A 位服務組、B 位場務組，選 K 人且兩組至少各一人。統計合法組合數、服務組人數恰等於場務組的組合數，以及合法組合最多的服務組人數（平手選小）。無合法方案輸出最後一項 -1。",
+      "en": "Select K from A service volunteers and B venue volunteers, at least one each. Count valid teams, equally split teams, and the number of service volunteers yielding the most combinations (smallest on tie); -1 if none."
     },
     "input": {
       "zh": "A B K；1≤A,B≤15，1≤K≤30。",
       "en": "A B K; A,B 1–15, K 1–30."
     },
     "output": {
-      "zh": "三行：總組合數、平均分組組合數、最佳程式組人數。",
-      "en": "Three lines: all combinations, equal split combinations, best programmer count."
+      "zh": "三行：總組合數、平均分組組合數、最佳服務組人數。",
+      "en": "Three lines: all combinations, equal split combinations, best service volunteer count."
     },
     "hint": {
-      "zh": "逐一枚舉程式組人數，組合數為兩組 C(n,k) 相乘。",
-      "en": "Enumerate programmer count; multiply the two binomial coefficients."
+      "zh": "逐一枚舉服務組人數，組合數為兩組 C(n,k) 相乘。",
+      "en": "Enumerate service volunteer count; multiply the two binomial coefficients."
     },
     "starter": "use math\n# Your code\n",
     "solution": "use math\nread a:Int\nread b:Int\nread k:Int\ntotal = 0\nequal = 0\nbest = 0\nbest_count = -1\nfor i in 1..a\n    j = k - i\n    if j >= 1 and j <= b\n        p = int (math.comb a i)\n        q = int (math.comb b j)\n        ways = p * q\n        total += ways\n        if i == j\n            equal += ways\n        if ways > best\n            best = ways\n            best_count = i\nsay total\nsay equal\nsay best_count",
@@ -3407,8 +3407,8 @@ export const applicationsB = [
     "category": "data-library",
     "level": 4,
     "title": {
-      "zh": "電影美術素材分類",
-      "en": "Film asset index"
+      "zh": "手機檔案分類整理",
+      "en": "Phone file classification"
     },
     "description": {
       "zh": "n 個檔案路徑，均為 ASCII 相對路徑，不含空格；檔名為英數字，可有一個小寫副檔名。分類 .png、.jpg、.txt 及其他（含無副檔名）；找出第一個指定副檔名的檔案編號與檔名（無則 -1 與 None）。",

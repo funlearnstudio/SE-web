@@ -1005,8 +1005,8 @@ export const expandedC=[
     "category": "arrays",
     "level": 4,
     "title": {
-      "zh": "劇組分段工時修正",
-      "en": "Crew shift corrections"
+      "zh": "商店分段工時修正",
+      "en": "Store shift corrections"
     },
     "description": {
       "zh": "管理系統以 n 個整數表示不同位置的每日工時，位置編號從1開始。接著收到 q 筆區間更新指令，每筆要求對一段連續位置增加或減少相同數值。所有更新均須生效；同一位置可能被多筆指令覆蓋，因此應累加所有變動。\n\n一筆指令 (l,r,d) 表示從第l位置至第r位置（含兩端）各加上 d。d 可以為負、零或正，更新結果允許為負，不做容量限制或截斷。完成全部指令後才製作報表：總和、最大值、最早達最大值的位置、嚴格超過12的位置數，以及每個位置的最後數值。\n\n單點更新 l=r 必須生效；更新整個範圍時 r=n，不得存取不存在的原始位置。重疊區間的變動可相互抵消。q=0 時直接統計初始陣列。若所有數值為負，最大值仍取實際最大者，不可預設為0；等於12不算超標。",
@@ -2021,7 +2021,7 @@ export const expandedC=[
       "en": "Binary search with < and <= for the two boundaries."
     },
     "starter": "# Your code\n",
-    "solution": "read n:Int\nread q:Int\nread a[n]:Int\nrepeat q\n    read x:Int\n    lo = 0\n    hi = n\n    while lo < hi\n        s = lo + hi\n        mid = (s - s % 2) / 2\n        if a[mid] < x\n            lo = mid + 1\n        else\n            hi = mid\n    lower = lo\n    lo = 0\n    hi = n\n    while lo < hi\n        s = lo + hi\n        mid = (s - s % 2) / 2\n        if a[mid] <= x\n            lo = mid + 1\n        else\n            hi = mid\n    upper = lo\n    count = upper - lower\n    first = -1\n    last = -1\n    if count > 0\n        first = lower + 1\n        last = upper\n    say lower\n    say count\n    say first\n    say last\n    say n - upper",
+    "solution": "read n:Int\nread q:Int\nread a[n]:Int\nrepeat q\n    read x:Int\n    lo = 0\n    hi = n\n    while lo < hi\n        s = lo + hi\n        mid = int ((s - s % 2) / 2)\n        if a[mid] < x\n            lo = mid + 1\n        else\n            hi = mid\n    lower = lo\n    lo = 0\n    hi = n\n    while lo < hi\n        s = lo + hi\n        mid = int ((s - s % 2) / 2)\n        if a[mid] <= x\n            lo = mid + 1\n        else\n            hi = mid\n    upper = lo\n    count = upper - lower\n    first = -1\n    last = -1\n    if count > 0\n        first = lower + 1\n        last = upper\n    say lower\n    say count\n    say first\n    say last\n    say n - upper",
     "cases": [
       {
         "input": "5 3 1 2 2 2 4 2 3 0",
@@ -2217,7 +2217,7 @@ export const expandedC=[
       "en": "Binary search with < and <= for the two boundaries."
     },
     "starter": "# Your code\n",
-    "solution": "read n:Int\nread q:Int\nread a[n]:Int\nrepeat q\n    read x:Int\n    lo = 0\n    hi = n\n    while lo < hi\n        s = lo + hi\n        mid = (s - s % 2) / 2\n        if a[mid] < x\n            lo = mid + 1\n        else\n            hi = mid\n    lower = lo\n    lo = 0\n    hi = n\n    while lo < hi\n        s = lo + hi\n        mid = (s - s % 2) / 2\n        if a[mid] <= x\n            lo = mid + 1\n        else\n            hi = mid\n    upper = lo\n    count = upper - lower\n    first = -1\n    last = -1\n    if count > 0\n        first = lower + 1\n        last = upper\n    say lower\n    say count\n    say first\n    say last\n    say n - upper",
+    "solution": "read n:Int\nread q:Int\nread a[n]:Int\nrepeat q\n    read x:Int\n    lo = 0\n    hi = n\n    while lo < hi\n        s = lo + hi\n        mid = int ((s - s % 2) / 2)\n        if a[mid] < x\n            lo = mid + 1\n        else\n            hi = mid\n    lower = lo\n    lo = 0\n    hi = n\n    while lo < hi\n        s = lo + hi\n        mid = int ((s - s % 2) / 2)\n        if a[mid] <= x\n            lo = mid + 1\n        else\n            hi = mid\n    upper = lo\n    count = upper - lower\n    first = -1\n    last = -1\n    if count > 0\n        first = lower + 1\n        last = upper\n    say lower\n    say count\n    say first\n    say last\n    say n - upper",
     "cases": [
       {
         "input": "5 3 1 2 2 2 4 2 3 0",
@@ -2377,11 +2377,11 @@ export const expandedC=[
     "category": "arrays",
     "level": 4,
     "title": {
-      "zh": "魔術方塊成績門檻",
-      "en": "Speedcubing time queries"
+      "zh": "短跑成績差值查詢",
+      "en": "Sprint time deviation queries"
     },
     "description": {
-      "zh": "資料庫已將 n 筆成績毫秒依數值由小到大排序，可能有重複值。系統需要回答 q 個查詢，每個查詢提供目標 x，要求在原排序資料中找出小於、等於、大於 x 的筆數，並找出相等值第一次及最後一次出現的位置。查詢不修改資料，也不刪除任何已找到的值。\n\n每筆查詢需要五項結果：嚴格小於x的數量、等於x的數量、第一個相等位置、最後一個相等位置，以及嚴格大於x的數量。所有位置從1起算。若沒有相等值，兩個位置皆為−1，但小於及大於的數量仍須正確。由於資料已排序，應使用二分搜尋找出相等區段的兩個邊界；不要求輸出搜尋步驟。\n\nx可能小於最小值、大於最大值，或恰位於兩個不同數值之間。全陣列相同時若命中，第一次為1、最後一次為n。重複查詢可得到相同答案，不能將已使用位置排除；三類數量相加須為n。",
+      "zh": "資料庫已將 n 筆短跑成績與標準時間的差值（毫秒，負數表示比標準時間快）依數值由小到大排序，可能有重複值。系統需要回答 q 個查詢，每個查詢提供目標 x，要求在原排序資料中找出小於、等於、大於 x 的筆數，並找出相等值第一次及最後一次出現的位置。查詢不修改資料，也不刪除任何已找到的值。\n\n每筆查詢需要五項結果：嚴格小於x的數量、等於x的數量、第一個相等位置、最後一個相等位置，以及嚴格大於x的數量。所有位置從1起算。若沒有相等值，兩個位置皆為−1，但小於及大於的數量仍須正確。由於資料已排序，應使用二分搜尋找出相等區段的兩個邊界；不要求輸出搜尋步驟。\n\nx可能小於最小值、大於最大值，或恰位於兩個不同數值之間。全陣列相同時若命中，第一次為1、最後一次為n。重複查詢可得到相同答案，不能將已使用位置排除；三類數量相加須為n。",
       "en": "The n values are sorted nondecreasingly, duplicates allowed. Answer q independent target queries without modifying the array.\n\nFor each query report count <x, count =x, first/last equal 1-based or -1, count >x. Use binary search for lower/upper boundaries.\n\nTargets may lie outside range or between values. All-equal hit spans 1..n; repeated queries identical. Counts sum to n."
     },
     "variables": {
@@ -2413,7 +2413,7 @@ export const expandedC=[
       "en": "Binary search with < and <= for the two boundaries."
     },
     "starter": "# Your code\n",
-    "solution": "read n:Int\nread q:Int\nread a[n]:Int\nrepeat q\n    read x:Int\n    lo = 0\n    hi = n\n    while lo < hi\n        s = lo + hi\n        mid = (s - s % 2) / 2\n        if a[mid] < x\n            lo = mid + 1\n        else\n            hi = mid\n    lower = lo\n    lo = 0\n    hi = n\n    while lo < hi\n        s = lo + hi\n        mid = (s - s % 2) / 2\n        if a[mid] <= x\n            lo = mid + 1\n        else\n            hi = mid\n    upper = lo\n    count = upper - lower\n    first = -1\n    last = -1\n    if count > 0\n        first = lower + 1\n        last = upper\n    say lower\n    say count\n    say first\n    say last\n    say n - upper",
+    "solution": "read n:Int\nread q:Int\nread a[n]:Int\nrepeat q\n    read x:Int\n    lo = 0\n    hi = n\n    while lo < hi\n        s = lo + hi\n        mid = int ((s - s % 2) / 2)\n        if a[mid] < x\n            lo = mid + 1\n        else\n            hi = mid\n    lower = lo\n    lo = 0\n    hi = n\n    while lo < hi\n        s = lo + hi\n        mid = int ((s - s % 2) / 2)\n        if a[mid] <= x\n            lo = mid + 1\n        else\n            hi = mid\n    upper = lo\n    count = upper - lower\n    first = -1\n    last = -1\n    if count > 0\n        first = lower + 1\n        last = upper\n    say lower\n    say count\n    say first\n    say last\n    say n - upper",
     "cases": [
       {
         "input": "5 3 1 2 2 2 4 2 3 0",
@@ -2609,7 +2609,7 @@ export const expandedC=[
       "en": "Binary search with < and <= for the two boundaries."
     },
     "starter": "# Your code\n",
-    "solution": "read n:Int\nread q:Int\nread a[n]:Int\nrepeat q\n    read x:Int\n    lo = 0\n    hi = n\n    while lo < hi\n        s = lo + hi\n        mid = (s - s % 2) / 2\n        if a[mid] < x\n            lo = mid + 1\n        else\n            hi = mid\n    lower = lo\n    lo = 0\n    hi = n\n    while lo < hi\n        s = lo + hi\n        mid = (s - s % 2) / 2\n        if a[mid] <= x\n            lo = mid + 1\n        else\n            hi = mid\n    upper = lo\n    count = upper - lower\n    first = -1\n    last = -1\n    if count > 0\n        first = lower + 1\n        last = upper\n    say lower\n    say count\n    say first\n    say last\n    say n - upper",
+    "solution": "read n:Int\nread q:Int\nread a[n]:Int\nrepeat q\n    read x:Int\n    lo = 0\n    hi = n\n    while lo < hi\n        s = lo + hi\n        mid = int ((s - s % 2) / 2)\n        if a[mid] < x\n            lo = mid + 1\n        else\n            hi = mid\n    lower = lo\n    lo = 0\n    hi = n\n    while lo < hi\n        s = lo + hi\n        mid = int ((s - s % 2) / 2)\n        if a[mid] <= x\n            lo = mid + 1\n        else\n            hi = mid\n    upper = lo\n    count = upper - lower\n    first = -1\n    last = -1\n    if count > 0\n        first = lower + 1\n        last = upper\n    say lower\n    say count\n    say first\n    say last\n    say n - upper",
     "cases": [
       {
         "input": "5 3 1 2 2 2 4 2 3 0",
@@ -2805,7 +2805,7 @@ export const expandedC=[
       "en": "Binary search with < and <= for the two boundaries."
     },
     "starter": "# Your code\n",
-    "solution": "read n:Int\nread q:Int\nread a[n]:Int\nrepeat q\n    read x:Int\n    lo = 0\n    hi = n\n    while lo < hi\n        s = lo + hi\n        mid = (s - s % 2) / 2\n        if a[mid] < x\n            lo = mid + 1\n        else\n            hi = mid\n    lower = lo\n    lo = 0\n    hi = n\n    while lo < hi\n        s = lo + hi\n        mid = (s - s % 2) / 2\n        if a[mid] <= x\n            lo = mid + 1\n        else\n            hi = mid\n    upper = lo\n    count = upper - lower\n    first = -1\n    last = -1\n    if count > 0\n        first = lower + 1\n        last = upper\n    say lower\n    say count\n    say first\n    say last\n    say n - upper",
+    "solution": "read n:Int\nread q:Int\nread a[n]:Int\nrepeat q\n    read x:Int\n    lo = 0\n    hi = n\n    while lo < hi\n        s = lo + hi\n        mid = int ((s - s % 2) / 2)\n        if a[mid] < x\n            lo = mid + 1\n        else\n            hi = mid\n    lower = lo\n    lo = 0\n    hi = n\n    while lo < hi\n        s = lo + hi\n        mid = int ((s - s % 2) / 2)\n        if a[mid] <= x\n            lo = mid + 1\n        else\n            hi = mid\n    upper = lo\n    count = upper - lower\n    first = -1\n    last = -1\n    if count > 0\n        first = lower + 1\n        last = upper\n    say lower\n    say count\n    say first\n    say last\n    say n - upper",
     "cases": [
       {
         "input": "5 3 1 2 2 2 4 2 3 0",
@@ -3365,11 +3365,11 @@ export const expandedC=[
     "category": "arrays",
     "level": 4,
     "title": {
-      "zh": "劇組連續拍攝負載",
-      "en": "Film shoot workload"
+      "zh": "外送訂單尖峰負載",
+      "en": "Delivery order workload"
     },
     "description": {
-      "zh": "監控系統連續取得 n 筆工作負載，每筆間隔相同。單筆數值可能波動，因此管理員希望用固定長度 w 的連續視窗判斷整體負載，而非只看最高的單筆數值。視窗必須包含恰好 w 個相鄰資料，不可跳過中間位置，也不可使用長度不足的頭尾視窗。\n\n視窗從第1筆開始，每次向右移一格，直到最後一個完整視窗。對每個視窗計算總和，找出最大總和及其最早起點、最小總和及其最早起點。若視窗平均至少50，判為警報，請計算警報視窗數。平均不需要輸出，也不應先取整再比較，可以使用整數乘積判定。另輸出完整視窗總數。\n\nw=1 時每筆是一個獨立視窗；w=n 時只有一個視窗，最大與最小總和相同。資料可為負數，總和也可能為負，因此極值須以實際視窗初始化。不同視窗即使數值完全一致也各計一次；相等於門檻時算警報。",
+      "zh": "監控系統連續取得 n 筆外送訂單負載指標，每筆間隔相同。單筆數值可能波動，因此管理員希望用固定長度 w 的連續視窗判斷整體負載，而非只看最高的單筆數值。視窗必須包含恰好 w 個相鄰資料，不可跳過中間位置，也不可使用長度不足的頭尾視窗。\n\n視窗從第1筆開始，每次向右移一格，直到最後一個完整視窗。對每個視窗計算總和，找出最大總和及其最早起點、最小總和及其最早起點。若視窗平均至少50，判為警報，請計算警報視窗數。平均不需要輸出，也不應先取整再比較，可以使用整數乘積判定。另輸出完整視窗總數。\n\nw=1 時每筆是一個獨立視窗；w=n 時只有一個視窗，最大與最小總和相同。資料可為負數，總和也可能為負，因此極值須以實際視窗初始化。不同視窗即使數值完全一致也各計一次；相等於門檻時算警報。",
       "en": "Analyze all contiguous windows of exactly w readings among n samples. No partial windows or skipped positions.\n\nMove one position at a time. Find max/min sums and earliest starts, count windows with mean >=50, total windows.\n\nw=1 gives singleton windows; w=n gives one. Signed readings allowed; ties earliest. Equality at threshold is alert."
     },
     "variables": {
@@ -3965,11 +3965,11 @@ export const expandedC=[
     "category": "arrays",
     "level": 5,
     "title": {
-      "zh": "電影場景燈光區域總量",
-      "en": "Scene lighting rectangle sums"
+      "zh": "遊戲地圖資源區域總量",
+      "en": "Game map resource rectangle sums"
     },
     "description": {
-      "zh": "管理系統把場地切割成 h 列、w 欄的矩形格網，每格記錄一個光照量的整數值。格網資料依列由上至下輸入，每列從左至右。使用者可以選擇任意軸對齊矩形區域，要求統計其中所有格子的數值總和與格子數量；矩形區域彼此可能重疊。\n\n每筆查詢提供左上角 (r1,c1) 與右下角 (r2,c2)，座標皆從1起算，且左上不晚於右下。矩形包含四條邊及內部所有格子，不是只有邊框或對角線。查詢不能修改格網，後一筆查詢即使與前一筆重疊，也應使用同一份原始資料。建議先建立二維前綴和以避免每次重複掃描。\n\n單格查詢的面積為1、總和為該值。整張格網查詢要包含最後一列及最後一欄。由於格子可為負數，總和也可為負。矩形可以是一整列或一整欄，仍是有效區域。輸出的面積是格子數，不乘任何實體長寬或換算單位。",
+      "zh": "管理系統把場地切割成 h 列、w 欄的矩形格網，每格記錄一個虛擬資源量的整數值。格網資料依列由上至下輸入，每列從左至右。使用者可以選擇任意軸對齊矩形區域，要求統計其中所有格子的數值總和與格子數量；矩形區域彼此可能重疊。\n\n每筆查詢提供左上角 (r1,c1) 與右下角 (r2,c2)，座標皆從1起算，且左上不晚於右下。矩形包含四條邊及內部所有格子，不是只有邊框或對角線。查詢不能修改格網，後一筆查詢即使與前一筆重疊，也應使用同一份原始資料。建議先建立二維前綴和以避免每次重複掃描。\n\n單格查詢的面積為1、總和為該值。整張格網查詢要包含最後一列及最後一欄。由於格子可為負數，總和也可為負。矩形可以是一整列或一整欄，仍是有效區域。輸出的面積是格子數，不乘任何實體長寬或換算單位。",
       "en": "A grid has h rows,w columns and signed integer values. Queries select axis-aligned inclusive rectangles; report sum and area.\n\nCoordinates are 1-based inclusive. Sum all cells, not just borders or diagonal. Queries do not mutate the grid; use a 2D prefix sum.\n\nSingle cell area1; full-grid includes last row/column. Negative sums allowed. Single-row/column rectangles valid. Area counts cells."
     },
     "variables": {
@@ -4905,11 +4905,11 @@ export const expandedC=[
     "category": "arrays",
     "level": 4,
     "title": {
-      "zh": "科展作品多指標排名",
-      "en": "Science fair ranking"
+      "zh": "校園社團評選排名",
+      "en": "School club ranking"
     },
     "description": {
-      "zh": "主辦方收到 n 件作品，每件有兩個正向評分 a,b，以及一個成本指標 c。兩項評分越高越好，成本越低越好。主辦方先定義加權總分 4a+3b，再以成本處理總分相同的情況，並保留每件原本的登記編號。\n\n登記編號依輸入順序從1開始，排序後仍使用原編號。排名先比較加權總分，高者在前；同分比較成本，低者在前；兩者相同則編號小者在前。輸出所有登記編號的排名順序，再輸出第一名的加權總分、成本，以及加權總分和成本均與第一名相同的作品數（含第一名）。\n\nn=1 時唯一作品排名第一，並列數1。所有作品評分與成本相同時，順序必須與輸入相同，並列數為n。不能只用總分排序而忽略成本，也不能把成本加入分數公式。此題要求自行以陣列與迴圈完成排序，不可直接使用語言內建排序函式。",
+      "zh": "主辦方收到 n 個校園社團，每件有兩個正向評分 a,b，以及一個成本指標 c。兩項評分越高越好，成本越低越好。主辦方先定義加權總分 4a+3b，再以成本處理總分相同的情況，並保留每件原本的登記編號。\n\n登記編號依輸入順序從1開始，排序後仍使用原編號。排名先比較加權總分，高者在前；同分比較成本，低者在前；兩者相同則編號小者在前。輸出所有登記編號的排名順序，再輸出第一名的加權總分、成本，以及加權總分和成本均與第一名相同的作品數（含第一名）。\n\nn=1 時唯一作品排名第一，並列數1。所有作品評分與成本相同時，順序必須與輸入相同，並列數為n。不能只用總分排序而忽略成本，也不能把成本加入分數公式。此題要求自行以陣列與迴圈完成排序，不可直接使用語言內建排序函式。",
       "en": "Rank n entries by weighted score 4a+3b descending, cost c ascending, original ID ascending.\n\nPreserve original IDs. Print all ranked IDs, winner score and cost, and number sharing winner's score and cost including winner.\n\nn=1 tie count1; all identical keeps ID order. Cost is not part of weighted score. Implement sorting manually, no built-in sort."
     },
     "variables": {
@@ -5291,11 +5291,11 @@ export const expandedC=[
     "category": "arrays",
     "level": 4,
     "title": {
-      "zh": "電影提案複審排行",
-      "en": "Film proposal ranking"
+      "zh": "旅遊行程方案排行",
+      "en": "Travel itinerary ranking"
     },
     "description": {
-      "zh": "主辦方收到 n 件提案，每件有兩個正向評分 a,b，以及一個成本指標 c。兩項評分越高越好，成本越低越好。主辦方先定義加權總分 3a+4b，再以成本處理總分相同的情況，並保留每件原本的登記編號。\n\n登記編號依輸入順序從1開始，排序後仍使用原編號。排名先比較加權總分，高者在前；同分比較成本，低者在前；兩者相同則編號小者在前。輸出所有登記編號的排名順序，再輸出第一名的加權總分、成本，以及加權總分和成本均與第一名相同的作品數（含第一名）。\n\nn=1 時唯一作品排名第一，並列數1。所有作品評分與成本相同時，順序必須與輸入相同，並列數為n。不能只用總分排序而忽略成本，也不能把成本加入分數公式。此題要求自行以陣列與迴圈完成排序，不可直接使用語言內建排序函式。",
+      "zh": "主辦方收到 n 個旅遊行程方案，每件有兩個正向評分 a,b，以及一個成本指標 c。兩項評分越高越好，成本越低越好。主辦方先定義加權總分 3a+4b，再以成本處理總分相同的情況，並保留每件原本的登記編號。\n\n登記編號依輸入順序從1開始，排序後仍使用原編號。排名先比較加權總分，高者在前；同分比較成本，低者在前；兩者相同則編號小者在前。輸出所有登記編號的排名順序，再輸出第一名的加權總分、成本，以及加權總分和成本均與第一名相同的作品數（含第一名）。\n\nn=1 時唯一作品排名第一，並列數1。所有作品評分與成本相同時，順序必須與輸入相同，並列數為n。不能只用總分排序而忽略成本，也不能把成本加入分數公式。此題要求自行以陣列與迴圈完成排序，不可直接使用語言內建排序函式。",
       "en": "Rank n entries by weighted score 3a+4b descending, cost c ascending, original ID ascending.\n\nPreserve original IDs. Print all ranked IDs, winner score and cost, and number sharing winner's score and cost including winner.\n\nn=1 tie count1; all identical keeps ID order. Cost is not part of weighted score. Implement sorting manually, no built-in sort."
     },
     "variables": {
@@ -6070,11 +6070,11 @@ export const expandedC=[
     "category": "arrays",
     "level": 5,
     "title": {
-      "zh": "電影素材亮度漸增選取",
-      "en": "Film brightness progression"
+      "zh": "電玩關卡分數進步紀錄",
+      "en": "Game score progression"
     },
     "description": {
-      "zh": "資料紀錄有 n 筆依時間排列的亮度。規劃員希望從原紀錄挑出若干筆形成符合改善條件的子序列。選取時允許跳過中間紀錄，但必須保留原本的時間順序，不能將資料重新排序。每次挑選的後一個值必須至少比前值大1。\n\n求可以保留的最大筆數L，最少需要移除的筆數n−L，以及能達到最大長度的最早結束位置E。另計算所有長度恰為L的合法子序列方案數，對1000000007取餘。方案以所選原始位置的集合區分，即使數值完全相同，選不同位置仍為不同方案。只要求長度、位置及方案數，不必輸出實際序列。\n\n單筆序列永遠合法，n≥1，因此 L≥1。若沒有任何兩筆能接續，L=1、E=1、方案數=n。即使某些值為負數，也按照相同的差距條件比較。恰好相差1時可以接續，差距較小則不行。結束位置不是序列的起點，亦不是排序後的位置。",
+      "zh": "資料紀錄有 n 筆依時間排列的遊戲關卡分數。規劃員希望從原紀錄挑出若干筆形成符合改善條件的子序列。選取時允許跳過中間紀錄，但必須保留原本的時間順序，不能將資料重新排序。每次挑選的後一個值必須至少比前值大1。\n\n求可以保留的最大筆數L，最少需要移除的筆數n−L，以及能達到最大長度的最早結束位置E。另計算所有長度恰為L的合法子序列方案數，對1000000007取餘。方案以所選原始位置的集合區分，即使數值完全相同，選不同位置仍為不同方案。只要求長度、位置及方案數，不必輸出實際序列。\n\n單筆序列永遠合法，n≥1，因此 L≥1。若沒有任何兩筆能接續，L=1、E=1、方案數=n。即使某些值為負數，也按照相同的差距條件比較。恰好相差1時可以接續，差距較小則不行。結束位置不是序列的起點，亦不是排序後的位置。",
       "en": "Select an index-increasing subsequence; each chosen value must be at least 1 above the previous.\n\nReport longest length L, minimum removals n-L, earliest ending index E, and count of longest index-distinct subsequences modulo 1000000007.\n\nSingletons are valid. If no pair can connect, L=1,E=1,count=n. Signed values allowed. Earliest end is original 1-based position."
     },
     "variables": {

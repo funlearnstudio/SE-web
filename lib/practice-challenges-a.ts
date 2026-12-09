@@ -197,12 +197,12 @@ export const challengesA = [
     "category": "basics",
     "level": 3,
     "title": {
-      "zh": "攝影棚板材與預算",
-      "en": "Studio panel budgeting"
+      "zh": "房間裝修板材與預算",
+      "en": "Room renovation panel budgeting"
     },
     "description": {
-      "zh": "攝影棚以整數公分丈量。兩面牆尺寸為 w×h，另兩面為 d×h；板材標準尺寸固定 60×120 公分，施工規定每面獨立計算面積需求，允許切割但剩料不可跨牆使用，因此每面牆所需片數為牆面面積除以 7200 後向上取整。地板另使用 50×50 公分地磚，按總面積向上取整。每片牆板 280 元，每片地磚 90 元，另加固定施工費 f。請分別計算牆板、地磚的片數與剩餘面積，並輸出總成本。若恰好整除，不需要額外一片。此題只是面積模型，不考慮形狀切割、接縫與門窗。",
-      "en": "A studio has two w×h walls and two d×h walls in cm. Each wall independently needs ceil(area/7200) panels (60×120), floor needs ceil(wd/2500) tiles (50×50). No cross-wall reuse. Costs 280/panel,90/tile plus fee f. Report counts, surplus areas and total cost. This is an area model."
+      "zh": "房間以整數公分丈量。兩面牆尺寸為 w×h，另兩面為 d×h；板材標準尺寸固定 60×120 公分，施工規定每面獨立計算面積需求，允許切割但剩料不可跨牆使用，因此每面牆所需片數為牆面面積除以 7200 後向上取整。地板另使用 50×50 公分地磚，按總面積向上取整。每片牆板 280 元，每片地磚 90 元，另加固定施工費 f。請分別計算牆板、地磚的片數與剩餘面積，並輸出總成本。若恰好整除，不需要額外一片。此題只是面積模型，不考慮形狀切割、接縫與門窗。",
+      "en": "A room has two w×h walls and two d×h walls in cm. Each wall independently needs ceil(area/7200) panels (60×120), floor needs ceil(wd/2500) tiles (50×50). No cross-wall reuse. Costs 280/panel,90/tile plus fee f. Report counts, surplus areas and total cost. This is an area model."
     },
     "input": {
       "zh": "w d h f，w,d,h 為 1–5000 公分，f 為 0–100000 元。",
@@ -1133,12 +1133,12 @@ export const challengesA = [
     "category": "conditions",
     "level": 4,
     "title": {
-      "zh": "雙組科展決選規則",
-      "en": "Science fair finalist selection"
+      "zh": "校園才藝競賽決選規則",
+      "en": "School talent contest finals"
     },
     "description": {
-      "zh": "兩隊各有研究、展示、口試三項分數及缺件數。任何一項低於60或缺件即不合格。合格隊伍的加權分數為 5r+3p+2o（不除以10）；只有加權分≥800 才可入選。若兩隊均入選，選加權分較高者；平手比較最低單項分，再平手比較口試，仍同分則兩隊並列（代碼3）。未入選隊伍不得獲勝，即使分數更高。請列出兩隊最低分、加權分、入選旗標與獲選代碼。",
-      "en": "Each team has research, display, interview and missing documents. Any score<60 or missing documents disqualifies. Eligible weighted score 5r+3p+2o≥800 advances. Compare advancing teams by weighted score, minimum score, interview; exact tie code 3."
+      "zh": "兩隊各有初演、技巧、舞台表現三項分數及缺件數。任何一項低於60或缺件即不合格。合格隊伍的加權分數為 5r+3p+2o（不除以10）；只有加權分≥800 才可入選。若兩隊均入選，選加權分較高者；平手比較最低單項分，再平手比較舞台表現，仍同分則兩隊並列（代碼3）。未入選隊伍不得獲勝，即使分數更高。請列出兩隊最低分、加權分、入選旗標與獲選代碼。",
+      "en": "Each team has preliminary performance, technique, stage presence and missing documents. Any score<60 or missing documents disqualifies. Eligible weighted score 5r+3p+2o≥800 advances. Compare advancing teams by weighted score, minimum score, stage presence; exact tie code 3."
     },
     "input": {
       "zh": "r p o m R P O M，分數 0–100，缺件 0–3。",

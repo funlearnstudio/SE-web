@@ -5,11 +5,11 @@ export const challengesD = [
     "category": "math-library",
     "level": 5,
     "title": {
-      "zh": "攝影素材縮圖排版",
-      "en": "Contact sheet layout"
+      "zh": "手機相簿縮圖排版",
+      "en": "Phone photo album thumbnails"
     },
     "description": {
-      "zh": "美術組要把 n 張不同尺寸的相片按同一百分比 p 縮小，每張圖縮放後的寬、高向下取整；任一縮放尺寸為0時視為無效圖，不列入排版。有效圖放進固定尺寸 W×H 的格子，每張圖必須完整容納於格子且不可旋轉；如果寬或高超過格子也剔除。整份接觸表的紙張有 c 欄、r 列，每頁容量 c×r，按讀入順序填入，最後一頁可以留白。請統計有效且可放入的數量、剔除數、所需頁數、最後一頁空格數（若沒有任何頁則0）、所有實際放入圖片的像素總數、以及像素最多的圖片原始編號（同分取最早，無則-1）。縮放前後均以像素為單位。",
+      "zh": "手機相簿管理程式要把 n 張不同尺寸的相片按同一百分比 p 縮小，每張圖縮放後的寬、高向下取整；任一縮放尺寸為0時視為無效圖，不列入排版。有效圖放進固定尺寸 W×H 的格子，每張圖必須完整容納於格子且不可旋轉；如果寬或高超過格子也剔除。整份相簿的頁面有 c 欄、r 列，每頁容量 c×r，按讀入順序填入，最後一頁可以留白。請統計有效且可放入的數量、剔除數、所需頁數、最後一頁空格數（若沒有任何頁則0）、所有實際放入圖片的像素總數、以及像素最多的圖片原始編號（同分取最早，無則-1）。縮放前後均以像素為單位。",
       "en": "Scale n images by p percent, floor dimensions. Reject zero dimensions or images larger than W×H cell (no rotation). Pages have c columns and r rows. Count placed/rejected, pages, unused cells on final page (zero for no pages), total placed pixels, earliest largest placed image ID or -1."
     },
     "input": {
@@ -397,7 +397,7 @@ export const challengesD = [
       "en": "Three-department committee"
     },
     "description": {
-      "zh": "程式組 A 人、美術組 B 人、研究組 C 人，從中選 K 人成立委員會，各組至少1人。每個人不同，組內選取不計順序。對每種分配 (i,j,k)（i+j+k=K）合法方案數為 C(A,i)×C(B,j)×C(C,k)。求全部合法委員會數、程式組與美術組人數相等的方案數、單一分配方案數最大值及對應 i,j,k（同值依 i,j,k 字典序最小）。若無合法分配，總數與最大值0，編號-1。每組至多10人，總數不超過2^30。",
+      "zh": "服務組 A 人、場務組 B 人、宣傳組 C 人，從中選 K 人成立委員會，各組至少1人。每個人不同，組內選取不計順序。對每種分配 (i,j,k)（i+j+k=K）合法方案數為 C(A,i)×C(B,j)×C(C,k)。求全部合法委員會數、服務組與場務組人數相等的方案數、單一分配方案數最大值及對應 i,j,k（同值依 i,j,k 字典序最小）。若無合法分配，總數與最大值0，編號-1。每組至多10人，總數不超過2^30。",
       "en": "Choose K from groups A,B,C, at least one per group. For allocation (i,j,k), count binomial product. Report total, count with i=j, largest allocation count and lexicographically first allocation. None: counts0 and allocation -1s."
     },
     "input": {
@@ -1561,11 +1561,11 @@ export const challengesD = [
     "category": "data-library",
     "level": 5,
     "title": {
-      "zh": "電影素材同名檔案整理",
-      "en": "Film asset duplicate tracking"
+      "zh": "雲端硬碟同名檔案整理",
+      "en": "Cloud drive duplicate files"
     },
     "description": {
-      "zh": "美術素材庫含 n 個路徑，使用 / 分隔，最後一段為檔名（含副檔名）。相同檔名即視為重複，即使上層資料夾不同；大小寫敏感。按輸入順序逐筆登記，第一次出現的檔名視為新檔，其後相同檔名算重複。求不同檔名數、重複檔案數、第一次重複發生的輸入編號（無則-1）、出現次數最多的檔名（同分取首次出現最早者）及其次數；另統計不同檔名中副檔名為 .png 的數量。輸出檔名不可含路徑。",
+      "zh": "雲端硬碟含 n 個路徑，使用 / 分隔，最後一段為檔名（含副檔名）。相同檔名即視為重複，即使上層資料夾不同；大小寫敏感。按輸入順序逐筆登記，第一次出現的檔名視為新檔，其後相同檔名算重複。求不同檔名數、重複檔案數、第一次重複發生的輸入編號（無則-1）、出現次數最多的檔名（同分取首次出現最早者）及其次數；另統計不同檔名中副檔名為 .png 的數量。輸出檔名不可含路徑。",
       "en": "n relative paths, duplicate by basename including extension, case sensitive. Count distinct and duplicate entries, earliest repeat ID or -1, most frequent basename (tie earliest first), frequency, distinct PNG basenames."
     },
     "input": {

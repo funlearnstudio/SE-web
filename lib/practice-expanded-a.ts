@@ -674,11 +674,11 @@ export const expandedA=[
     "category": "basics",
     "level": 3,
     "title": {
-      "zh": "共用工作室租借費",
-      "en": "Shared studio rental"
+      "zh": "運動場地租借費",
+      "en": "Sports court rental"
     },
     "description": {
-      "zh": "美術組需要建立租借時間結算系統。每次結算只收到一筆實際用量 n，單位為小時。為了讓低用量與高用量分別適用不同單價，管理規則將用量拆成三段，而不是依最終用量將全部數量乘上同一個單價。固定服務費為 200 元，無論是否有使用都要收取。\n\n第一段包含最前 4 小時，每單位 80 元；第二段從超過 4 到累計 12 為止，每單位 120 元；第三段為超過 12 的部分，每單位 180 元。請先求各段實際數量，再算三段費用的合計及含服務費的應付總額。\n\nn 恰好等於分界時，不會進入下一段。n=0 時三段數量及用量費均為0，但仍須支付固定費。各段數量的總和必須等於 n，不能出現負數，也不使用任何小數或折扣。",
+      "zh": "運動中心管理員需要建立租借時間結算系統。每次結算只收到一筆實際用量 n，單位為小時。為了讓低用量與高用量分別適用不同單價，管理規則將用量拆成三段，而不是依最終用量將全部數量乘上同一個單價。固定服務費為 200 元，無論是否有使用都要收取。\n\n第一段包含最前 4 小時，每單位 80 元；第二段從超過 4 到累計 12 為止，每單位 120 元；第三段為超過 12 的部分，每單位 180 元。請先求各段實際數量，再算三段費用的合計及含服務費的應付總額。\n\nn 恰好等於分界時，不會進入下一段。n=0 時三段數量及用量費均為0，但仍須支付固定費。各段數量的總和必須等於 n，不能出現負數，也不使用任何小數或折扣。",
       "en": "Calculate a progressive bill for the measured usage n. Marginal rates apply separately to three bands, plus a fixed fee 200.\n\nFirst 4 units at 80, next 8 at 120, remaining at 180. Report quantities, subtotal and total.\n\nAt exact boundaries the next band is empty. Zero usage still incurs the fixed fee. Counts sum to n."
     },
     "variables": {
@@ -1120,11 +1120,11 @@ export const expandedA=[
     "category": "basics",
     "level": 2,
     "title": {
-      "zh": "劇組道具裝箱規劃",
-      "en": "Prop packing"
+      "zh": "網購商品裝箱規劃",
+      "en": "Online order packing"
     },
     "description": {
-      "zh": "道具組收到 n 件道具，需要分配到兩種標準容器中。大型箱容量 48 件、費用 120 元，小型箱容量 12 件、費用 35 元。管理規定必須優先裝滿大型容器，不能為了節省費用自行改用其他策略。大型容器裝滿後，剩餘物品才放入小型容器。\n\n大型容器不允許未裝滿；小型容器除最後一個之外也必須裝滿。若剩餘數量不能被小型容量整除，最後一個仍需收取完整容器費用。請計算兩種容器各使用幾個、總配置容量、未使用容量與整批容器成本。費用不包含物品本身，也沒有額外運費。\n\n當 n=0 時不配置任何容器，五項結果皆為0。當 n 是大型容量的整數倍，小型容器數必須為0；剛好整除小型容量時不可多算一個。不同容器的空位不能用來裝其他訂單，本次只計這一筆資料。",
+      "zh": "網購倉庫收到 n 件商品，需要分配到兩種標準容器中。大型箱容量 48 件、費用 120 元，小型箱容量 12 件、費用 35 元。管理規定必須優先裝滿大型容器，不能為了節省費用自行改用其他策略。大型容器裝滿後，剩餘物品才放入小型容器。\n\n大型容器不允許未裝滿；小型容器除最後一個之外也必須裝滿。若剩餘數量不能被小型容量整除，最後一個仍需收取完整容器費用。請計算兩種容器各使用幾個、總配置容量、未使用容量與整批容器成本。費用不包含物品本身，也沒有額外運費。\n\n當 n=0 時不配置任何容器，五項結果皆為0。當 n 是大型容量的整數倍，小型容器數必須為0；剛好整除小型容量時不可多算一個。不同容器的空位不能用來裝其他訂單，本次只計這一筆資料。",
       "en": "Pack n items using full large containers of capacity 48 first, then small containers of capacity 12. Costs are 120 and 35.\n\nOnly the last small container may be partial, and it costs the full price. Report container counts, capacity, unused slots and cost.\n\nZero items needs no containers. Exact divisions do not allocate an extra container."
     },
     "variables": {
@@ -1341,11 +1341,11 @@ export const expandedA=[
     "category": "basics",
     "level": 2,
     "title": {
-      "zh": "科展海報印製批次",
-      "en": "Poster print batches"
+      "zh": "團購文具裝箱批次",
+      "en": "Group stationery order packing"
     },
     "description": {
-      "zh": "科展小組收到 n 件海報，需要分配到兩種標準容器中。大型批容量 32 件、費用 260 元，小型批容量 8 件、費用 80 元。管理規定必須優先裝滿大型容器，不能為了節省費用自行改用其他策略。大型容器裝滿後，剩餘物品才放入小型容器。\n\n大型容器不允許未裝滿；小型容器除最後一個之外也必須裝滿。若剩餘數量不能被小型容量整除，最後一個仍需收取完整容器費用。請計算兩種容器各使用幾個、總配置容量、未使用容量與整批容器成本。費用不包含物品本身，也沒有額外運費。\n\n當 n=0 時不配置任何容器，五項結果皆為0。當 n 是大型容量的整數倍，小型容器數必須為0；剛好整除小型容量時不可多算一個。不同容器的空位不能用來裝其他訂單，本次只計這一筆資料。",
+      "zh": "團購商家收到 n 件文具，需要分配到兩種標準容器中。大型箱容量 32 件、費用 260 元，小型箱容量 8 件、費用 80 元。管理規定必須優先裝滿大型容器，不能為了節省費用自行改用其他策略。大型容器裝滿後，剩餘物品才放入小型容器。\n\n大型容器不允許未裝滿；小型容器除最後一個之外也必須裝滿。若剩餘數量不能被小型容量整除，最後一個仍需收取完整容器費用。請計算兩種容器各使用幾個、總配置容量、未使用容量與整批容器成本。費用不包含物品本身，也沒有額外運費。\n\n當 n=0 時不配置任何容器，五項結果皆為0。當 n 是大型容量的整數倍，小型容器數必須為0；剛好整除小型容量時不可多算一個。不同容器的空位不能用來裝其他訂單，本次只計這一筆資料。",
       "en": "Pack n items using full large containers of capacity 32 first, then small containers of capacity 8. Costs are 260 and 80.\n\nOnly the last small container may be partial, and it costs the full price. Report container counts, capacity, unused slots and cost.\n\nZero items needs no containers. Exact divisions do not allocate an extra container."
     },
     "variables": {
@@ -1369,7 +1369,7 @@ export const expandedA=[
       "en": "Five integers, one per line: B,S,C,U,F."
     },
     "sampleExplanation": {
-      "zh": "範例一：41件需要1大批和2小批，容量48，剩7空位，費用420元。",
+      "zh": "範例一：41件需要1大箱和2小箱，容量48，剩7空位，費用420元。",
       "en": "Example 1: 41 items require 1, 2, 48, 7, 420 in the stated output order."
     },
     "hint": {
@@ -2225,11 +2225,11 @@ export const expandedA=[
     "category": "basics",
     "level": 2,
     "title": {
-      "zh": "電影夜戲拍攝時程",
-      "en": "Night filming schedule"
+      "zh": "跨日旅遊行程安排",
+      "en": "Overnight travel schedule"
     },
     "description": {
-      "zh": "劇組安排一系列連續的拍攝工作，從指定的時刻開始。正式工作之前需花 20 分鐘準備，接著完成 n 個等長工作段，每段 d 分鐘；相鄰工作段之間有固定 35 分鐘休息或設備重置。最後一段結束就停止，不再額外休息。\n\n請製作時程報表，包含實際工作分鐘、段間休息總分鐘、從開始準備至結束的總經過時間，以及最終落在開始日之後第幾天的幾點幾分。開始日編號為0；例如隔天凌晨的日期偏移為1。跨越多個午夜時必須完整保留天數，不能只用一天的鐘面時間表示。\n\nn=1 時沒有段間休息；d=0 表示該工作段耗時0，段間休息仍依 n−1 計算。若恰好在午夜結束，時和分皆為0，天數增加。分鐘欄位必須介於0到59，時欄位介於0到23，不輸出冒號或補零字串。",
+      "zh": "旅行團安排一系列連續的觀光活動，從指定的時刻開始。正式工作之前需花 20 分鐘準備，接著完成 n 個等長工作段，每段 d 分鐘；相鄰工作段之間有固定 35 分鐘休息或設備重置。最後一段結束就停止，不再額外休息。\n\n請製作時程報表，包含實際工作分鐘、段間休息總分鐘、從開始準備至結束的總經過時間，以及最終落在開始日之後第幾天的幾點幾分。開始日編號為0；例如隔天凌晨的日期偏移為1。跨越多個午夜時必須完整保留天數，不能只用一天的鐘面時間表示。\n\nn=1 時沒有段間休息；d=0 表示該工作段耗時0，段間休息仍依 n−1 計算。若恰好在午夜結束，時和分皆為0，天數增加。分鐘欄位必須介於0到59，時欄位介於0到23，不輸出冒號或補零字串。",
       "en": "Start at h:m, prepare for 20 minutes, run n sessions of d minutes, with 35 minutes only between sessions.\n\nReport work, breaks, elapsed minutes, and day offset/hour/minute of the end. Day 0 is the starting date; preserve multiple midnight crossings.\n\nOne session has no breaks; zero-duration sessions still have intervening breaks. Midnight is day+1, hour/minute 0."
     },
     "variables": {
@@ -2430,11 +2430,11 @@ export const expandedA=[
     "category": "basics",
     "level": 2,
     "title": {
-      "zh": "天文社望遠鏡觀測",
-      "en": "Telescope observation"
+      "zh": "校園社團活動時程",
+      "en": "School club schedule"
     },
     "description": {
-      "zh": "天文社安排一系列連續的觀測工作，從指定的時刻開始。正式工作之前需花 15 分鐘準備，接著完成 n 個等長工作段，每段 d 分鐘；相鄰工作段之間有固定 10 分鐘休息或設備重置。最後一段結束就停止，不再額外休息。\n\n請製作時程報表，包含實際工作分鐘、段間休息總分鐘、從開始準備至結束的總經過時間，以及最終落在開始日之後第幾天的幾點幾分。開始日編號為0；例如隔天凌晨的日期偏移為1。跨越多個午夜時必須完整保留天數，不能只用一天的鐘面時間表示。\n\nn=1 時沒有段間休息；d=0 表示該工作段耗時0，段間休息仍依 n−1 計算。若恰好在午夜結束，時和分皆為0，天數增加。分鐘欄位必須介於0到59，時欄位介於0到23，不輸出冒號或補零字串。",
+      "zh": "社團安排一系列連續的團體活動，從指定的時刻開始。正式工作之前需花 15 分鐘準備，接著完成 n 個等長工作段，每段 d 分鐘；相鄰工作段之間有固定 10 分鐘休息或設備重置。最後一段結束就停止，不再額外休息。\n\n請製作時程報表，包含實際工作分鐘、段間休息總分鐘、從開始準備至結束的總經過時間，以及最終落在開始日之後第幾天的幾點幾分。開始日編號為0；例如隔天凌晨的日期偏移為1。跨越多個午夜時必須完整保留天數，不能只用一天的鐘面時間表示。\n\nn=1 時沒有段間休息；d=0 表示該工作段耗時0，段間休息仍依 n−1 計算。若恰好在午夜結束，時和分皆為0，天數增加。分鐘欄位必須介於0到59，時欄位介於0到23，不輸出冒號或補零字串。",
       "en": "Start at h:m, prepare for 15 minutes, run n sessions of d minutes, with 10 minutes only between sessions.\n\nReport work, breaks, elapsed minutes, and day offset/hour/minute of the end. Day 0 is the starting date; preserve multiple midnight crossings.\n\nOne session has no breaks; zero-duration sessions still have intervening breaks. Midnight is day+1, hour/minute 0."
     },
     "variables": {
@@ -3045,11 +3045,11 @@ export const expandedA=[
     "category": "basics",
     "level": 3,
     "title": {
-      "zh": "魔術方塊訓練時段",
-      "en": "Speedcubing training"
+      "zh": "籃球社團訓練時段",
+      "en": "Basketball club training"
     },
     "description": {
-      "zh": "社團安排一系列連續的練習工作，從指定的時刻開始。正式工作之前需花 10 分鐘準備，接著完成 n 個等長工作段，每段 d 分鐘；相鄰工作段之間有固定 12 分鐘休息或設備重置。最後一段結束就停止，不再額外休息。\n\n請製作時程報表，包含實際工作分鐘、段間休息總分鐘、從開始準備至結束的總經過時間，以及最終落在開始日之後第幾天的幾點幾分。開始日編號為0；例如隔天凌晨的日期偏移為1。跨越多個午夜時必須完整保留天數，不能只用一天的鐘面時間表示。\n\nn=1 時沒有段間休息；d=0 表示該工作段耗時0，段間休息仍依 n−1 計算。若恰好在午夜結束，時和分皆為0，天數增加。分鐘欄位必須介於0到59，時欄位介於0到23，不輸出冒號或補零字串。",
+      "zh": "籃球社安排一系列連續的訓練活動，從指定的時刻開始。正式工作之前需花 10 分鐘準備，接著完成 n 個等長工作段，每段 d 分鐘；相鄰工作段之間有固定 12 分鐘休息或設備重置。最後一段結束就停止，不再額外休息。\n\n請製作時程報表，包含實際工作分鐘、段間休息總分鐘、從開始準備至結束的總經過時間，以及最終落在開始日之後第幾天的幾點幾分。開始日編號為0；例如隔天凌晨的日期偏移為1。跨越多個午夜時必須完整保留天數，不能只用一天的鐘面時間表示。\n\nn=1 時沒有段間休息；d=0 表示該工作段耗時0，段間休息仍依 n−1 計算。若恰好在午夜結束，時和分皆為0，天數增加。分鐘欄位必須介於0到59，時欄位介於0到23，不輸出冒號或補零字串。",
       "en": "Start at h:m, prepare for 10 minutes, run n sessions of d minutes, with 12 minutes only between sessions.\n\nReport work, breaks, elapsed minutes, and day offset/hour/minute of the end. Day 0 is the starting date; preserve multiple midnight crossings.\n\nOne session has no breaks; zero-duration sessions still have intervening breaks. Midnight is day+1, hour/minute 0."
     },
     "variables": {
@@ -3672,11 +3672,11 @@ export const expandedA=[
     "category": "conditions",
     "level": 3,
     "title": {
-      "zh": "電影美術提案評選",
-      "en": "Art proposal ranking"
+      "zh": "校園歌唱比賽評選",
+      "en": "School singing contest"
     },
     "description": {
-      "zh": "美術提案只剩兩位候選者 A 和 B。每人有三項評分：構圖、預算、創意，以及缺件數。主辦方希望先檢查基本資格，再從合格者選出優勝者。三項原始分數均為整數且介於0至100，權重依序為 3、2、5，權重總和10。\n\n任一分數小於45或缺件數非0即失去資格；其他候選者加權平均須至少70。為避免浮點誤差，比較加權總分是否至少700。兩者均合格時，先比較加權總分，較高者勝；若相同，最低單項分較高者勝；仍同則第三項較高者勝；最後完全相同時為並列。\n\n若僅一人合格，直接選該人，不受不合格者的總分影響。若兩者不合格，勝方代碼為0。即使不合格，也必須輸出原本最低分和加權總分，供主辦方查核；不要把不合格者的分數重設為0。",
+      "zh": "歌唱比賽只剩兩位候選者 A 和 B。每人有三項評分：音準、節奏、舞台表現，以及缺件數。主辦方希望先檢查基本資格，再從合格者選出優勝者。三項原始分數均為整數且介於0至100，權重依序為 3、2、5，權重總和10。\n\n任一分數小於45或缺件數非0即失去資格；其他候選者加權平均須至少70。為避免浮點誤差，比較加權總分是否至少700。兩者均合格時，先比較加權總分，較高者勝；若相同，最低單項分較高者勝；仍同則第三項較高者勝；最後完全相同時為並列。\n\n若僅一人合格，直接選該人，不受不合格者的總分影響。若兩者不合格，勝方代碼為0。即使不合格，也必須輸出原本最低分和加權總分，供主辦方查核；不要把不合格者的分數重設為0。",
       "en": "Two candidates have three scores, weights 3,2,5, and missing-document counts. Evaluate eligibility before ranking.\n\nEach score must be ≥45, no missing documents, weighted total ≥700. Rank eligible candidates by total, minimum score, third score; exact tie shared.\n\nOne eligible candidate wins automatically; no eligible candidate gives 0. Always report raw minimum and total."
     },
     "variables": {
@@ -4305,11 +4305,11 @@ export const expandedA=[
     "category": "conditions",
     "level": 3,
     "title": {
-      "zh": "剪輯室雙組租借",
-      "en": "Editing room bookings"
+      "zh": "自習室雙組預約",
+      "en": "Study room bookings"
     },
     "description": {
-      "zh": "兩個使用者在同一時間軸上安排剪輯室的使用。A從第 a 分鐘開始使用 b 分鐘，B從第 c 分鐘開始使用 d 分鐘。兩組使用都必須完整保留，不能移動起點；監控系統只需分析它們的時間關係，不必重新安排預約。\n\n區間採左閉右開，包含開始而不包含結束，因此一組在另一組開始時恰好結束不算重疊。重疊長度為共同使用時間；聯集長度為至少一組使用的總時間，重疊只算一次。若無重疊，系統還需 5 分鐘的整理空檔；間隔小於 5 時需發出整理時間不足旗標。若已重疊則該旗標固定0，重疊由第一項呈現。\n\nb,d 都大於0。兩組緊鄰時重疊0、間隔0；完全包含時重疊為較短長度。另判斷B是否完全在A內（允許端點相同）。時間以連續整數表示，不按60或1440取模，所有長度均非負。",
+      "zh": "兩個使用者在同一時間軸上安排自習室的使用。A從第 a 分鐘開始使用 b 分鐘，B從第 c 分鐘開始使用 d 分鐘。兩組使用都必須完整保留，不能移動起點；監控系統只需分析它們的時間關係，不必重新安排預約。\n\n區間採左閉右開，包含開始而不包含結束，因此一組在另一組開始時恰好結束不算重疊。重疊長度為共同使用時間；聯集長度為至少一組使用的總時間，重疊只算一次。若無重疊，系統還需 5 分鐘的整理空檔；間隔小於 5 時需發出整理時間不足旗標。若已重疊則該旗標固定0，重疊由第一項呈現。\n\nb,d 都大於0。兩組緊鄰時重疊0、間隔0；完全包含時重疊為較短長度。另判斷B是否完全在A內（允許端點相同）。時間以連續整數表示，不按60或1440取模，所有長度均非負。",
       "en": "A occupies [a,a+b), B [c,c+d). Analyze overlaps, union, gap and turnaround.\n\nIntervals are half-open. Union counts overlap once. If no overlap, turnaround requires gap ≥5; warn if shorter. On overlap warning is 0.\n\nDurations positive. Touching means overlap=gap=0. Containment includes equal endpoints. Do not wrap time."
     },
     "variables": {
@@ -5165,11 +5165,11 @@ export const expandedA=[
     "category": "conditions",
     "level": 4,
     "title": {
-      "zh": "舞台燈光控制時序",
-      "en": "Stage lighting intervals"
+      "zh": "線上遊戲限時活動重疊",
+      "en": "Online game event overlap"
     },
     "description": {
-      "zh": "兩個使用者在同一時間軸上安排舞台燈光的使用。A從第 a 秒開始使用 b 秒，B從第 c 秒開始使用 d 秒。兩組使用都必須完整保留，不能移動起點；監控系統只需分析它們的時間關係，不必重新安排預約。\n\n區間採左閉右開，包含開始而不包含結束，因此一組在另一組開始時恰好結束不算重疊。重疊長度為共同使用時間；聯集長度為至少一組使用的總時間，重疊只算一次。若無重疊，系統還需 8 秒的整理空檔；間隔小於 8 時需發出整理時間不足旗標。若已重疊則該旗標固定0，重疊由第一項呈現。\n\nb,d 都大於0。兩組緊鄰時重疊0、間隔0；完全包含時重疊為較短長度。另判斷B是否完全在A內（允許端點相同）。時間以連續整數表示，不按60或1440取模，所有長度均非負。",
+      "zh": "兩個使用者在同一時間軸上安排同一遊戲伺服器上的限時活動。A從第 a 秒開始使用 b 秒，B從第 c 秒開始使用 d 秒。兩組使用都必須完整保留，不能移動起點；監控系統只需分析它們的時間關係，不必重新安排預約。\n\n區間採左閉右開，包含開始而不包含結束，因此一組在另一組開始時恰好結束不算重疊。重疊長度為共同使用時間；聯集長度為至少一組使用的總時間，重疊只算一次。若無重疊，系統還需 8 秒的整理空檔；間隔小於 8 時需發出整理時間不足旗標。若已重疊則該旗標固定0，重疊由第一項呈現。\n\nb,d 都大於0。兩組緊鄰時重疊0、間隔0；完全包含時重疊為較短長度。另判斷B是否完全在A內（允許端點相同）。時間以連續整數表示，不按60或1440取模，所有長度均非負。",
       "en": "A occupies [a,a+b), B [c,c+d). Analyze overlaps, union, gap and turnaround.\n\nIntervals are half-open. Union counts overlap once. If no overlap, turnaround requires gap ≥8; warn if shorter. On overlap warning is 0.\n\nDurations positive. Touching means overlap=gap=0. Containment includes equal endpoints. Do not wrap time."
     },
     "variables": {
@@ -5380,11 +5380,11 @@ export const expandedA=[
     "category": "loops",
     "level": 3,
     "title": {
-      "zh": "魚缸補水控制",
-      "en": "Aquarium refill control"
+      "zh": "魚缸水位警報",
+      "en": "Aquarium water-level alert"
     },
     "description": {
-      "zh": "控制器每分鐘讀取一次水位，用來控制補水裝置。為避免門檻附近的小幅波動造成頻繁切換，採用兩個門檻的遲滯機制。裝置初始關閉，控制器每次只使用當下讀值與上一分鐘的狀態，不預測未來，也不平滑讀值。\n\n關閉時若讀值至少60，立刻開啟；開啟時若讀值不大於20，立刻關閉。介於兩門檻之間時保持上一狀態。當分鐘的運作時間與能耗以更新後狀態計算，開啟一分鐘消耗4單位。統計開啟分鐘、狀態切換次數、最長連續開啟區段、首次開啟分鐘、最終狀態及能耗。\n\n讀值剛好等於門檻也觸發對應動作。重複達高門檻但已開啟不算切換；開啟後關閉即中斷連續區段。若從未開啟，首次開啟為−1，最長段和能耗為0。初始關閉不計一次切換。",
+      "zh": "控制器每分鐘讀取一次水位，用來控制高水位警報裝置。為避免門檻附近的小幅波動造成頻繁切換，採用兩個門檻的遲滯機制。裝置初始關閉，控制器每次只使用當下讀值與上一分鐘的狀態，不預測未來，也不平滑讀值。\n\n關閉時若讀值至少60，立刻開啟；開啟時若讀值不大於20，立刻關閉。介於兩門檻之間時保持上一狀態。當分鐘的運作時間與能耗以更新後狀態計算，開啟一分鐘消耗4單位。統計開啟分鐘、狀態切換次數、最長連續開啟區段、首次開啟分鐘、最終狀態及能耗。\n\n讀值剛好等於門檻也觸發對應動作。重複達高門檻但已開啟不算切換；開啟後關閉即中斷連續區段。若從未開啟，首次開啟為−1，最長段和能耗為0。初始關閉不計一次切換。",
       "en": "Device starts off. Each minute read one value and update state using hysteresis thresholds.\n\nTurn on at >=60, off at <=20, otherwise retain. Count on minutes, transitions, longest on streak, first on, final state, energy at 4/minute.\n\nThreshold equality triggers. Repeated state is not a transition. Never-on first=-1 and streak/energy=0."
     },
     "variables": {
@@ -6400,11 +6400,11 @@ export const expandedA=[
     "category": "loops",
     "level": 3,
     "title": {
-      "zh": "攝影棚燈具借還紀錄",
-      "en": "Studio equipment ledger"
+      "zh": "體育館球具借還紀錄",
+      "en": "Sports equipment ledger"
     },
     "description": {
-      "zh": "管理員以整數紀錄燈具的庫存，庫存上限固定為40。每筆交易是有號整數 d：正數表示歸還，負數表示借出，0表示只查詢不改變。交易必須按輸入順序處理，前一筆成功後的庫存才是下一筆的起點。\n\n如果交易後庫存會小於0或大於40，整筆拒絕，不允許部分完成，庫存保持原值；拒絕後仍處理下一筆。成功的正數加到入庫總量，負數的絕對值加到出庫總量。統計最後庫存、成功入庫出庫總量、拒絕筆數、首筆拒絕位置及歷史最高最低庫存。\n\n初始庫存亦納入最高與最低值，拒絕的假設庫存不納入。0是有效交易但不增加出入庫量；恰好達0或上限均合法。若沒有拒絕，首筆拒絕輸出−1。最後庫存必須符合初始+成功入庫−成功出庫。",
+      "zh": "管理員以整數紀錄球具的庫存，庫存上限固定為40。每筆交易是有號整數 d：正數表示歸還，負數表示借出，0表示只查詢不改變。交易必須按輸入順序處理，前一筆成功後的庫存才是下一筆的起點。\n\n如果交易後庫存會小於0或大於40，整筆拒絕，不允許部分完成，庫存保持原值；拒絕後仍處理下一筆。成功的正數加到入庫總量，負數的絕對值加到出庫總量。統計最後庫存、成功入庫出庫總量、拒絕筆數、首筆拒絕位置及歷史最高最低庫存。\n\n初始庫存亦納入最高與最低值，拒絕的假設庫存不納入。0是有效交易但不增加出入庫量；恰好達0或上限均合法。若沒有拒絕，首筆拒絕輸出−1。最後庫存必須符合初始+成功入庫−成功出庫。",
       "en": "Capacity 40, initial s. Positive signed transaction adds, negative removes, zero leaves stock unchanged. Process in order.\n\nReject the entire transaction outside [0,40], no partial. Continue afterwards. Count accepted inbound/outbound, rejections, first rejection and historical extrema.\n\nInitial stock counts in extrema. Zero is valid; boundaries inclusive. No rejection => -1. Final equals initial+in-out."
     },
     "variables": {

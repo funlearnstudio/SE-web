@@ -188,12 +188,12 @@ export const applicationsA = [
     "category": "basics",
     "level": 2,
     "title": {
-      "zh": "電影場景材料估算",
-      "en": "Film set material estimate"
+      "zh": "房間裝修材料估算",
+      "en": "Room renovation material estimate"
     },
     "description": {
       "zh": "兩面長牆與兩面短牆，高度相同。門洞只在其中一面牆，扣除門洞後，牆面刷兩層漆，每平方米每層 120 元；地面每平方米 300 元。另計四面牆底部踢腳板（扣除門寬），每公尺 40 元。",
-      "en": "A rectangular film set has four walls of equal height and one doorway. Paint the net wall area twice at 120 per square metre per coat; floor costs 300 per square metre. Skirting costs 40 per metre excluding door width."
+      "en": "A rectangular room has four walls of equal height and one doorway. Paint the net wall area twice at 120 per square metre per coat; floor costs 300 per square metre. Skirting costs 40 per metre excluding door width."
     },
     "input": {
       "zh": "L W H D E 五個整數，L,W,H 為 2–50，門寬 D、門高 E 為 1–2。",
@@ -371,12 +371,12 @@ export const applicationsA = [
     "category": "basics",
     "level": 2,
     "title": {
-      "zh": "短片時間軸與幀數",
-      "en": "Short film timeline"
+      "zh": "社群短影片剪輯與影格數",
+      "en": "Social media video editing"
     },
     "description": {
       "zh": "三段影片分別長 a、b、c 秒，兩段轉場各重疊 t 秒。成片每秒 24 幀；輸出成片時間、總幀數及分鐘、剩餘秒。",
-      "en": "Three clips last a,b,c seconds. Each of two transitions overlaps t seconds. The film has 24 frames per second. Compute duration, frames, minutes and remaining seconds."
+      "en": "Three clips last a,b,c seconds. Each of two transitions overlaps t seconds. The edited social media video has 24 frames per second. Compute duration, frames, minutes and remaining seconds."
     },
     "input": {
       "zh": "a b c t；各段 10–3600 秒，t 為 0–5 秒。",
@@ -1099,12 +1099,12 @@ export const applicationsA = [
     "category": "conditions",
     "level": 3,
     "title": {
-      "zh": "科展初賽資格審核",
-      "en": "Science fair qualification"
+      "zh": "校園才藝競賽資格審核",
+      "en": "School talent contest qualification"
     },
     "description": {
-      "zh": "三個評分為研究、展示、口試，各 0–100。任何低於 60 不合格；缺件數不為 0 也不合格；平均至少 80 且合格者晉級，總分至少 270 者另獲優秀。輸出加權以外的原始總分、最低分及資格代碼。",
-      "en": "Three scores are research, display, interview. Any below 60 or any missing document disqualifies. Eligible total at least 240 advances; at least 270 earns distinction."
+      "zh": "三個評分為初演、技巧、舞台表現，各 0–100。任何低於 60 不合格；缺件數不為 0 也不合格；平均至少 80 且合格者晉級，總分至少 270 者另獲優秀。輸出加權以外的原始總分、最低分及資格代碼。",
+      "en": "Three scores are preliminary performance, technique, stage presence. Any below 60 or any missing document disqualifies. Eligible total at least 240 advances; at least 270 earns distinction."
     },
     "input": {
       "zh": "r p o m；分數 0–100，缺件數 0–3。",

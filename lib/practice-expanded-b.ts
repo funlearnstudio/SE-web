@@ -209,11 +209,11 @@ export const expandedB=[
     "category": "loops",
     "level": 3,
     "title": {
-      "zh": "攝影設備維修產能",
-      "en": "Camera maintenance capacity"
+      "zh": "手機維修中心服務量",
+      "en": "Phone repair service capacity"
     },
     "description": {
-      "zh": "器材組需要預估接下來 n 天能處理多少設備。第一天的基本計畫為 p，此後每天增加 s，但設備每天最多處理 cap 單位。每第 5 天進行例行停機，當天完全沒有產出。每第 13 天可使用額外資源，增加至多 2 單位的產量，但同樣不能超出每日上限。\n\n停機優先於額外產能：若某一天同時符合兩個週期，該天仍完全停機，不領取額外產量。基本計畫依日曆日成長，不會因停機而延後。額外產量只計實際增加的部分，例如基本計畫已達上限時加成為0。每日累計產量達到目標 g 後，仍繼續記錄到最後一天。\n\np 可大於 cap，此時基本量直接以 cap 計；s 可為0。若所有日期皆無產出，最高單日產量為0。首次達標只觀察第1至n天的日末累計，未達則輸出−1，g 保證為正。停機天數只計符合週期的日期，不把其他零產量日期算作停機。",
+      "zh": "手機維修中心需要預估接下來 n 天能完成多少筆維修訂單。第一天的基本計畫為 p，此後每天增加 s，但設備每天最多處理 cap 單位。每第 5 天進行例行停機，當天完全沒有產出。每第 13 天可使用額外資源，增加至多 2 單位的產量，但同樣不能超出每日上限。\n\n停機優先於額外產能：若某一天同時符合兩個週期，該天仍完全停機，不領取額外產量。基本計畫依日曆日成長，不會因停機而延後。額外產量只計實際增加的部分，例如基本計畫已達上限時加成為0。每日累計產量達到目標 g 後，仍繼續記錄到最後一天。\n\np 可大於 cap，此時基本量直接以 cap 計；s 可為0。若所有日期皆無產出，最高單日產量為0。首次達標只觀察第1至n天的日末累計，未達則輸出−1，g 保證為正。停機天數只計符合週期的日期，不把其他零產量日期算作停機。",
       "en": "Forecast n days with base p+(i-1)s capped at cap. Every 5th day stops. Every 13th calendar day gets up to 2 extra units if working.\n\nMaintenance takes precedence. Growth follows calendar days. Extra counts only actual added units. Continue after reaching target g.\n\np may exceed cap, s may be zero. All-zero output has peak 0. First target is measured at day end, -1 if absent. Only scheduled stops count."
     },
     "variables": {
@@ -1622,11 +1622,11 @@ export const expandedB=[
     "category": "numbers",
     "level": 4,
     "title": {
-      "zh": "攝影素材編號驗證",
-      "en": "Media ID audit"
+      "zh": "網購訂單編號驗證",
+      "en": "Online order ID audit"
     },
     "description": {
-      "zh": "資料庫以固定 6 位十進位數字表示素材編號。輸入時為方便處理，只提供非負整數，因此左側的0可能省略。系統必須先在概念上補足至 6 位，再逐位分析；原始編號的所有位數都要計入，包括補上的0。\n\n從右至左將個位編為0、十位編為1，以此類推。偶數編號位的權重為1，奇數編號位權重為7。把每個位數乘其權重後加總，得到加權校驗值 C；C 被 17 整除時編號有效。另需計算一般各位和、0的數量、校驗餘數，以及反轉全部固定位數後視為整數的值。\n\nn=0 仍代表 6 個0，而不是一位；反轉後所有前導0省略，不輸出固定寬度字串。若原編號末尾有0，反轉後自然變成前導0；相同數字在不同位置分別計算。這不是加密演算法，只是本題自訂的校驗規則。有效與否只看加權和，不能以一般各位和或 n 本身的餘數代替。",
+      "zh": "資料庫以固定 6 位十進位數字表示訂單編號。輸入時為方便處理，只提供非負整數，因此左側的0可能省略。系統必須先在概念上補足至 6 位，再逐位分析；原始編號的所有位數都要計入，包括補上的0。\n\n從右至左將個位編為0、十位編為1，以此類推。偶數編號位的權重為1，奇數編號位權重為7。把每個位數乘其權重後加總，得到加權校驗值 C；C 被 17 整除時編號有效。另需計算一般各位和、0的數量、校驗餘數，以及反轉全部固定位數後視為整數的值。\n\nn=0 仍代表 6 個0，而不是一位；反轉後所有前導0省略，不輸出固定寬度字串。若原編號末尾有0，反轉後自然變成前導0；相同數字在不同位置分別計算。這不是加密演算法，只是本題自訂的校驗規則。有效與否只看加權和，不能以一般各位和或 n 本身的餘數代替。",
       "en": "Treat n as a fixed-width 6-digit decimal ID, including leading zeros.\n\nRightmost digit index0. Weights 1 on even indices, 7 on odd. Valid iff weighted sum divisible by 17. Report digit sum, weighted sum, remainder, zero count, validity and reversed integer.\n\nZero means 6 zeros. Reverse is printed as an integer. This is a toy checksum; use weighted sum, not n or unweighted sum."
     },
     "variables": {
@@ -2020,11 +2020,11 @@ export const expandedB=[
     "category": "numbers",
     "level": 3,
     "title": {
-      "zh": "美術顏料配方合併",
-      "en": "Paint mixture ratio"
+      "zh": "食譜材料比例合併",
+      "en": "Recipe ingredient ratios"
     },
     "description": {
-      "zh": "兩筆顏料記錄使用精確分數表示，第一筆為 a/b，第二筆為 c/d。為了避免浮點近似造成後續比對誤差，系統以分子分母儲存結果。本次運算規則為第一筆乘 1，再加上第二筆的 1 倍。兩筆記錄的分母可能完全不同，不能直接將分子相加減。\n\n先通分得到尚未化簡的分子 N 和正分母 D，再找出 |N| 與 D 的最大公因數 G，同時除以 G 後得到最簡分數 P/Q。分母必須為正，負號只放在分子。輸出原分子、原分母、公因數、最簡分子分母和結果符號。原分母固定取兩輸入分母的乘積，不得改用最小公倍數，因為報表需要保留原始通分方式。\n\na,c 可為0或負數，b,d 保證正數。當 N=0 時，gcd(0,D)=D，因此最簡結果是0/1；不允許輸出0/0。輸入分數不一定已化簡，也不限制其絕對值小於1。最大公因數必須對非負整數求取，不能直接以負數餘數反覆迭代。",
+      "zh": "兩筆食譜材料份量記錄使用精確分數表示，第一筆為 a/b，第二筆為 c/d。為了避免浮點近似造成後續比對誤差，系統以分子分母儲存結果。本次運算規則為第一筆乘 1，再加上第二筆的 1 倍。兩筆記錄的分母可能完全不同，不能直接將分子相加減。\n\n先通分得到尚未化簡的分子 N 和正分母 D，再找出 |N| 與 D 的最大公因數 G，同時除以 G 後得到最簡分數 P/Q。分母必須為正，負號只放在分子。輸出原分子、原分母、公因數、最簡分子分母和結果符號。原分母固定取兩輸入分母的乘積，不得改用最小公倍數，因為報表需要保留原始通分方式。\n\na,c 可為0或負數，b,d 保證正數。當 N=0 時，gcd(0,D)=D，因此最簡結果是0/1；不允許輸出0/0。輸入分數不一定已化簡，也不限制其絕對值小於1。最大公因數必須對非負整數求取，不能直接以負數餘數反覆迭代。",
       "en": "Combine exact rational values a/b and c/d as 1*(a/b)+(1)*(c/d). No floating point.\n\nCross multiply for N,D; divide both by gcd(abs(N),D). Raw denominator must be b*d, not lcm. Report raw and reduced fraction and sign.\n\nSigned numerators, positive denominators. Zero reduces to 0/1. Inputs need not be reduced or proper fractions."
     },
     "variables": {

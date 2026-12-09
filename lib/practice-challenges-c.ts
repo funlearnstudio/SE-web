@@ -785,12 +785,12 @@ export const challengesC = [
     "category": "arrays",
     "level": 5,
     "title": {
-      "zh": "魔術方塊五次成績決賽",
-      "en": "Speedcubing trimmed-mean finals"
+      "zh": "電玩競速五次成績決賽",
+      "en": "Video game time-trial finals"
     },
     "description": {
-      "zh": "每位選手五次解題時間皆有效，以毫秒表示。本賽制採去掉一次最快及一次最慢後剩餘三次之和作為排名主鍵（不除以3，以免浮點差異）。平手時比較個人最快時間，再比較選手編號（小者優先）。輸出完整排名，每列只輸出編號，另輸出冠軍去除極值後的三次和、最快時間及其平均的整數部分。即使最快或最慢有多個相同值，也各只去除一次；五次都相同則仍留下三次。",
-      "en": "Five valid times per cuber in ms. Rank by sum after removing one min and one max, then best single, then original ID. Report all ranked IDs and winner trimmed sum, best single and floor(trimmed sum/3). Ties in extremes remove only one each."
+      "zh": "每位玩家在虛擬競速賽的五次完賽時間皆有效，以毫秒表示。本賽制採去掉一次最快及一次最慢後剩餘三次之和作為排名主鍵（不除以3，以免浮點差異）。平手時比較個人最快時間，再比較選手編號（小者優先）。輸出完整排名，每列只輸出編號，另輸出冠軍去除極值後的三次和、最快時間及其平均的整數部分。即使最快或最慢有多個相同值，也各只去除一次；五次都相同則仍留下三次。",
+      "en": "Five valid times per video game racer in ms. Rank by sum after removing one min and one max, then best single, then original ID. Report all ranked IDs and winner trimmed sum, best single and floor(trimmed sum/3). Ties in extremes remove only one each."
     },
     "input": {
       "zh": "n 後接 n 組五個時間；n 1–100，時間1–60000。",
@@ -1745,19 +1745,19 @@ export const challengesC = [
     "category": "functions",
     "level": 5,
     "title": {
-      "zh": "迷宮救援：一次破牆",
-      "en": "Maze rescue with one wall break"
+      "zh": "遊戲地圖：一次移除障礙",
+      "en": "Game map with one obstacle removal"
     },
     "description": {
-      "zh": "正方形 n×n 迷宮，0為可通行、1為牆。救援隊從左上角到右下角，只能四方向移動，每步成本1。可以至多破壞一面牆（進入牆格的當下消耗一次破牆機會，之後不能再進任何牆格；起點是牆也會消耗機會）。求完全不破牆的最短距離、允許一次破牆的最短距離，以及最優路線使用破牆機會的最少次數（0或1；無解-1）。同一位置在尚未破牆和已破牆兩種情況必須視為不同搜尋狀態。起點即終點時距離為0，起點若牆則破牆次數1。",
-      "en": "Square binary maze. Four-direction moves cost1. May enter at most one wall cell; starting on wall consumes break. Report shortest without break, shortest allowing one break, and minimum breaks among optimal routes. Distinct states (cell,used)."
+      "zh": "正方形 n×n 遊戲地圖，0為可通行、1為障礙。玩家從左上角到右下角，只能四方向移動，每步成本1。可以至多移除一個障礙（進入障礙格的當下消耗一次移除障礙機會，之後不能再進任何障礙格；起點是障礙也會消耗機會）。求完全不移除障礙的最短距離、允許一次移除障礙的最短距離，以及最優路線使用移除障礙機會的最少次數（0或1；無解-1）。同一位置在尚未移除障礙和已移除障礙兩種情況必須視為不同搜尋狀態。起點即終點時距離為0，起點若為障礙則移除障礙次數1。",
+      "en": "Square binary game map. Four-direction moves cost1. May enter at most one blocked cell; starting on a blocked cell consumes break. Report shortest without break, shortest allowing one break, and minimum breaks among optimal routes. Distinct states (cell,used)."
     },
     "input": {
       "zh": "n，再接 n×n 個0或1；1≤n≤15。",
       "en": "n 1–15, then n×n cells 0/1."
     },
     "output": {
-      "zh": "三行：不破牆最短距離、允許破牆最短距離、最佳破牆次數；無解項為-1。",
+      "zh": "三行：不移除障礙最短距離、允許移除障礙最短距離、最佳移除障礙次數；無解項為-1。",
       "en": "Three lines: no-break distance, allowed-break distance, min breaks; -1 if unreachable."
     },
     "hint": {

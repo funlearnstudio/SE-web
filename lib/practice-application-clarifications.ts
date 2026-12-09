@@ -6,7 +6,7 @@ export const applicationClarifications:Record<string,{story:string;vars:string;r
     "out": "N、R、C、P 各一行。"
   },
   "app-film-set": {
-    "story": "美術組需估算矩形攝影棚的施工費，四面牆同高，只有一個矩形門洞。門洞不刷漆，也不裝踢腳板。天花板不計入。門洞面積只扣一次，門寬只扣一次。",
+    "story": "住戶需估算矩形房間的施工費，四面牆同高，只有一個矩形門洞。門洞不刷漆，也不裝踢腳板。天花板不計入。門洞面積只扣一次，門寬只扣一次。",
     "vars": "L,W 為長寬，H 為牆高，D,E 為門寬與門高，均以公尺計。",
     "rule": "A=LW；周長 P=2(L+W)；淨牆面 B=PH−DE；漆費 C=240B；踢腳板 K=40(P−D)；總費 T=C+K+300A。",
     "out": "A、B、C、K、T 各一行。"
@@ -36,8 +36,8 @@ export const applicationClarifications:Record<string,{story:string;vars:string;r
     "out": "旗標1/0、最終A、最終B。"
   },
   "app-contest-eligibility": {
-    "story": "科展評審先處理缺件與單項門檻，高分不能抵銷不合格的單項。所有隊伍仍須輸出原始總分及最低分。合格後才依總分判定晉級及優秀。",
-    "vars": "r,p,o 為研究、展示、口試分數，m 為缺件數。",
+    "story": "才藝競賽評審先處理缺件與單項門檻，高分不能抵銷不合格的單項。所有隊伍仍須輸出原始總分及最低分。合格後才依總分判定晉級及優秀。",
+    "vars": "r,p,o 為初演、技巧、舞台表現分數，m 為缺件數。",
     "rule": "S=r+p+o，L=min(r,p,o)；L<60 或 m>0 為0；否則 S≥270 為3、240≤S<270 為2、其餘1。平均80等價於總分240。",
     "out": "S、L、資格代碼。"
   },
@@ -174,7 +174,7 @@ export const applicationClarifications:Record<string,{story:string;vars:string;r
     "out": "最佳V、B、C。"
   },
   "app-maze-rescue": {
-    "story": "救援隊除尋找最短路線還要調查整個可達區；即使已找到終點也不能停止。只能四方向移動，不能穿牆、越界。多條最短路徑按指定方向優先序選代表。",
+    "story": "行人除尋找最短路線還要調查整個可達區；即使已找到終點也不能停止。只能四方向移動，不能穿越障礙、越界。多條最短路徑按指定方向優先序選代表。",
     "vars": "n邊長，grid[r][c]為0/1，列欄從0起，起點(0,0)，終點(n−1,n−1)。",
     "rule": "d(v)為最短步數；ways(v)=Σways(u)，只納入相鄰且d(u)+1=d(v)者，mod1000000007。起點可走時d=0,ways=1；最遠為所有可達格最大d；代表路徑按U,D,L,R優先序。",
     "out": "六行：最短距離、可達數、最短路徑數、最遠距離、最遠格數、路徑字串；無解及起點規則依題意。"
@@ -193,7 +193,7 @@ export const applicationClarifications:Record<string,{story:string;vars:string;r
   },
   "app-team-combinations": {
     "story": "兩專長組各人不同，合法團隊至少各選一人。人數分配不同不一定方案數不同，最佳比較的是組合數，不是人數。",
-    "vars": "A程式組、B設計組、K團隊人數；i,j為各選人數，j=K−i。",
+    "vars": "A服務組、B場務組、K團隊人數；i,j為各選人數，j=K−i。",
     "rule": "合法1≤i≤A、1≤j≤B；W_i=C(A,i)C(B,j)，C(n,k)=n!/[k!(n−k)!]。總量ΣW_i；均分只加i=j；最大W平手取小i。",
     "out": "總量、均分組合數、最佳i或−1。"
   },
@@ -228,7 +228,7 @@ export const applicationClarifications:Record<string,{story:string;vars:string;r
     "out": "總字元數、匹配數、首次匹配或−1、最大長度、最長封包hex。"
   },
   "app-asset-index": {
-    "story": "美術素材有多層資料夾，分類依副檔名而非資料夾。每筆路徑均單獨計數，副檔名從最後一個點起，無副檔名列其他。",
+    "story": "手機檔案有多層資料夾，分類依副檔名而非資料夾。每筆路徑均單獨計數，副檔名從最後一個點起，無副檔名列其他。",
     "vars": "n路徑數、ext目標副檔名、s_i第i筆路徑。",
     "rule": "E_i=path.ext(s_i)，F_i=path.name(s_i)；依E_i分類 .png/.jpg/.txt/其他；找最小 i 使 E_i=ext。",
     "out": "四類數量、首個符合編號、完整檔名；無符合−1與None。"
