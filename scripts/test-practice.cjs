@@ -2,7 +2,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),os=require('nod
 const cache=new Map();
 function load(f){f=path.resolve(f);if(cache.has(f))return cache.get(f).exports;const m={exports:{}};cache.set(f,m);const js=ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText;vm.runInNewContext(js,{module:m,exports:m.exports,require:n=>load(path.resolve(path.dirname(f),n+'.ts')),console},{filename:f});return m.exports;}
 const {problems,categories,byId}=load('lib/practice.ts'),{runLab}=load('lib/lab-engine.ts'),{moduleByName}=load('lib/modules.ts'),{lessonBySlug}=load('lib/lessons.ts');
-assert.equal(problems.length,200);const applications=problems.filter(p=>p.kind==='application');assert.equal(applications.length,40);for(const p of applications){const index=problems.indexOf(p);assert.equal(problems[index-1].id,p.after,p.id);assert(p.solution.split('\n').filter(s=>s.trim()&&!s.trim().startsWith('#')).length>=10,p.id);assert(p.cases.length>=20,p.id);}assert.equal(new Set(problems.map(p=>p.number)).size,200);assert.equal(problems.filter(p=>p.kind!=='application').length,160);for(const p of categories)assert.equal(applications.filter(a=>a.category===p.id).length,5);assert.equal(new Set(problems.map(p=>p.id)).size,problems.length);
+assert.equal(problems.length,240);const challenges=problems.filter(p=>p.kind==='challenge');assert.equal(challenges.length,40);for(const p of challenges){assert.equal(problems[problems.indexOf(p)-1].id,p.after,p.id);assert(p.cases.length>=20,p.id);}const applications=problems.filter(p=>p.kind==='application');assert.equal(applications.length,40);for(const p of applications){const index=problems.indexOf(p);assert.equal(problems[index-1].id,p.after,p.id);assert(p.solution.split('\n').filter(s=>s.trim()&&!s.trim().startsWith('#')).length>=10,p.id);assert(p.cases.length>=20,p.id);}assert.equal(new Set(problems.map(p=>p.number)).size,240);assert.equal(problems.filter(p=>!p.kind).length,160);for(const p of categories){assert.equal(applications.filter(a=>a.category===p.id).length,5);assert.equal(challenges.filter(a=>a.category===p.id).length,5);}assert.equal(new Set(problems.map(p=>p.id)).size,problems.length);
 for(const c of categories){assert(lessonBySlug[c.lesson]);assert(problems.some(p=>p.category===c.id));}
 const {judgePractice}=load('lib/practice-judge.ts');
 const {judgeLanguages,equivalentOutput}=load('lib/judge-languages.ts');
@@ -45,6 +45,18 @@ assert.equal(pairEdit('"a\\"',3,3,'"','python'),null);
 assert.equal(pairEdit('"""hello',8,8,'(', 'python'),null);
 assert.equal(pairEdit('1',1,1,"'",'cpp'),null);
 
+const {requiredRules,missingRequirements,submissionComplete}=load('lib/practice-requirements.ts');
+assert(problems.filter(p=>!p.kind).every(p=>p.variables?.zh&&p.definition?.zh&&p.outputFields?.zh));
+for(const p of problems){const missing=missingRequirements(p,p.solution,'se');assert.equal(missing.length,0,p.id+' reference syntax: '+missing.map(x=>x.id).join(','));}
+assert(missingRequirements(byId['skip-five'],'# continue\nsay 0','se').length>0);
+assert(missingRequirements(byId['skip-five'],'say "continue"','se').length>0);
+assert(missingRequirements(byId['math-sqrt'],'use math\n# math.sqrt\nsay 1','se').length>0);
+assert(missingRequirements(byId['math-sqrt'],'use math\nsay "math.sqrt"','se').length>0);
+assert(missingRequirements(byId['fn-fibonacci'],'make f n:Int -> Int\n    give n\nsay f 0','se').length>0);
+assert(missingRequirements(byId['math-sqrt'],'import math\nprint(math.sqrt(4))','python').length>0);
+assert(!submissionComplete(byId['math-sqrt'],'say 0','se',byId['math-sqrt'].cases.map(()=> 'AC')));
+assert(!submissionComplete(byId['fibonacci'],byId['fibonacci'].solution,'se',['AC']));
+assert(submissionComplete(byId['fibonacci'],byId['fibonacci'].solution,'se',byId['fibonacci'].cases.map(()=> 'AC')));
 const errors=[];let cases=0;
 const fixture=[{input:'2',output:'2'}];
 for(const [code,status] of [['read n:Int\nsay n','AC'],['say 0','WA'],['say','CE'],['if true\n  say 1','CE'],['say missing','RE'],['say 1 / 0','RE'],['say [1][2]','RE'],['read a:Int\nread b:Int','RE'],['while true\n    continue','LIMIT']])assert.equal(judgePractice(code,fixture)[0].status,status,code);
