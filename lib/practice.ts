@@ -10,8 +10,13 @@ import {challengesA} from './practice-challenges-a';
 import {challengesB} from './practice-challenges-b';
 import {challengesC} from './practice-challenges-c';
 import {challengesD} from './practice-challenges-d';
+import {expandedA} from './practice-expanded-a';
+import {expandedB} from './practice-expanded-b';
+import {expandedC} from './practice-expanded-c';
+import {expandedD} from './practice-expanded-d';
+import {allTopics,topicAnchors,legacyTopic} from './practice-topics';
 export type Localized={zh:string;en:string};
-export type Problem={id:string;category:string;level:number;title:Localized;description:Localized;input:Localized;output:Localized;starter:string;solution:string;cases:{input:string;output:string}[];invalidCases:{input:string;reason:Localized}[];mode:string;modules:string[];hint:Localized;number:number;kind?:'application'|'challenge';after?:string;requirements?:string[];definition?:Localized;variables?:Localized;outputFields?:Localized;sampleExplanation?:Localized};
+export type Problem={id:string;category:string;level:number;title:Localized;description:Localized;input:Localized;output:Localized;starter:string;solution:string;cases:{input:string;output:string}[];invalidCases:{input:string;reason:Localized}[];mode:string;modules:string[];hint:Localized;number:number;topic?:string;batch?:number;kind?:'application'|'challenge';after?:string;requirements?:string[];definition?:Localized;variables?:Localized;outputFields?:Localized;sampleExplanation?:Localized};
 export const categories=[
  {id:'basics',zh:'基礎運算與輸入輸出',en:'Basics and I/O',lesson:'hello-se'},
  {id:'conditions',zh:'條件判斷與邏輯',en:'Conditions and logic',lesson:'conditions'},
@@ -34,7 +39,10 @@ const applications:Problem[]=[...applicationsA,...applicationsB].map((p,i)=>{
 });
 // Preserve all 160 existing identifiers and display numbers. Insert each challenge after its prerequisite.
 const challenges:Problem[]=[...challengesA,...challengesB,...challengesC,...challengesD].map((p,i)=>({...p,kind:'challenge',number:originalProblems.length+applications.length+i+1,outputFields:p.output}));
-export const problems:Problem[]=originalProblems.flatMap(p=>[p,...applications.filter(a=>a.after===p.id).flatMap(a=>[a,...challenges.filter(c=>c.after===a.id)])]);
+const previous:Problem[]=originalProblems.flatMap(p=>[p,...applications.filter(a=>a.after===p.id).flatMap(a=>[a,...challenges.filter(c=>c.after===a.id)])]).map(p=>({...p,topic:legacyTopic(p)}));
+const expanded:Problem[]=[...expandedA,...expandedB,...expandedC,...expandedD].map((p,i)=>({...p,kind:'application',number:241+i,after:topicAnchors[p.topic]}));
+export const problems:Problem[]=previous.flatMap(p=>[p,...expanded.filter(a=>a.after===p.id)]);
+export const topics=allTopics.filter(t=>problems.some(p=>p.topic===t.id));
 export const byId=Object.fromEntries(problems.map(p=>[p.id,p]));
 export const levels=[{id:1,zh:'入門',en:'Starter'},{id:2,zh:'簡單',en:'Easy'},{id:3,zh:'基礎進階',en:'Intermediate'},{id:4,zh:'進階',en:'Advanced'},{id:5,zh:'挑戰',en:'Challenge'}];
 export const practiceNumber=(p:Problem)=>'SE'+String(p.number).padStart(3,'0');

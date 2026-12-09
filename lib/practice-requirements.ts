@@ -86,9 +86,9 @@ function callPattern(name:string,lang:string){const n=escapeRE(name);return new 
 function callableDefs(source:string,lang:string){return functions(source,lang).filter(d=>callPattern(d.name,lang).test(source.slice(0,d.start)+source.slice(d.end)));}
 function allRules(p:Problem):Rule[]{
  const ids=new Set<string>([...(explicit[p.id]||[]),...(p.requirements||[])]);
- if(p.category==='loops'||p.category==='numbers'&&p.kind)ids.add('loop');
- if(p.category==='conditions')ids.add('condition');
- if(p.category==='arrays')ids.add('array');
+ if(!p.batch&&(p.category==='loops'||p.category==='numbers'&&p.kind))ids.add('loop');
+ if(!p.batch&&p.category==='conditions')ids.add('condition');
+ if(!p.batch&&p.category==='arrays')ids.add('array');
  if(p.id==='fn-matrix')ids.add('array');
  const list=[...ids].map(id=>definitions[id]).filter(Boolean);
  // The actual reference program determines the API taught in each library exercise.
