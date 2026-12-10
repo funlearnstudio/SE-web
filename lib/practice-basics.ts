@@ -155,165 +155,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
-  },
-  {
-    "id": "difference",
-    "category": "basics",
-    "level": 1,
-    "title": {
-      "zh": "兩數相減",
-      "en": "Difference"
-    },
-    "description": {
-      "zh": "輸出 a 減 b。",
-      "en": "Print a minus b."
-    },
-    "input": {
-      "zh": "依序讀取 a:Int、b:Int（空白分隔）。",
-      "en": "Read a:Int, b:Int in order, separated by whitespace."
-    },
-    "output": {
-      "zh": "依題意輸出結果，不加額外提示。",
-      "en": "Print the required result without prompts."
-    },
-    "starter": "read a:Int\nread b:Int\n# Your code\n",
-    "solution": "read a:Int\nread b:Int\nsay a - b",
-    "cases": [
-      {
-        "input": "2 3",
-        "output": "-1"
-      },
-      {
-        "input": "-7 4",
-        "output": "-11"
-      },
-      {
-        "input": "0 0",
-        "output": "0"
-      },
-      {
-        "input": "12 -5",
-        "output": "17"
-      },
-      {
-        "input": "0 1",
-        "output": "-1"
-      },
-      {
-        "input": "1 0",
-        "output": "1"
-      },
-      {
-        "input": "1 1",
-        "output": "0"
-      },
-      {
-        "input": "-1 -1",
-        "output": "0"
-      },
-      {
-        "input": "-1 1",
-        "output": "-2"
-      },
-      {
-        "input": "1 -1",
-        "output": "2"
-      },
-      {
-        "input": "1000 1000",
-        "output": "0"
-      },
-      {
-        "input": "-1000 -1000",
-        "output": "0"
-      },
-      {
-        "input": "-1000 1000",
-        "output": "-2000"
-      },
-      {
-        "input": "1000 -1000",
-        "output": "2000"
-      },
-      {
-        "input": "999 1000",
-        "output": "-1"
-      },
-      {
-        "input": "1000 999",
-        "output": "1"
-      },
-      {
-        "input": "3 2",
-        "output": "1"
-      },
-      {
-        "input": "7 7",
-        "output": "0"
-      },
-      {
-        "input": "9 -9",
-        "output": "18"
-      },
-      {
-        "input": "-9 9",
-        "output": "-18"
-      },
-      {
-        "input": "0 -1000",
-        "output": "1000"
-      },
-      {
-        "input": "-1000 0",
-        "output": "-1000"
-      },
-      {
-        "input": "1000 0",
-        "output": "1000"
-      },
-      {
-        "input": "0 1000",
-        "output": "-1000"
-      },
-      {
-        "input": "4 8",
-        "output": "-4"
-      },
-      {
-        "input": "8 4",
-        "output": "4"
-      }
     ],
-    "mode": "online",
-    "modules": [],
-    "hint": {
-      "zh": "先找出輸入與輸出的關係，再用本章語法實作。",
-      "en": "Identify the input-output relationship and implement it using the relevant syntax."
-    },
-    "invalidCases": [
-      {
-        "input": "",
-        "reason": {
-          "zh": "缺少全部輸入",
-          "en": "Missing all input"
-        }
-      },
-      {
-        "input": "2",
-        "reason": {
-          "zh": "輸入欄位不足",
-          "en": "Missing fields"
-        }
-      },
-      {
-        "input": "not_a_number 3",
-        "reason": {
-          "zh": "數字欄位格式錯誤",
-          "en": "Malformed numeric field"
-        }
-      }
-    ]
+    "number": 1
   },
   {
     "id": "product",
@@ -471,7 +314,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 3
   },
   {
     "id": "square",
@@ -614,7 +458,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 4
   },
   {
     "id": "cube",
@@ -757,141 +602,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
-  },
-  {
-    "id": "rectangle",
-    "category": "basics",
-    "level": 1,
-    "title": {
-      "zh": "矩形面積",
-      "en": "Rectangle area"
-    },
-    "description": {
-      "zh": "輸入非負長與寬，輸出面積。",
-      "en": "Read nonnegative length and width; print area."
-    },
-    "input": {
-      "zh": "依序讀取 a:Int、b:Int（空白分隔）。",
-      "en": "Read a:Int, b:Int in order, separated by whitespace."
-    },
-    "output": {
-      "zh": "依題意輸出結果，不加額外提示。",
-      "en": "Print the required result without prompts."
-    },
-    "starter": "read a:Int\nread b:Int\n# Your code\n",
-    "solution": "read a:Int\nread b:Int\nsay a * b",
-    "cases": [
-      {
-        "input": "2 3",
-        "output": "6"
-      },
-      {
-        "input": "7 4",
-        "output": "28"
-      },
-      {
-        "input": "0 5",
-        "output": "0"
-      },
-      {
-        "input": "12 10",
-        "output": "120"
-      },
-      {
-        "input": "0 0",
-        "output": "0"
-      },
-      {
-        "input": "1 0",
-        "output": "0"
-      },
-      {
-        "input": "1 1",
-        "output": "1"
-      },
-      {
-        "input": "1000 1000",
-        "output": "1000000"
-      },
-      {
-        "input": "1000 999",
-        "output": "999000"
-      },
-      {
-        "input": "3 2",
-        "output": "6"
-      },
-      {
-        "input": "7 7",
-        "output": "49"
-      },
-      {
-        "input": "9 9",
-        "output": "81"
-      },
-      {
-        "input": "1000 0",
-        "output": "0"
-      },
-      {
-        "input": "8 4",
-        "output": "32"
-      },
-      {
-        "input": " 2\t3 ",
-        "output": "6"
-      },
-      {
-        "input": " 7\t4 ",
-        "output": "28"
-      },
-      {
-        "input": " 0\t5 ",
-        "output": "0"
-      },
-      {
-        "input": " 12\t10 ",
-        "output": "120"
-      },
-      {
-        "input": " 0\t0 ",
-        "output": "0"
-      },
-      {
-        "input": " 1\t0 ",
-        "output": "0"
-      }
     ],
-    "mode": "online",
-    "modules": [],
-    "hint": {
-      "zh": "先找出輸入與輸出的關係，再用本章語法實作。",
-      "en": "Identify the input-output relationship and implement it using the relevant syntax."
-    },
-    "invalidCases": [
-      {
-        "input": "",
-        "reason": {
-          "zh": "缺少全部輸入",
-          "en": "Missing all input"
-        }
-      },
-      {
-        "input": "2",
-        "reason": {
-          "zh": "輸入欄位不足",
-          "en": "Missing fields"
-        }
-      },
-      {
-        "input": "not_a_number 3",
-        "reason": {
-          "zh": "數字欄位格式錯誤",
-          "en": "Malformed numeric field"
-        }
-      }
-    ]
+    "number": 5
   },
   {
     "id": "perimeter",
@@ -1025,7 +737,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 7
   },
   {
     "id": "minutes",
@@ -1180,7 +893,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 8
   },
   {
     "id": "seconds",
@@ -1346,7 +1060,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 9
   },
   {
     "id": "remainder",
@@ -1566,7 +1281,8 @@ export const basics = [
           "en": "Zero divisor"
         }
       }
-    ]
+    ],
+    "number": 10
   },
   {
     "id": "last-digit",
@@ -1721,7 +1437,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 11
   },
   {
     "id": "tens-digit",
@@ -1876,7 +1593,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 12
   },
   {
     "id": "quotient",
@@ -2057,7 +1775,8 @@ export const basics = [
           "en": "Zero divisor"
         }
       }
-    ]
+    ],
+    "number": 13
   },
   {
     "id": "three-sum",
@@ -2219,7 +1938,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 14
   },
   {
     "id": "weighted",
@@ -2381,7 +2101,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 15
   },
   {
     "id": "change",
@@ -2591,7 +2312,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 16
   },
   {
     "id": "celsius",
@@ -2730,7 +2452,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 17
   },
   {
     "id": "linear",
@@ -2892,7 +2615,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 18
   },
   {
     "id": "greeting",
@@ -3032,7 +2756,8 @@ export const basics = [
           "en": "Missing all input"
         }
       }
-    ]
+    ],
+    "number": 19
   },
   {
     "id": "swap",
@@ -3190,7 +2915,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 20
   },
   {
     "id": "even",
@@ -3329,7 +3055,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 21
   },
   {
     "id": "positive",
@@ -3460,7 +3187,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 22
   },
   {
     "id": "max-two",
@@ -3618,7 +3346,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 23
   },
   {
     "id": "min-two",
@@ -3776,7 +3505,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 24
   },
   {
     "id": "absolute",
@@ -3915,7 +3645,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 25
   },
   {
     "id": "pass",
@@ -4062,7 +3793,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 26
   },
   {
     "id": "equal",
@@ -4212,7 +3944,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 27
   },
   {
     "id": "multiple",
@@ -4445,7 +4178,8 @@ export const basics = [
           "en": "Zero divisor"
         }
       }
-    ]
+    ],
+    "number": 28
   },
   {
     "id": "interval",
@@ -4596,7 +4330,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 29
   },
   {
     "id": "outside",
@@ -4731,7 +4466,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 30
   },
   {
     "id": "leap",
@@ -4866,7 +4602,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 31
   },
   {
     "id": "triangle",
@@ -5052,7 +4789,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 32
   },
   {
     "id": "right-triangle",
@@ -5258,7 +4996,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 33
   },
   {
     "id": "discount",
@@ -5401,7 +5140,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 34
   },
   {
     "id": "shipping",
@@ -5544,7 +5284,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 35
   },
   {
     "id": "password",
@@ -5672,7 +5413,8 @@ export const basics = [
           "en": "Missing all input"
         }
       }
-    ]
+    ],
+    "number": 36
   },
   {
     "id": "both",
@@ -5806,7 +5548,8 @@ export const basics = [
           "en": "Invalid Bool"
         }
       }
-    ]
+    ],
+    "number": 37
   },
   {
     "id": "either",
@@ -5940,7 +5683,8 @@ export const basics = [
           "en": "Invalid Bool"
         }
       }
-    ]
+    ],
+    "number": 38
   },
   {
     "id": "sign",
@@ -6075,7 +5819,8 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 39
   },
   {
     "id": "max-three",
@@ -6241,6 +5986,7 @@ export const basics = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 40
   }
 ];

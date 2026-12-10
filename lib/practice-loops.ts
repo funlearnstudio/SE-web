@@ -144,7 +144,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 41
   },
   {
     "id": "sum-even",
@@ -291,7 +292,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 42
   },
   {
     "id": "sum-odd",
@@ -438,7 +440,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 43
   },
   {
     "id": "sum-squares",
@@ -585,7 +588,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 44
   },
   {
     "id": "sum-cubes",
@@ -720,7 +724,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 45
   },
   {
     "id": "factorial",
@@ -847,7 +852,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 46
   },
   {
     "id": "power-two",
@@ -978,7 +984,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 47
   },
   {
     "id": "count-three",
@@ -1125,7 +1132,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 48
   },
   {
     "id": "skip-five",
@@ -1272,7 +1280,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 49
   },
   {
     "id": "first-multiple",
@@ -1419,7 +1428,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 50
   },
   {
     "id": "countdown",
@@ -1546,7 +1556,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 51
   },
   {
     "id": "multiplication-table",
@@ -1673,7 +1684,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 52
   },
   {
     "id": "fibonacci",
@@ -1804,7 +1816,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 53
   },
   {
     "id": "triangular",
@@ -1931,7 +1944,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 54
   },
   {
     "id": "alternating",
@@ -2078,7 +2092,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 55
   },
   {
     "id": "pairs",
@@ -2205,7 +2220,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 56
   },
   {
     "id": "strict-pairs",
@@ -2332,7 +2348,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 57
   },
   {
     "id": "diagonal",
@@ -2459,7 +2476,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 58
   },
   {
     "id": "sum-until",
@@ -2606,7 +2624,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 59
   },
   {
     "id": "range-product",
@@ -2804,7 +2823,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 60
   },
   {
     "id": "digit-sum",
@@ -2951,7 +2971,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 61
   },
   {
     "id": "digit-count",
@@ -3094,7 +3115,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 62
   },
   {
     "id": "reverse-number",
@@ -3245,7 +3267,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 63
   },
   {
     "id": "palindrome",
@@ -3392,7 +3415,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 64
   },
   {
     "id": "digit-product",
@@ -3535,7 +3559,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 65
   },
   {
     "id": "digit-max",
@@ -3682,7 +3707,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 66
   },
   {
     "id": "digit-zeros",
@@ -3825,7 +3851,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 67
   },
   {
     "id": "divisors",
@@ -3976,7 +4003,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 68
   },
   {
     "id": "divisor-sum",
@@ -4123,7 +4151,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 69
   },
   {
     "id": "prime",
@@ -4270,7 +4299,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 70
   },
   {
     "id": "perfect",
@@ -4421,7 +4451,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 71
   },
   {
     "id": "square-test",
@@ -4560,7 +4591,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 72
   },
   {
     "id": "is-power-two",
@@ -4691,146 +4723,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
-  },
-  {
-    "id": "binary-ones",
-    "category": "numbers",
-    "level": 3,
-    "title": {
-      "zh": "二進位 1 的數量",
-      "en": "Binary population count"
-    },
-    "description": {
-      "zh": "0≤n≤1000，計算二進位表示中 1 的個數。",
-      "en": "Count ones in binary representation."
-    },
-    "input": {
-      "zh": "依序讀取 n:Int（空白分隔）。",
-      "en": "Read n:Int in order, separated by whitespace."
-    },
-    "output": {
-      "zh": "輸出題目指定的結果，不加提示。",
-      "en": "Print only the required result."
-    },
-    "starter": "read n:Int\n# Your code\n",
-    "solution": "read n:Int\ncount = 0\nwhile n > 0\n    d = n % 2\n    count += d\n    n = (n - d) / 2\nsay count",
-    "cases": [
-      {
-        "input": "0",
-        "output": "0"
-      },
-      {
-        "input": "7",
-        "output": "3"
-      },
-      {
-        "input": "8",
-        "output": "1"
-      },
-      {
-        "input": "255",
-        "output": "8"
-      },
-      {
-        "input": "1",
-        "output": "1"
-      },
-      {
-        "input": "2",
-        "output": "1"
-      },
-      {
-        "input": "3",
-        "output": "2"
-      },
-      {
-        "input": "4",
-        "output": "1"
-      },
-      {
-        "input": "9",
-        "output": "2"
-      },
-      {
-        "input": "15",
-        "output": "4"
-      },
-      {
-        "input": "16",
-        "output": "1"
-      },
-      {
-        "input": "17",
-        "output": "2"
-      },
-      {
-        "input": "31",
-        "output": "5"
-      },
-      {
-        "input": "32",
-        "output": "1"
-      },
-      {
-        "input": "63",
-        "output": "6"
-      },
-      {
-        "input": "64",
-        "output": "1"
-      },
-      {
-        "input": "127",
-        "output": "7"
-      },
-      {
-        "input": "128",
-        "output": "1"
-      },
-      {
-        "input": "256",
-        "output": "1"
-      },
-      {
-        "input": "511",
-        "output": "9"
-      },
-      {
-        "input": "512",
-        "output": "1"
-      },
-      {
-        "input": "999",
-        "output": "8"
-      },
-      {
-        "input": "1000",
-        "output": "6"
-      }
     ],
-    "mode": "online",
-    "modules": [],
-    "hint": {
-      "zh": "先手算範例，再選擇累加器、迴圈或條件。",
-      "en": "Trace a sample by hand, then choose accumulators, loops or conditions."
-    },
-    "invalidCases": [
-      {
-        "input": "",
-        "reason": {
-          "zh": "缺少全部輸入",
-          "en": "Missing all input"
-        }
-      },
-      {
-        "input": "not_a_number",
-        "reason": {
-          "zh": "數字欄位格式錯誤",
-          "en": "Malformed numeric field"
-        }
-      }
-    ]
+    "number": 73
   },
   {
     "id": "trailing-zero",
@@ -4977,7 +4871,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 75
   },
   {
     "id": "collatz",
@@ -5112,7 +5007,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 76
   },
   {
     "id": "next-prime",
@@ -5259,7 +5155,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 77
   },
   {
     "id": "count-prime",
@@ -5398,7 +5295,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 78
   },
   {
     "id": "gcd",
@@ -5588,7 +5486,8 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 79
   },
   {
     "id": "lcm",
@@ -5758,6 +5657,7 @@ export const loops = [
           "en": "Malformed numeric field"
         }
       }
-    ]
+    ],
+    "number": 80
   }
 ];
