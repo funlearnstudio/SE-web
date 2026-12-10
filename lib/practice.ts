@@ -30,7 +30,7 @@ export const categories=[
 const originalProblems:Problem[]=[...basics,...loops,...advancedPractice,...modulePractice].map((p,i)=>{
  const c=clarifications[p.id];
  if(!c)throw new Error('Missing explicit problem contract: '+p.id);
- return {...p,number:'number' in p?p.number:i+4,variables:{zh:c.vars,en:p.input.en},definition:{zh:c.rule,en:p.description.en},outputFields:{zh:c.out,en:p.output.en},description:{zh:p.description.zh+'\n\n本題的目標是依照下列變數及數學／邏輯定義，求出指定結果。請依實際輸入計算，不可固定輸出範例答案。',en:p.description.en+' Use the input values rather than hard-coded example answers.'},input:{zh:c.vars+'。'+p.input.zh,en:p.input.en},output:{zh:c.out+'。只輸出指定內容，不加提示或欄位名稱。',en:p.output.en}};
+ return {...p,number:'number' in p&&typeof p.number==='number'?p.number:i+4,variables:{zh:c.vars,en:p.input.en},definition:{zh:c.rule,en:p.description.en},outputFields:{zh:c.out,en:p.output.en},description:{zh:p.description.zh+'\n\n本題的目標是依照下列變數及數學／邏輯定義，求出指定結果。請依實際輸入計算，不可固定輸出範例答案。',en:p.description.en+' Use the input values rather than hard-coded example answers.'},input:{zh:c.vars+'。'+p.input.zh,en:p.input.en},output:{zh:c.out+'。只輸出指定內容，不加提示或欄位名稱。',en:p.output.en}};
 });
 const applications:Problem[]=[...applicationsA,...applicationsB].map((p,i)=>{
  const c=applicationClarifications[p.id];
